@@ -16,6 +16,29 @@ are not correlated with the thing being checked.
 
 **The research program it sits inside:** [`docs/RESEARCH_AGENDA.md`](docs/RESEARCH_AGENDA.md). Decorrelation depreciates within a medium; the durable engine is acquiring new senses, and the human is the first new medium.
 
+## Headline findings (model-only; H3 was the wrong test, see below)
+
+- **Combining models helps, but modestly.** The three together caught all 30
+  defects; the best single model (Gemini) caught 27 with the pre-registered strict
+  matcher (28 with the lenient one). A real but small gain (about 1.1x), below the
+  1.2x threshold I pre-registered as interesting. The margin is 3 defects, and one of
+  them (11-d5) entered the answer key after the reviews were visible.
+- **The correlation prediction could not be resolved.** Whether the most-similar
+  pair of models is Claude-Codex or Gemini-Codex flips on the scoring instrument:
+  at least two entangled choices (the matcher line-gap tolerance and the post-hoc
+  11-d5 answer-key addition, the latter adjudicated after the reviews were visible),
+  with gaps that are noise at n=30. So it is reported as unresolved, not confirmed.
+  The scoring instrument has a blind spot too, and it pointed at the answer I wanted.
+- **What held up across every analysis:** Claude and Gemini are the most
+  decorrelated pair (lowest phi in all 12 cells of the scoring sweep in
+  [`docs/FORKING_PATHS.md`](docs/FORKING_PATHS.md); their phi is slightly negative in
+  all four reported variants and in 11 of the 12 cells), and **Codex caught 0/4
+  performance defects** while Gemini caught all four. Models are blind to different
+  *kinds* of bug. That is the durable result.
+- **H4 (exploratory) found no shared blind spot.** No defect was missed by all three
+  models; 17 were caught by all three and 13 split. So unanimity never marked a
+  defect everyone missed here.
+
 ## What's here
 
 - [`PRE_REGISTRATION.md`](PRE_REGISTRATION.md): hypotheses, metrics, scoring rules,
@@ -45,29 +68,6 @@ are not correlated with the thing being checked.
 - `protocol/review_prompt.txt`: the exact reviewer instructions.
 - `tests/`, `Makefile`, `bin/check.sh`: the test suite and the offline checks.
 - `docs/`: the published write-up and research notes (GitHub Pages source).
-
-## Headline findings (model-only; H3 was the wrong test, see below)
-
-- **Combining models helps, but modestly.** The three together caught all 30
-  defects; the best single model (Gemini) caught 27 with the pre-registered strict
-  matcher (28 with the lenient one). A real but small gain (about 1.1x), below the
-  1.2x threshold I pre-registered as interesting. The margin is 3 defects, and one of
-  them (11-d5) entered the answer key after the reviews were visible.
-- **The correlation prediction could not be resolved.** Whether the most-similar
-  pair of models is Claude-Codex or Gemini-Codex flips on the scoring instrument:
-  at least two entangled choices (the matcher line-gap tolerance and the post-hoc
-  11-d5 answer-key addition, the latter adjudicated after the reviews were visible),
-  with gaps that are noise at n=30. So it is reported as unresolved, not confirmed.
-  The scoring instrument has a blind spot too, and it pointed at the answer I wanted.
-- **What held up across every analysis:** Claude and Gemini are the most
-  decorrelated pair (lowest phi in all 12 cells of the scoring sweep in
-  [`docs/FORKING_PATHS.md`](docs/FORKING_PATHS.md); their phi is slightly negative in
-  all four reported variants and in 11 of the 12 cells), and **Codex caught 0/4
-  performance defects** while Gemini caught all four. Models are blind to different
-  *kinds* of bug. That is the durable result.
-- **H4 (exploratory) found no shared blind spot.** No defect was missed by all three
-  models; 17 were caught by all three and 13 split. So unanimity never marked a
-  defect everyone missed here.
 
 ## Reproduce
 
