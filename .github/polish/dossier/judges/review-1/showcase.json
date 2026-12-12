@@ -1,0 +1,71 @@
+{
+  "snap": "review-1",
+  "area": "showcase",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md",
+  "rows": [
+    {
+      "id": "showcase.cold-read",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 5. A reader gets the question, three results and the honesty move from README.md:1-49 and docs/index.md:6-17. The overclaims in the claims theme and the missing round 3 cost trust on a close read. Serves the portfolio goal once the claims are tight.",
+      "next": "Close the claims theme items (no-overclaim).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:1",
+        "docs/index.md:6"
+      ],
+      "v1": {
+        "findings-visible": true,
+        "no-overclaim": false
+      }
+    },
+    {
+      "id": "showcase.hygiene",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches and variant results (.gitignore:1-8); no stray temp files in the tree; the smoke snippet 001 is documented (corpus/MANIFEST.md:3-4). Fits.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        ".gitignore",
+        "corpus/MANIFEST.md:3"
+      ],
+      "v1": {
+        "no-strays": true
+      }
+    },
+    {
+      "id": "showcase.license",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. MIT LICENSE present; README.md:85-87 says code is MIT and prose is the author's. The corpus and review data have no stated terms. Clear for code, silent for data.",
+      "next": "Owner decision on data terms (data-terms).",
+      "confidence": "high",
+      "evidence": [
+        "LICENSE",
+        "README.md:85"
+      ],
+      "v1": {
+        "code-licensed": true,
+        "data-terms": false
+      }
+    },
+    {
+      "id": "showcase.ci",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 8.5, weight 2. No CI by explicit house rule (CLAUDE.md 'No GitHub Actions'); bin/check.sh is the local gate and passes. Fits the owner's rule; a visitor sees no badge.",
+      "next": "Hold under the house rule.",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md",
+        "bin/check.sh"
+      ],
+      "v1": {
+        "local-gate": true
+      }
+    }
+  ]
+}

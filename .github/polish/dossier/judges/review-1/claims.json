@@ -1,0 +1,119 @@
+{
+  "snap": "review-1",
+  "area": "claims",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md",
+  "rows": [
+    {
+      "id": "claims.readme-claims",
+      "quality": 68,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 7.0, weight 5. Numbers are right: 30/30 union, 27 best single, 1.1x (README.md:37-39 match runs/RESULTS.json). But 'their errors are anti-correlated' (README.md:47) is stated flat while docs/FORKING_PATHS.md:101-104 shows it holds in the 4 reported variants and 11 of 12 sweep cells; best single 27 carries no strict-matcher qualifier though the lenient variant gives 28 (docs/FORKING_PATHS.md:37); the pre-registered H4 is never mentioned. Serves the 'build it so it can fail honestly' objective in spirit, but three phrasings say a little more than the data does.",
+      "next": "Qualify best single and the anti-correlation wording; add the H4 line (qualified, h4-verdict).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:37",
+        "README.md:47",
+        "runs/RESULTS.json",
+        "docs/FORKING_PATHS.md:99"
+      ],
+      "v1": {
+        "numbers-match": true,
+        "qualified": false,
+        "h4-verdict": false
+      },
+      "checks": {
+        "numbers-rerun": "pass"
+      }
+    },
+    {
+      "id": "claims.writeup-claims",
+      "quality": 63,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 6.5, weight 5. Tables match data (docs/index.md:91-95, 132-136). Three overstatements: 'I wrote 20 small, realistic Python functions' (docs/index.md:45) and 'I am the person who planted the defects' (docs/index.md:67) while corpus/MANIFEST.md:32 says 20 Claude agents generated them, which is pre-registered limitation 2 (PRE_REGISTRATION.md:79); 'Across every version of the analysis their mistakes are anti-correlated' (docs/index.md:158-159) is true for 4 reported variants, 11 of 12 sweep cells; 'the gaps between the top pairs are tiny' (docs/index.md:140-141) while the stemmed 30-defect gap is 0.27 (+0.441 vs +0.169). The write-up's whole argument is honest measurement, so an authorship or robustness overstatement cuts against its own thesis.",
+      "next": "Reword the three sentences to match the data and say so in the PR (authorship, anti-corr, gap-size).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:45",
+        "docs/index.md:67",
+        "docs/index.md:158",
+        "corpus/MANIFEST.md:32",
+        "PRE_REGISTRATION.md:79"
+      ],
+      "v1": {
+        "authorship": false,
+        "anti-corr": false,
+        "gap-size": false
+      }
+    },
+    {
+      "id": "claims.results-record",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 4. All three tables match runs/RESULTS.json. Two sentences are stale against later audits: 'flips on a single adjudication call' (runs/RESULTS_model_only.md:37) though the line-gap knob also flips H2 (docs/FORKING_PATHS.md:61-77), and 'phi gaps between the top two pairs are 0.06-0.09' (runs/RESULTS_model_only.md:45) though the lenient 30-defect gap is 0.27. CLAUDE.md marks published results as a research record that is never overwritten, so the fix is an owner call, not a silent edit.",
+      "next": "Owner decides whether to add a dated erratum note (erratum).",
+      "confidence": "high",
+      "evidence": [
+        "runs/RESULTS_model_only.md:37",
+        "runs/RESULTS_model_only.md:45",
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "tables-match": true,
+        "erratum": false
+      }
+    },
+    {
+      "id": "claims.hypothesis-coverage",
+      "quality": 58,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 6.0, weight 3. H1, H2, H3 and H5 are reported (README.md:35-49, 76-83). H4 (PRE_REGISTRATION.md:40-43) is computed by harness/metrics.py (all models missed 0, split 13) but absent from the README, the write-up and runs/RESULTS_model_only.md, as ROBUSTNESS_AUDIT_R2.md W7 noted. A reader cannot see that H4 was tested and came out null.",
+      "next": "Add the H4 line to the README (h4-readme).",
+      "confidence": "high",
+      "evidence": [
+        "PRE_REGISTRATION.md:40",
+        "harness/metrics.py:10",
+        "ROBUSTNESS_AUDIT_R2.md:143"
+      ],
+      "v1": {
+        "h4-readme": false
+      }
+    },
+    {
+      "id": "claims.provenance",
+      "quality": 63,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 6.5, weight 4. corpus/MANIFEST.md:10 says 30 defects; runs/gemini_audit/RECONCILIATION.md:68 says 29 and is called 'ground truth of record'. The 30th (11-d5) was added after reviews were visible (docs/FORKING_PATHS.md:39-46), but the manifest does not say so, and its 'Open verification steps (not yet done)' (corpus/MANIFEST.md:47) lists the 60 reviews that are done. The disclosure exists, but only in the audit files, not where a reader of the corpus looks.",
+      "next": "Add a dated status note to the manifest (29-30-note, status-current).",
+      "confidence": "high",
+      "evidence": [
+        "corpus/MANIFEST.md:10",
+        "corpus/MANIFEST.md:47",
+        "runs/gemini_audit/RECONCILIATION.md:68",
+        "docs/FORKING_PATHS.md:39"
+      ],
+      "v1": {
+        "29-30-note": false,
+        "status-current": false
+      }
+    },
+    {
+      "id": "claims.honesty",
+      "quality": 93,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.5, weight 5. Pre-registration frozen before data (PRE_REGISTRATION.md), the missed 1.20x bar ships (README.md:37-39), H2 shipped as unresolved (README.md:40-45), H3 withdrawn rather than faked (README.md:76-83), and an adversarial audit is in the repo (ROBUSTNESS_AUDIT_R2.md:14-33). Held back from 10 by the post-hoc 11-d5 adjudication (docs/FORKING_PATHS.md:39-58). Directly delivers the objective.",
+      "next": "Hold; round 2 pre-registration already freezes the knobs.",
+      "confidence": "high",
+      "evidence": [
+        "PRE_REGISTRATION.md",
+        "ROBUSTNESS_AUDIT_R2.md:14",
+        "README.md:40"
+      ],
+      "v1": {
+        "nulls-ship": true,
+        "frozen-next": true
+      }
+    }
+  ]
+}

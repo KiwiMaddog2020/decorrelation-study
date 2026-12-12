@@ -1,0 +1,393 @@
+{
+  "game": "decorrelation-study",
+  "version": 2,
+  "rows": {
+    "claims.readme-claims": {
+      "v1": [
+        {
+          "id": "numbers-match",
+          "text": "Every number in the README matches runs/RESULTS.json or round3/RESULTS.md"
+        },
+        {
+          "id": "qualified",
+          "text": "Best single and the Claude-Gemini claim carry their matcher and sweep qualifiers"
+        },
+        {
+          "id": "h4-verdict",
+          "text": "H4 has an explicit one-line result"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "numbers-rerun",
+          "text": "Headline numbers reproduced by running harness/metrics.py",
+          "how": "code"
+        }
+      ]
+    },
+    "claims.writeup-claims": {
+      "v1": [
+        {
+          "id": "authorship",
+          "text": "Who generated and planted the corpus matches corpus/MANIFEST.md"
+        },
+        {
+          "id": "anti-corr",
+          "text": "The Claude-Gemini claim matches the sweep result"
+        },
+        {
+          "id": "gap-size",
+          "text": "The phi-gap sentence matches the four computed variants"
+        }
+      ],
+      "craft": []
+    },
+    "claims.results-record": {
+      "v1": [
+        {
+          "id": "tables-match",
+          "text": "Tables match runs/RESULTS.json"
+        },
+        {
+          "id": "erratum",
+          "text": "An owner-approved erratum covers the two stale sentences"
+        }
+      ],
+      "craft": []
+    },
+    "claims.hypothesis-coverage": {
+      "v1": [
+        {
+          "id": "h4-readme",
+          "text": "README gives the H4 result with its counts"
+        }
+      ],
+      "craft": []
+    },
+    "claims.provenance": {
+      "v1": [
+        {
+          "id": "29-30-note",
+          "text": "Manifest explains 29 vs 30 and points to the audit"
+        },
+        {
+          "id": "status-current",
+          "text": "Manifest status reflects that the reviews are done"
+        }
+      ],
+      "craft": []
+    },
+    "claims.honesty": {
+      "v1": [
+        {
+          "id": "nulls-ship",
+          "text": "Failed predictions are reported as findings"
+        },
+        {
+          "id": "frozen-next",
+          "text": "Next round freezes matcher constants before data"
+        }
+      ],
+      "craft": []
+    },
+    "method.prereg": {
+      "v1": [
+        {
+          "id": "limits-declared",
+          "text": "Limitations declared up front"
+        },
+        {
+          "id": "constants-frozen",
+          "text": "Scorer constants named before data"
+        }
+      ],
+      "craft": []
+    },
+    "method.forking-paths": {
+      "v1": [
+        {
+          "id": "ledger",
+          "text": "Every knob named with numbers"
+        },
+        {
+          "id": "sweep-script",
+          "text": "Sweep reproducible from a committed script"
+        }
+      ],
+      "craft": []
+    },
+    "method.power": {
+      "v1": [
+        {
+          "id": "intervals",
+          "text": "Round-1 phi values shown with intervals"
+        },
+        {
+          "id": "bigger-n",
+          "text": "A scaled corpus collected"
+        }
+      ],
+      "craft": []
+    },
+    "method.corpus": {
+      "v1": [
+        {
+          "id": "typed",
+          "text": "Every defect typed with exact lines"
+        },
+        {
+          "id": "independent-planter",
+          "text": "Planter outside the rater families"
+        }
+      ],
+      "craft": []
+    },
+    "method.round3": {
+      "v1": [
+        {
+          "id": "prereg-r3",
+          "text": "Pre-registered before calls"
+        },
+        {
+          "id": "linked",
+          "text": "README links round 3 with its outcome"
+        }
+      ],
+      "craft": []
+    },
+    "repro.offline-repro": {
+      "v1": [
+        {
+          "id": "strict-pinned",
+          "text": "Strict output byte-identical to git"
+        },
+        {
+          "id": "variants-pinned",
+          "text": "Lenient and align outputs pinned"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "verify-run",
+          "text": "make verify passes on a clean checkout",
+          "how": "code"
+        }
+      ]
+    },
+    "repro.tests": {
+      "v1": [
+        {
+          "id": "suite-green",
+          "text": "Suite passes"
+        },
+        {
+          "id": "align-tested",
+          "text": "align_report has a test"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "pytest-run",
+          "text": "pytest tests passes",
+          "how": "code"
+        }
+      ]
+    },
+    "repro.code-quality": {
+      "v1": [
+        {
+          "id": "pyflakes-clean",
+          "text": "No pyflakes findings"
+        },
+        {
+          "id": "named-constants",
+          "text": "Matcher constants are named module constants"
+        }
+      ],
+      "craft": []
+    },
+    "repro.variant-safety": {
+      "v1": [
+        {
+          "id": "separate-files",
+          "text": "Each mode writes its own file"
+        }
+      ],
+      "craft": []
+    },
+    "repro.deps": {
+      "v1": [
+        {
+          "id": "readme-env",
+          "text": "README names Python 3.10+ and pytest"
+        }
+      ],
+      "craft": []
+    },
+    "repro.live-runners": {
+      "v1": [
+        {
+          "id": "documented",
+          "text": "README says runners need the CLIs"
+        }
+      ],
+      "craft": []
+    },
+    "docs.readme-first": {
+      "v1": [
+        {
+          "id": "what-why",
+          "text": "First paragraph says what and why"
+        },
+        {
+          "id": "house-style",
+          "text": "No em dashes"
+        },
+        {
+          "id": "status-dated",
+          "text": "Status is current and dated"
+        }
+      ],
+      "craft": []
+    },
+    "docs.repo-map": {
+      "v1": [
+        {
+          "id": "all-listed",
+          "text": "Every top-level folder is in the README map"
+        }
+      ],
+      "craft": []
+    },
+    "docs.repro-docs": {
+      "v1": [
+        {
+          "id": "make-targets",
+          "text": "README names make repro and make verify"
+        },
+        {
+          "id": "check-accurate",
+          "text": "check.sh description matches the script"
+        }
+      ],
+      "craft": []
+    },
+    "docs.agent-guide": {
+      "v1": [
+        {
+          "id": "invariants",
+          "text": "Frozen files listed"
+        }
+      ],
+      "craft": []
+    },
+    "docs.house-style": {
+      "v1": [
+        {
+          "id": "no-dashes",
+          "text": "No em dashes in README or published docs"
+        }
+      ],
+      "craft": []
+    },
+    "site.writeup-prose": {
+      "v1": [
+        {
+          "id": "plain-box",
+          "text": "Opening explains the stakes in plain words"
+        },
+        {
+          "id": "round3-mention",
+          "text": "Round 3 noted with a link"
+        }
+      ],
+      "craft": []
+    },
+    "site.writeup-links": {
+      "v1": [
+        {
+          "id": "prereg-link",
+          "text": "Pre-registration link points to the file"
+        },
+        {
+          "id": "followup-link",
+          "text": "Follow-up design is linked"
+        }
+      ],
+      "craft": []
+    },
+    "site.site-build": {
+      "v1": [
+        {
+          "id": "meta-tags",
+          "text": "Canonical and OG tags present"
+        },
+        {
+          "id": "live-checked",
+          "text": "Live page checked in a browser"
+        }
+      ],
+      "craft": []
+    },
+    "site.publish-scope": {
+      "v1": [
+        {
+          "id": "intended",
+          "text": "Only intended files under docs/"
+        },
+        {
+          "id": "notes-linked",
+          "text": "Notes linked from the write-up or an index"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.cold-read": {
+      "v1": [
+        {
+          "id": "findings-visible",
+          "text": "Results visible in the first screen"
+        },
+        {
+          "id": "no-overclaim",
+          "text": "No claim outruns the data"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.hygiene": {
+      "v1": [
+        {
+          "id": "no-strays",
+          "text": "No stray or temp files tracked"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.license": {
+      "v1": [
+        {
+          "id": "code-licensed",
+          "text": "Code license present"
+        },
+        {
+          "id": "data-terms",
+          "text": "Data terms stated"
+        }
+      ],
+      "craft": []
+    },
+    "showcase.ci": {
+      "v1": [
+        {
+          "id": "local-gate",
+          "text": "Local check script exists and passes"
+        }
+      ],
+      "craft": []
+    }
+  }
+}

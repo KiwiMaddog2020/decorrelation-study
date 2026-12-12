@@ -1,0 +1,93 @@
+{
+  "snap": "review-1",
+  "area": "method",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md",
+  "rows": [
+    {
+      "id": "method.prereg",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 4. Hypotheses, metrics, decision rule and five declared limitations (PRE_REGISTRATION.md:60-100); amendment logged before data. Matcher constants were not named (docs/FORKING_PATHS.md:80-93). Fits the pilot goal; the gaps are documented and frozen for round 2 (round2/PRE_REGISTRATION_R2.md).",
+      "next": "Round 2 pre-registration already covers constants-frozen; nothing to do until a new round runs.",
+      "confidence": "high",
+      "evidence": [
+        "PRE_REGISTRATION.md:60",
+        "PRE_REGISTRATION_AMENDMENT.md",
+        "round2/PRE_REGISTRATION_R2.md"
+      ],
+      "v1": {
+        "limits-declared": true,
+        "constants-frozen": false
+      }
+    },
+    {
+      "id": "method.forking-paths",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. docs/FORKING_PATHS.md names five knobs with verified numbers and a 12-cell sweep (docs/FORKING_PATHS.md:95-111). The sweep code is not in the repo ('no new analysis code shipped', docs/FORKING_PATHS.md:18), so the 11/12 and 12/12 results cannot be rerun from a checkout. Fits; a stranger can follow the reasoning but not rerun the sweep.",
+      "next": "Commit a small sweep script that drives harness/score.py and prints the 12 cells (sweep-script).",
+      "confidence": "high",
+      "evidence": [
+        "docs/FORKING_PATHS.md:18",
+        "docs/FORKING_PATHS.md:95"
+      ],
+      "v1": {
+        "ledger": true,
+        "sweep-script": false
+      }
+    },
+    {
+      "id": "method.power",
+      "quality": 60,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 6.5, weight 4. Round 1 reports phi point estimates with no intervals (runs/RESULTS_model_only.md:39-43); false-positive rates rest on 4 controls (ROBUSTNESS_AUDIT_R2.md:156-158). Round 3 does add a bootstrap interval (round3/RESULTS.md:32). The study says so openly, which serves the honesty goal, but the core numbers stay inside the noise.",
+      "next": "Needs new data; deferred to a future round (intervals, bigger-n).",
+      "confidence": "high",
+      "evidence": [
+        "runs/RESULTS_model_only.md:39",
+        "round3/RESULTS.md:32",
+        "ROBUSTNESS_AUDIT_R2.md:156"
+      ],
+      "v1": {
+        "intervals": false,
+        "bigger-n": false
+      }
+    },
+    {
+      "id": "method.corpus",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. 30 defects over 7 types (corpus/MANIFEST.md:9-14), self-checked by separate agents and blind-audited by Gemini (corpus/MANIFEST.md:32-44). The planter is also a rater family (PRE_REGISTRATION.md:79-85), and defects cluster (snippet 11 carries 5). Fits a pilot; the declared limits keep it honest.",
+      "next": "Deferred to a scaled round (independent-planter).",
+      "confidence": "high",
+      "evidence": [
+        "corpus/MANIFEST.md:9",
+        "corpus/MANIFEST.md:32",
+        "corpus/truth/11.json"
+      ],
+      "v1": {
+        "typed": true,
+        "independent-planter": false
+      }
+    },
+    {
+      "id": "method.round3",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 7.0, weight 3. Pre-registered before any call (round3/PRE_REGISTRATION_R3.md:3-4), generated results with a bootstrap and a limits section (round3/RESULTS.md:1-4, 136-144), tested (tests/test_round3.py). Not linked from the README or write-up. Invisible from the front door, so it does not yet serve the showcase goal.",
+      "next": "Add a round 3 line and link in the README status (linked).",
+      "confidence": "high",
+      "evidence": [
+        "round3/PRE_REGISTRATION_R3.md:3",
+        "round3/RESULTS.md",
+        "tests/test_round3.py"
+      ],
+      "v1": {
+        "prereg-r3": true,
+        "linked": false
+      }
+    }
+  ]
+}

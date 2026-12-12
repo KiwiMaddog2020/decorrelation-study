@@ -1,0 +1,235 @@
+{
+  "game": "decorrelation-study",
+  "title": "Decorrelation study",
+  "eyebrow": "Polish dossier",
+  "areas": [
+    {
+      "id": "claims",
+      "name": "Claims and findings integrity",
+      "weight": 26,
+      "why": "A research study is only worth reading if every sentence it publishes matches its data.",
+      "rows": [
+        {
+          "id": "readme-claims",
+          "name": "README claims match the data",
+          "weight": 5,
+          "planned": "Every README claim carries the qualifier the data needs, and every pre-registered hypothesis has a one-line verdict."
+        },
+        {
+          "id": "writeup-claims",
+          "name": "Write-up claims match the data",
+          "weight": 5,
+          "planned": "Every factual sentence in the write-up is traceable to a file in the repo, with the right hedge."
+        },
+        {
+          "id": "results-record",
+          "name": "Results record (RESULTS_model_only.md)",
+          "weight": 4,
+          "planned": "Every sentence in the record agrees with the later audits, through an owner-approved erratum note."
+        },
+        {
+          "id": "hypothesis-coverage",
+          "name": "Every pre-registered hypothesis reported",
+          "weight": 3,
+          "planned": "Each of H1-H5 has a visible verdict in the README."
+        },
+        {
+          "id": "provenance",
+          "name": "Answer-key provenance is consistent",
+          "weight": 4,
+          "planned": "The manifest names the 29-to-30 step, where it is documented, and which file is current."
+        },
+        {
+          "id": "honesty",
+          "name": "Honesty discipline",
+          "weight": 5,
+          "planned": "Every scoring choice frozen before data in the next round."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "name": "Research design and statistics",
+      "weight": 19,
+      "why": "The design decides what the numbers can mean.",
+      "rows": [
+        {
+          "id": "prereg",
+          "name": "Pre-registration quality",
+          "weight": 4,
+          "planned": "Every scorer constant named and frozen in advance."
+        },
+        {
+          "id": "forking-paths",
+          "name": "Forking-paths disclosure",
+          "weight": 4,
+          "planned": "Ledger plus a committed sweep script whose output matches the ledger."
+        },
+        {
+          "id": "power",
+          "name": "Sample size and uncertainty",
+          "weight": 4,
+          "planned": "A corpus large enough to separate the top-two phi intervals, per round 2 pre-registration."
+        },
+        {
+          "id": "corpus",
+          "name": "Corpus design",
+          "weight": 4,
+          "planned": "Independent planter, one defect per snippet, more clean controls."
+        },
+        {
+          "id": "round3",
+          "name": "Round 3 extension",
+          "weight": 3,
+          "planned": "Round 3 result summarized and linked from the README."
+        }
+      ]
+    },
+    {
+      "id": "repro",
+      "name": "Reproducibility and engineering",
+      "weight": 19,
+      "why": "The write-up promises the numbers reproduce from a checkout.",
+      "rows": [
+        {
+          "id": "offline-repro",
+          "name": "Offline reproduction gate",
+          "weight": 5,
+          "planned": "All three documented outputs pinned and checked."
+        },
+        {
+          "id": "tests",
+          "name": "Test suite",
+          "weight": 4,
+          "planned": "Every harness script that feeds a published number has a test."
+        },
+        {
+          "id": "code-quality",
+          "name": "Harness code quality",
+          "weight": 3,
+          "planned": "Named constants, one import per line, ruff clean."
+        },
+        {
+          "id": "variant-safety",
+          "name": "Variant runs cannot clobber the pin",
+          "weight": 3,
+          "planned": "Variant name recorded inside each results file too."
+        },
+        {
+          "id": "deps",
+          "name": "Dependencies and environment",
+          "weight": 2,
+          "planned": "README states Python version and test dependency."
+        },
+        {
+          "id": "live-runners",
+          "name": "Live review runners",
+          "weight": 2,
+          "planned": "Runner versions and model ids recorded per run."
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "name": "Documentation and navigation",
+      "weight": 17,
+      "why": "A stranger must find the result, the data and the commands without help.",
+      "rows": [
+        {
+          "id": "readme-first",
+          "name": "README first screen",
+          "weight": 5,
+          "planned": "What, why, result, how to run and dated status above the fold, in house style."
+        },
+        {
+          "id": "repo-map",
+          "name": "Repository map",
+          "weight": 4,
+          "planned": "Every top-level item named in one line in the README."
+        },
+        {
+          "id": "repro-docs",
+          "name": "Reproduce and check instructions",
+          "weight": 4,
+          "planned": "One-command reproduce and check, with accurate descriptions."
+        },
+        {
+          "id": "agent-guide",
+          "name": "Contributor and agent guide",
+          "weight": 2,
+          "planned": "A human-facing CONTRIBUTING note too."
+        },
+        {
+          "id": "house-style",
+          "name": "House style compliance",
+          "weight": 2,
+          "planned": "Zero em dashes in user-facing text outside run records."
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "name": "Published write-up and site",
+      "weight": 13,
+      "why": "The showcase sends readers to the Pages write-up first.",
+      "rows": [
+        {
+          "id": "writeup-prose",
+          "name": "Write-up argument and prose",
+          "weight": 5,
+          "planned": "Same argument, every claim sourced, round 3 noted."
+        },
+        {
+          "id": "writeup-links",
+          "name": "Write-up links and references",
+          "weight": 3,
+          "planned": "Every reference links to the exact file."
+        },
+        {
+          "id": "site-build",
+          "name": "Site build and metadata",
+          "weight": 3,
+          "planned": "Verified live render on mobile and desktop."
+        },
+        {
+          "id": "publish-scope",
+          "name": "What the site publishes",
+          "weight": 2,
+          "planned": "An index page that links the four notes."
+        }
+      ]
+    },
+    {
+      "id": "showcase",
+      "name": "Showcase readiness",
+      "weight": 11,
+      "why": "A hiring reviewer opens this cold from the portfolio.",
+      "rows": [
+        {
+          "id": "cold-read",
+          "name": "Two-minute cold read",
+          "weight": 5,
+          "planned": "A skeptical reader finds no sentence that outruns the data."
+        },
+        {
+          "id": "hygiene",
+          "name": "Repository hygiene",
+          "weight": 2,
+          "planned": "Same, with a note on the smoke artifacts in the README map."
+        },
+        {
+          "id": "license",
+          "name": "License clarity",
+          "weight": 2,
+          "planned": "Code, prose and data terms all stated."
+        },
+        {
+          "id": "ci",
+          "name": "Automated checks",
+          "weight": 2,
+          "planned": "Local gate documented and passing."
+        }
+      ]
+    }
+  ]
+}

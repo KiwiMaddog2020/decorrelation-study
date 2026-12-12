@@ -1,0 +1,1004 @@
+{
+ "repo": "decorrelation-study",
+ "game": "decorrelation-study",
+ "title": "Decorrelation study",
+ "eyebrow": "Polish dossier",
+ "round": 0,
+ "bars": {
+  "overall": 85,
+  "floor": 7,
+  "w5": 8
+ },
+ "themes": [
+  {
+   "id": "claims",
+   "name": "Claims and findings integrity",
+   "why": "A research study is only worth reading if every sentence it publishes matches its data.",
+   "categories": [
+    {
+     "id": "readme-claims",
+     "name": "README claims match the data",
+     "craft": 6.5,
+     "fit": 7.0,
+     "weight": 5,
+     "weight_why": "The README is the first place a reader takes a number from; an overclaim there undoes the study's honesty pitch.",
+     "craft_note": "Numbers are right: 30/30 union, 27 best single, 1.1x (README.md:37-39 match runs/RESULTS.json). But 'their errors are anti-correlated' (README.md:47) is stated flat while docs/FORKING_PATHS.md:101-104 shows it holds in the 4 reported variants and 11 of 12 sweep cells; best single 27 carries no strict-matcher qualifier though the lenient variant gives 28 (docs/FORKING_PATHS.md:37); the pre-registered H4 is never mentioned.",
+     "fit_note": "Serves the 'build it so it can fail honestly' objective in spirit, but three phrasings say a little more than the data does.",
+     "evidence": [
+      "README.md:37",
+      "README.md:47",
+      "runs/RESULTS.json",
+      "docs/FORKING_PATHS.md:99"
+     ],
+     "planned": "Every README claim carries the qualifier the data needs, and every pre-registered hypothesis has a one-line verdict.",
+     "v1": [
+      {
+       "id": "numbers-match",
+       "text": "Every number in the README matches runs/RESULTS.json or round3/RESULTS.md",
+       "met": true
+      },
+      {
+       "id": "qualified",
+       "text": "Best single and the Claude-Gemini claim carry their matcher and sweep qualifiers",
+       "met": false
+      },
+      {
+       "id": "h4-verdict",
+       "text": "H4 has an explicit one-line result",
+       "met": false
+      }
+     ],
+     "next": "Qualify best single and the anti-correlation wording; add the H4 line (qualified, h4-verdict).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high",
+     "own": [
+      {
+       "id": "numbers-rerun",
+       "text": "Headline numbers reproduced by running harness/metrics.py",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "writeup-claims",
+     "name": "Write-up claims match the data",
+     "craft": 6.0,
+     "fit": 6.5,
+     "weight": 5,
+     "weight_why": "The showcase links the Pages write-up as 'Read it'; it is the most-read surface.",
+     "craft_note": "Tables match data (docs/index.md:91-95, 132-136). Three overstatements: 'I wrote 20 small, realistic Python functions' (docs/index.md:45) and 'I am the person who planted the defects' (docs/index.md:67) while corpus/MANIFEST.md:32 says 20 Claude agents generated them, which is pre-registered limitation 2 (PRE_REGISTRATION.md:79); 'Across every version of the analysis their mistakes are anti-correlated' (docs/index.md:158-159) is true for 4 reported variants, 11 of 12 sweep cells; 'the gaps between the top pairs are tiny' (docs/index.md:140-141) while the stemmed 30-defect gap is 0.27 (+0.441 vs +0.169).",
+     "fit_note": "The write-up's whole argument is honest measurement, so an authorship or robustness overstatement cuts against its own thesis.",
+     "evidence": [
+      "docs/index.md:45",
+      "docs/index.md:67",
+      "docs/index.md:158",
+      "corpus/MANIFEST.md:32",
+      "PRE_REGISTRATION.md:79"
+     ],
+     "planned": "Every factual sentence in the write-up is traceable to a file in the repo, with the right hedge.",
+     "v1": [
+      {
+       "id": "authorship",
+       "text": "Who generated and planted the corpus matches corpus/MANIFEST.md",
+       "met": false
+      },
+      {
+       "id": "anti-corr",
+       "text": "The Claude-Gemini claim matches the sweep result",
+       "met": false
+      },
+      {
+       "id": "gap-size",
+       "text": "The phi-gap sentence matches the four computed variants",
+       "met": false
+      }
+     ],
+     "next": "Reword the three sentences to match the data and say so in the PR (authorship, anti-corr, gap-size).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "results-record",
+     "name": "Results record (RESULTS_model_only.md)",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 4,
+     "weight_why": "It is the canonical human-readable results file the README points to.",
+     "craft_note": "All three tables match runs/RESULTS.json. Two sentences are stale against later audits: 'flips on a single adjudication call' (runs/RESULTS_model_only.md:37) though the line-gap knob also flips H2 (docs/FORKING_PATHS.md:61-77), and 'phi gaps between the top two pairs are 0.06-0.09' (runs/RESULTS_model_only.md:45) though the lenient 30-defect gap is 0.27.",
+     "fit_note": "CLAUDE.md marks published results as a research record that is never overwritten, so the fix is an owner call, not a silent edit.",
+     "evidence": [
+      "runs/RESULTS_model_only.md:37",
+      "runs/RESULTS_model_only.md:45",
+      "CLAUDE.md"
+     ],
+     "planned": "Every sentence in the record agrees with the later audits, through an owner-approved erratum note.",
+     "v1": [
+      {
+       "id": "tables-match",
+       "text": "Tables match runs/RESULTS.json",
+       "met": true
+      },
+      {
+       "id": "erratum",
+       "text": "An owner-approved erratum covers the two stale sentences",
+       "met": false
+      }
+     ],
+     "next": "Owner decides whether to add a dated erratum note (erratum).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "hypothesis-coverage",
+     "name": "Every pre-registered hypothesis reported",
+     "craft": 5.5,
+     "fit": 6.0,
+     "weight": 3,
+     "weight_why": "Ship-the-contradiction is the study's rule; a hypothesis that silently vanishes breaks it.",
+     "craft_note": "H1, H2, H3 and H5 are reported (README.md:35-49, 76-83). H4 (PRE_REGISTRATION.md:40-43) is computed by harness/metrics.py (all models missed 0, split 13) but absent from the README, the write-up and runs/RESULTS_model_only.md, as ROBUSTNESS_AUDIT_R2.md W7 noted.",
+     "fit_note": "A reader cannot see that H4 was tested and came out null.",
+     "evidence": [
+      "PRE_REGISTRATION.md:40",
+      "harness/metrics.py:10",
+      "ROBUSTNESS_AUDIT_R2.md:143"
+     ],
+     "planned": "Each of H1-H5 has a visible verdict in the README.",
+     "v1": [
+      {
+       "id": "h4-readme",
+       "text": "README gives the H4 result with its counts",
+       "met": false
+      }
+     ],
+     "next": "Add the H4 line to the README (h4-readme).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "provenance",
+     "name": "Answer-key provenance is consistent",
+     "craft": 6.0,
+     "fit": 6.5,
+     "weight": 4,
+     "weight_why": "The answer key decides every score; a reader must be able to see how it reached 30.",
+     "craft_note": "corpus/MANIFEST.md:10 says 30 defects; runs/gemini_audit/RECONCILIATION.md:68 says 29 and is called 'ground truth of record'. The 30th (11-d5) was added after reviews were visible (docs/FORKING_PATHS.md:39-46), but the manifest does not say so, and its 'Open verification steps (not yet done)' (corpus/MANIFEST.md:47) lists the 60 reviews that are done.",
+     "fit_note": "The disclosure exists, but only in the audit files, not where a reader of the corpus looks.",
+     "evidence": [
+      "corpus/MANIFEST.md:10",
+      "corpus/MANIFEST.md:47",
+      "runs/gemini_audit/RECONCILIATION.md:68",
+      "docs/FORKING_PATHS.md:39"
+     ],
+     "planned": "The manifest names the 29-to-30 step, where it is documented, and which file is current.",
+     "v1": [
+      {
+       "id": "29-30-note",
+       "text": "Manifest explains 29 vs 30 and points to the audit",
+       "met": false
+      },
+      {
+       "id": "status-current",
+       "text": "Manifest status reflects that the reviews are done",
+       "met": false
+      }
+     ],
+     "next": "Add a dated status note to the manifest (29-30-note, status-current).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "honesty",
+     "name": "Honesty discipline",
+     "craft": 9.0,
+     "fit": 9.5,
+     "weight": 5,
+     "weight_why": "Honest measurement is the study's stated point; it is what a hiring reviewer is meant to see.",
+     "craft_note": "Pre-registration frozen before data (PRE_REGISTRATION.md), the missed 1.20x bar ships (README.md:37-39), H2 shipped as unresolved (README.md:40-45), H3 withdrawn rather than faked (README.md:76-83), and an adversarial audit is in the repo (ROBUSTNESS_AUDIT_R2.md:14-33). Held back from 10 by the post-hoc 11-d5 adjudication (docs/FORKING_PATHS.md:39-58).",
+     "fit_note": "Directly delivers the objective.",
+     "evidence": [
+      "PRE_REGISTRATION.md",
+      "ROBUSTNESS_AUDIT_R2.md:14",
+      "README.md:40"
+     ],
+     "planned": "Every scoring choice frozen before data in the next round.",
+     "v1": [
+      {
+       "id": "nulls-ship",
+       "text": "Failed predictions are reported as findings",
+       "met": true
+      },
+      {
+       "id": "frozen-next",
+       "text": "Next round freezes matcher constants before data",
+       "met": true
+      }
+     ],
+     "next": "Hold; round 2 pre-registration already freezes the knobs.",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "name": "Research design and statistics",
+   "why": "The design decides what the numbers can mean.",
+   "categories": [
+    {
+     "id": "prereg",
+     "name": "Pre-registration quality",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 4,
+     "weight_why": "It is the honesty anchor the README names.",
+     "craft_note": "Hypotheses, metrics, decision rule and five declared limitations (PRE_REGISTRATION.md:60-100); amendment logged before data. Matcher constants were not named (docs/FORKING_PATHS.md:80-93).",
+     "fit_note": "Fits the pilot goal; the gaps are documented and frozen for round 2 (round2/PRE_REGISTRATION_R2.md).",
+     "evidence": [
+      "PRE_REGISTRATION.md:60",
+      "PRE_REGISTRATION_AMENDMENT.md",
+      "round2/PRE_REGISTRATION_R2.md"
+     ],
+     "planned": "Every scorer constant named and frozen in advance.",
+     "v1": [
+      {
+       "id": "limits-declared",
+       "text": "Limitations declared up front",
+       "met": true
+      },
+      {
+       "id": "constants-frozen",
+       "text": "Scorer constants named before data",
+       "met": false
+      }
+     ],
+     "next": "Round 2 pre-registration already covers constants-frozen; nothing to do until a new round runs.",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "forking-paths",
+     "name": "Forking-paths disclosure",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "It is what turns the H2 flip from a weakness into a finding.",
+     "craft_note": "docs/FORKING_PATHS.md names five knobs with verified numbers and a 12-cell sweep (docs/FORKING_PATHS.md:95-111). The sweep code is not in the repo ('no new analysis code shipped', docs/FORKING_PATHS.md:18), so the 11/12 and 12/12 results cannot be rerun from a checkout.",
+     "fit_note": "Fits; a stranger can follow the reasoning but not rerun the sweep.",
+     "evidence": [
+      "docs/FORKING_PATHS.md:18",
+      "docs/FORKING_PATHS.md:95"
+     ],
+     "planned": "Ledger plus a committed sweep script whose output matches the ledger.",
+     "v1": [
+      {
+       "id": "ledger",
+       "text": "Every knob named with numbers",
+       "met": true
+      },
+      {
+       "id": "sweep-script",
+       "text": "Sweep reproducible from a committed script",
+       "met": false
+      }
+     ],
+     "next": "Commit a small sweep script that drives harness/score.py and prints the 12 cells (sweep-script).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "power",
+     "name": "Sample size and uncertainty",
+     "craft": 5.5,
+     "fit": 6.5,
+     "weight": 4,
+     "weight_why": "Every round-1 comparison rides on n=30 defects and 4 clean controls.",
+     "craft_note": "Round 1 reports phi point estimates with no intervals (runs/RESULTS_model_only.md:39-43); false-positive rates rest on 4 controls (ROBUSTNESS_AUDIT_R2.md:156-158). Round 3 does add a bootstrap interval (round3/RESULTS.md:32).",
+     "fit_note": "The study says so openly, which serves the honesty goal, but the core numbers stay inside the noise.",
+     "evidence": [
+      "runs/RESULTS_model_only.md:39",
+      "round3/RESULTS.md:32",
+      "ROBUSTNESS_AUDIT_R2.md:156"
+     ],
+     "planned": "A corpus large enough to separate the top-two phi intervals, per round 2 pre-registration.",
+     "v1": [
+      {
+       "id": "intervals",
+       "text": "Round-1 phi values shown with intervals",
+       "met": false
+      },
+      {
+       "id": "bigger-n",
+       "text": "A scaled corpus collected",
+       "met": false
+      }
+     ],
+     "next": "Needs new data; deferred to a future round (intervals, bigger-n).",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "corpus",
+     "name": "Corpus design",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "The planted defects are the instrument.",
+     "craft_note": "30 defects over 7 types (corpus/MANIFEST.md:9-14), self-checked by separate agents and blind-audited by Gemini (corpus/MANIFEST.md:32-44). The planter is also a rater family (PRE_REGISTRATION.md:79-85), and defects cluster (snippet 11 carries 5).",
+     "fit_note": "Fits a pilot; the declared limits keep it honest.",
+     "evidence": [
+      "corpus/MANIFEST.md:9",
+      "corpus/MANIFEST.md:32",
+      "corpus/truth/11.json"
+     ],
+     "planned": "Independent planter, one defect per snippet, more clean controls.",
+     "v1": [
+      {
+       "id": "typed",
+       "text": "Every defect typed with exact lines",
+       "met": true
+      },
+      {
+       "id": "independent-planter",
+       "text": "Planter outside the rater families",
+       "met": false
+      }
+     ],
+     "next": "Deferred to a scaled round (independent-planter).",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "round3",
+     "name": "Round 3 extension",
+     "craft": 8.0,
+     "fit": 7.0,
+     "weight": 3,
+     "weight_why": "It is the newest result and extends the question to tiers of one family.",
+     "craft_note": "Pre-registered before any call (round3/PRE_REGISTRATION_R3.md:3-4), generated results with a bootstrap and a limits section (round3/RESULTS.md:1-4, 136-144), tested (tests/test_round3.py). Not linked from the README or write-up.",
+     "fit_note": "Invisible from the front door, so it does not yet serve the showcase goal.",
+     "evidence": [
+      "round3/PRE_REGISTRATION_R3.md:3",
+      "round3/RESULTS.md",
+      "tests/test_round3.py"
+     ],
+     "planned": "Round 3 result summarized and linked from the README.",
+     "v1": [
+      {
+       "id": "prereg-r3",
+       "text": "Pre-registered before calls",
+       "met": true
+      },
+      {
+       "id": "linked",
+       "text": "README links round 3 with its outcome",
+       "met": false
+      }
+     ],
+     "next": "Add a round 3 line and link in the README status (linked).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "repro",
+   "name": "Reproducibility and engineering",
+   "why": "The write-up promises the numbers reproduce from a checkout.",
+   "categories": [
+    {
+     "id": "offline-repro",
+     "name": "Offline reproduction gate",
+     "craft": 9.0,
+     "fit": 9.5,
+     "weight": 5,
+     "weight_why": "The write-up's last paragraph stakes the study on reproduction.",
+     "craft_note": "make verify regenerates runs/RESULTS.json and diffs against git (Makefile:39-45); it printed 'OK: strict results reproduce byte-identical' on BASE. Stdlib only. Lenient and align outputs are not pinned (ROBUSTNESS_AUDIT_R2.md:268-269).",
+     "fit_note": "Directly delivers 'the numbers above reproduce from it'.",
+     "evidence": [
+      "Makefile:39",
+      "harness/metrics.py:151"
+     ],
+     "planned": "All three documented outputs pinned and checked.",
+     "v1": [
+      {
+       "id": "strict-pinned",
+       "text": "Strict output byte-identical to git",
+       "met": true
+      },
+      {
+       "id": "variants-pinned",
+       "text": "Lenient and align outputs pinned",
+       "met": false
+      }
+     ],
+     "next": "Pin the lenient and align outputs (variants-pinned).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "high",
+     "own": [
+      {
+       "id": "verify-run",
+       "text": "make verify passes on a clean checkout",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "tests",
+     "name": "Test suite",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "Tests are what keep the scorer from drifting silently.",
+     "craft_note": "68 pytest tests pass in under 1 s (bash bin/check.sh on BASE), including a pin against the committed results (tests/test_score.py:171). No tests for harness/align_report.py or harness/reconcile_audit.py.",
+     "fit_note": "Covers the code paths that produce published numbers.",
+     "evidence": [
+      "tests/test_score.py:171",
+      "tests/test_round3.py",
+      "bin/check.sh"
+     ],
+     "planned": "Every harness script that feeds a published number has a test.",
+     "v1": [
+      {
+       "id": "suite-green",
+       "text": "Suite passes",
+       "met": true
+      },
+      {
+       "id": "align-tested",
+       "text": "align_report has a test",
+       "met": false
+      }
+     ],
+     "next": "Add a test for align_report (align-tested).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high",
+     "own": [
+      {
+       "id": "pytest-run",
+       "text": "pytest tests passes",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "code-quality",
+     "name": "Harness code quality",
+     "craft": 7.0,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "A reviewer reading the scorer judges the whole study by it.",
+     "craft_note": "Clear module docstrings (harness/score.py:1-40), pure compute() (harness/metrics.py:57-59). Matcher constants are inline literals (harness/score.py:128 '<= 1', harness/score.py:137 'best_score = 2'), several imports per line (harness/score.py:13). ruff with its default rules reports 43 findings, mostly import order and style; pyflakes rules (F) report 0.",
+     "fit_note": "Readable enough to audit, which is the use here.",
+     "evidence": [
+      "harness/score.py:13",
+      "harness/score.py:128",
+      "harness/metrics.py:57"
+     ],
+     "planned": "Named constants, one import per line, ruff clean.",
+     "v1": [
+      {
+       "id": "pyflakes-clean",
+       "text": "No pyflakes findings",
+       "met": true
+      },
+      {
+       "id": "named-constants",
+       "text": "Matcher constants are named module constants",
+       "met": false
+      }
+     ],
+     "next": "Name the matcher constants without changing values (named-constants); needs owner sign-off since it touches the scorer.",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "variant-safety",
+     "name": "Variant runs cannot clobber the pin",
+     "craft": 9.0,
+     "fit": 9.0,
+     "weight": 3,
+     "weight_why": "The earlier audit found the reproduce path overwrote the pin.",
+     "craft_note": "Non-default modes write runs/RESULTS_<mode>.json (harness/metrics.py:45-54), covered by tests/test_score.py:177, and ignored in .gitignore:6.",
+     "fit_note": "Closes the W6 trap from ROBUSTNESS_AUDIT_R2.md.",
+     "evidence": [
+      "harness/metrics.py:45",
+      "tests/test_score.py:177",
+      ".gitignore"
+     ],
+     "planned": "Variant name recorded inside each results file too.",
+     "v1": [
+      {
+       "id": "separate-files",
+       "text": "Each mode writes its own file",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "deps",
+     "name": "Dependencies and environment",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 2,
+     "weight_why": "Fewer moving parts make reproduction easy.",
+     "craft_note": "Stdlib Python 3.10+ (Makefile:3-4, CLAUDE.md), pytest only for tests (bin/check.sh:3). The Python version and the pytest need are not stated in the README.",
+     "fit_note": "Fits a small offline study.",
+     "evidence": [
+      "Makefile:3",
+      "bin/check.sh:3"
+     ],
+     "planned": "README states Python version and test dependency.",
+     "v1": [
+      {
+       "id": "readme-env",
+       "text": "README names Python 3.10+ and pytest",
+       "met": false
+      }
+     ],
+     "next": "State the environment in the README (readme-env).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "live-runners",
+     "name": "Live review runners",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 2,
+     "weight_why": "They produced the data but are not needed to reproduce the scores.",
+     "craft_note": "harness/run_gemini_reviews.py and harness/run_codex_reviews.py shell out to vendor CLIs; README.md:59-61 says scoring is offline. Not rerunnable without accounts.",
+     "fit_note": "Documented honestly; re-running needs paid access.",
+     "evidence": [
+      "harness/run_gemini_reviews.py",
+      "harness/run_codex_reviews.py",
+      "README.md:59"
+     ],
+     "planned": "Runner versions and model ids recorded per run.",
+     "v1": [
+      {
+       "id": "documented",
+       "text": "README says runners need the CLIs",
+       "met": true
+      }
+     ],
+     "next": "Hold; re-running needs paid model access.",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "name": "Documentation and navigation",
+   "why": "A stranger must find the result, the data and the commands without help.",
+   "categories": [
+    {
+     "id": "readme-first",
+     "name": "README first screen",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 5,
+     "weight_why": "The portfolio links to the repo; the README is the first thing read.",
+     "craft_note": "Question, why it matters, write-up link and headline findings in the first 49 lines (README.md:1-49). Breaks its own house style with 8 em dashes (README.md:17, 21-33; CLAUDE.md house rules), and the Status section has no round 3 and no date (README.md:76-83).",
+     "fit_note": "Mostly serves a cold reader; the stale status undersells the newest work.",
+     "evidence": [
+      "README.md:1",
+      "README.md:17",
+      "README.md:76",
+      "CLAUDE.md"
+     ],
+     "planned": "What, why, result, how to run and dated status above the fold, in house style.",
+     "v1": [
+      {
+       "id": "what-why",
+       "text": "First paragraph says what and why",
+       "met": true
+      },
+      {
+       "id": "house-style",
+       "text": "No em dashes",
+       "met": false
+      },
+      {
+       "id": "status-dated",
+       "text": "Status is current and dated",
+       "met": false
+      }
+     ],
+     "next": "Fix style and status (house-style, status-dated).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "repo-map",
+     "name": "Repository map",
+     "craft": 6.0,
+     "fit": 6.0,
+     "weight": 4,
+     "weight_why": "Twelve top-level folders and files need a map.",
+     "craft_note": "'What's here' (README.md:19-33) lists 7 items; it omits round2/, round3/, probes/, tests/, protocol/, Makefile, docs/FORKING_PATHS.md and ROBUSTNESS_AUDIT_R2.md. CLAUDE.md has a fuller layout but is aimed at agents.",
+     "fit_note": "A reviewer cannot find the audit or round 3 from the README.",
+     "evidence": [
+      "README.md:19",
+      "CLAUDE.md"
+     ],
+     "planned": "Every top-level item named in one line in the README.",
+     "v1": [
+      {
+       "id": "all-listed",
+       "text": "Every top-level folder is in the README map",
+       "met": false
+      }
+     ],
+     "next": "Extend the map (all-listed).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "repro-docs",
+     "name": "Reproduce and check instructions",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 4,
+     "weight_why": "These are the commands a skeptic runs first.",
+     "craft_note": "Three commands (README.md:53-57) work. The checks comment says bin/check.sh 'runs make verify' (README.md:66) but it also runs pytest first (bin/check.sh:6-7); make repro and make verify are not mentioned.",
+     "fit_note": "Works, but hides the one-command gate.",
+     "evidence": [
+      "README.md:53",
+      "README.md:66",
+      "bin/check.sh:6",
+      "Makefile:6"
+     ],
+     "planned": "One-command reproduce and check, with accurate descriptions.",
+     "v1": [
+      {
+       "id": "make-targets",
+       "text": "README names make repro and make verify",
+       "met": false
+      },
+      {
+       "id": "check-accurate",
+       "text": "check.sh description matches the script",
+       "met": false
+      }
+     ],
+     "next": "Rewrite the two sections (make-targets, check-accurate).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "agent-guide",
+     "name": "Contributor and agent guide",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 2,
+     "weight_why": "It keeps future edits from breaking frozen records.",
+     "craft_note": "CLAUDE.md states build commands, layout, house rules and invariants (frozen pre-registrations, never lint corpus snippets).",
+     "fit_note": "Fits a solo research repo.",
+     "evidence": [
+      "CLAUDE.md"
+     ],
+     "planned": "A human-facing CONTRIBUTING note too.",
+     "v1": [
+      {
+       "id": "invariants",
+       "text": "Frozen files listed",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "house-style",
+     "name": "House style compliance",
+     "craft": 6.0,
+     "fit": 7.0,
+     "weight": 2,
+     "weight_why": "CLAUDE.md sets a no-em-dash rule for user-facing text.",
+     "craft_note": "8 em dashes in README.md and 7 in docs/FORKING_PATHS.md (published on Pages). The others (tests/test_round3.py:237, runs/human/PACKET.md) are a test and a run record.",
+     "fit_note": "Small, visible inconsistency.",
+     "evidence": [
+      "README.md:17",
+      "docs/FORKING_PATHS.md:31",
+      "CLAUDE.md"
+     ],
+     "planned": "Zero em dashes in user-facing text outside run records.",
+     "v1": [
+      {
+       "id": "no-dashes",
+       "text": "No em dashes in README or published docs",
+       "met": false
+      }
+     ],
+     "next": "Replace them (no-dashes).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Published write-up and site",
+   "why": "The showcase sends readers to the Pages write-up first.",
+   "categories": [
+    {
+     "id": "writeup-prose",
+     "name": "Write-up argument and prose",
+     "craft": 8.5,
+     "fit": 9.0,
+     "weight": 5,
+     "weight_why": "It is the artifact the showcase links as 'Read it'.",
+     "craft_note": "Plain-language box for non-specialists (docs/index.md:12-17), one claim per section, a table for each result (docs/index.md:91-95, 132-136), and an honest close. Long (240 lines) for a 9-minute read, and round 3 is absent.",
+     "fit_note": "Carries the study's thesis well.",
+     "evidence": [
+      "docs/index.md:12",
+      "docs/index.md:91",
+      "docs/index.md:212"
+     ],
+     "planned": "Same argument, every claim sourced, round 3 noted.",
+     "v1": [
+      {
+       "id": "plain-box",
+       "text": "Opening explains the stakes in plain words",
+       "met": true
+      },
+      {
+       "id": "round3-mention",
+       "text": "Round 3 noted with a link",
+       "met": false
+      }
+     ],
+     "next": "Owner decides whether to add a round 3 postscript (round3-mention).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "writeup-links",
+     "name": "Write-up links and references",
+     "craft": 6.5,
+     "fit": 7.0,
+     "weight": 3,
+     "weight_why": "A reader who doubts a sentence should reach its source in one click.",
+     "craft_note": "The 'pre-registration' link goes to the repo root, not the file (docs/index.md:60); 'its design is a note in the repo' has no link (docs/index.md:207-208); the byline link to '/' (docs/index.md:240) could not be checked offline.",
+     "fit_note": "Weakens the 'check it yourself' promise.",
+     "evidence": [
+      "docs/index.md:60",
+      "docs/index.md:207",
+      "docs/index.md:240"
+     ],
+     "planned": "Every reference links to the exact file.",
+     "v1": [
+      {
+       "id": "prereg-link",
+       "text": "Pre-registration link points to the file",
+       "met": false
+      },
+      {
+       "id": "followup-link",
+       "text": "Follow-up design is linked",
+       "met": false
+      }
+     ],
+     "next": "Point both links at the files (prereg-link, followup-link).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "site-build",
+     "name": "Site build and metadata",
+     "craft": 8.0,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "Social cards and titles decide how the link looks when shared.",
+     "craft_note": "Jekyll config with baseurl and sitemap (docs/_config.yml), layout with canonical, Open Graph and Twitter tags (docs/_layouts/default.html:1-30). Live render not checked in this pass.",
+     "fit_note": "Fits a single-article research site.",
+     "evidence": [
+      "docs/_config.yml",
+      "docs/_layouts/default.html"
+     ],
+     "planned": "Verified live render on mobile and desktop.",
+     "v1": [
+      {
+       "id": "meta-tags",
+       "text": "Canonical and OG tags present",
+       "met": true
+      },
+      {
+       "id": "live-checked",
+       "text": "Live page checked in a browser",
+       "met": false
+      }
+     ],
+     "next": "Check the live page in a browser (live-checked).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "publish-scope",
+     "name": "What the site publishes",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "Everything under docs/ goes live.",
+     "craft_note": "docs/ holds the write-up plus four research notes, all public by design (CLAUDE.md layout). The write-up carries an author contact card on purpose (docs/index.md:19-22).",
+     "fit_note": "Matches the stated intent.",
+     "evidence": [
+      "docs/index.md:19",
+      "CLAUDE.md"
+     ],
+     "planned": "An index page that links the four notes.",
+     "v1": [
+      {
+       "id": "intended",
+       "text": "Only intended files under docs/",
+       "met": true
+      },
+      {
+       "id": "notes-linked",
+       "text": "Notes linked from the write-up or an index",
+       "met": false
+      }
+     ],
+     "next": "Owner decides whether the notes get an index (notes-linked).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "showcase",
+   "name": "Showcase readiness",
+   "why": "A hiring reviewer opens this cold from the portfolio.",
+   "categories": [
+    {
+     "id": "cold-read",
+     "name": "Two-minute cold read",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 5,
+     "weight_why": "This is the bar the portfolio sets.",
+     "craft_note": "A reader gets the question, three results and the honesty move from README.md:1-49 and docs/index.md:6-17. The overclaims in the claims theme and the missing round 3 cost trust on a close read.",
+     "fit_note": "Serves the portfolio goal once the claims are tight.",
+     "evidence": [
+      "README.md:1",
+      "docs/index.md:6"
+     ],
+     "planned": "A skeptical reader finds no sentence that outruns the data.",
+     "v1": [
+      {
+       "id": "findings-visible",
+       "text": "Results visible in the first screen",
+       "met": true
+      },
+      {
+       "id": "no-overclaim",
+       "text": "No claim outruns the data",
+       "met": false
+      }
+     ],
+     "next": "Close the claims theme items (no-overclaim).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "hygiene",
+     "name": "Repository hygiene",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 2,
+     "weight_why": "Stray files make a research repo look careless.",
+     "craft_note": ".gitignore covers caches and variant results (.gitignore:1-8); no stray temp files in the tree; the smoke snippet 001 is documented (corpus/MANIFEST.md:3-4).",
+     "fit_note": "Fits.",
+     "evidence": [
+      ".gitignore",
+      "corpus/MANIFEST.md:3"
+     ],
+     "planned": "Same, with a note on the smoke artifacts in the README map.",
+     "v1": [
+      {
+       "id": "no-strays",
+       "text": "No stray or temp files tracked",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "license",
+     "name": "License clarity",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "Reuse terms matter for a public dataset.",
+     "craft_note": "MIT LICENSE present; README.md:85-87 says code is MIT and prose is the author's. The corpus and review data have no stated terms.",
+     "fit_note": "Clear for code, silent for data.",
+     "evidence": [
+      "LICENSE",
+      "README.md:85"
+     ],
+     "planned": "Code, prose and data terms all stated.",
+     "v1": [
+      {
+       "id": "code-licensed",
+       "text": "Code license present",
+       "met": true
+      },
+      {
+       "id": "data-terms",
+       "text": "Data terms stated",
+       "met": false
+      }
+     ],
+     "next": "Owner decision on data terms (data-terms).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "ci",
+     "name": "Automated checks",
+     "craft": 7.0,
+     "fit": 8.5,
+     "weight": 2,
+     "weight_why": "Checks keep the pin honest between edits.",
+     "craft_note": "No CI by explicit house rule (CLAUDE.md 'No GitHub Actions'); bin/check.sh is the local gate and passes.",
+     "fit_note": "Fits the owner's rule; a visitor sees no badge.",
+     "evidence": [
+      "CLAUDE.md",
+      "bin/check.sh"
+     ],
+     "planned": "Local gate documented and passing.",
+     "v1": [
+      {
+       "id": "local-gate",
+       "text": "Local check script exists and passes",
+       "met": true
+      }
+     ],
+     "next": "Hold under the house rule.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}
