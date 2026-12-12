@@ -1,0 +1,90 @@
+{
+  "snap": "review-2",
+  "area": "docs",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. Question, why, write-up link and headline findings now sit in README.md:1-40, above the map; zero em dashes; Status adds round 3 and a dated line (README.md:104-121). Short of 9: the opening paragraph is dense and there is no one-line 'how to check it yourself' above the fold. A cold reader gets what, why and the results in the first screen.",
+      "next": "Optional: a one-line 'check it yourself: make verify' near the top.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:1",
+        "README.md:19",
+        "README.md:120"
+      ],
+      "v1": {
+        "what-why": true,
+        "house-style": true,
+        "status-dated": true
+      }
+    },
+    {
+      "id": "docs.repo-map",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. 'What's here' (README.md:42-70) now names every top-level item, including round2/, round3/, probes/, protocol/, tests/, the audit and the forking-paths ledger, and flags snippet 001 as the smoke pilot. A reviewer can find the audit and round 3 from the README.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:42",
+        "README.md:64"
+      ],
+      "v1": {
+        "all-listed": true
+      }
+    },
+    {
+      "id": "docs.repro-docs",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. README.md:72-89 names make repro and make verify, the three commands, and which file each run writes; README.md:94 says bin/check.sh runs pytest then make verify, matching bin/check.sh:6-7. Commands rerun clean after the change. The one-command gate is now visible.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:72",
+        "README.md:94",
+        "bin/check.sh:6",
+        "Makefile:39"
+      ],
+      "v1": {
+        "make-targets": true,
+        "check-accurate": true
+      }
+    },
+    {
+      "id": "docs.agent-guide",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. CLAUDE.md states build commands, layout, house rules and invariants (frozen pre-registrations, never lint corpus snippets). Fits a solo research repo.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "invariants": true
+      }
+    },
+    {
+      "id": "docs.house-style",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. 0 em dashes in README.md, docs/index.md and docs/FORKING_PATHS.md after the cleanup (grep). Remaining ones are a test that asserts their absence (tests/test_round3.py:237) and a run record (runs/human/PACKET.md), which stay as recorded. User-facing text now follows CLAUDE.md.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md",
+        "docs/FORKING_PATHS.md:31",
+        "tests/test_round3.py:237"
+      ],
+      "v1": {
+        "no-dashes": true
+      }
+    }
+  ]
+}

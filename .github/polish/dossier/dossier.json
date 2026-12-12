@@ -3,7 +3,7 @@
  "game": "decorrelation-study",
  "title": "Decorrelation study",
  "eyebrow": "Polish dossier",
- "updated": "2026-12-12T04:04Z",
+ "updated": "2026-12-12T04:06Z",
  "boards": [],
  "review": {
   "snapshots": [
@@ -14,6 +14,14 @@
     "sha": "5999ec8cbb888d98294121beb4e523c0b15777d1",
     "judges": "Polish rater",
     "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+   },
+   {
+    "id": "review-2",
+    "date": "2026-12-12",
+    "label": "Polish round 1",
+    "sha": "6718b380010c1c67da8cab7af2123f05a5c4800b",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
    }
   ],
   "weights": {
@@ -105,6 +113,35 @@
          "numbers-rerun": "pass"
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0031",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. Every README number matches runs/RESULTS.json and round3/RESULTS.md. Best single now reads 27 strict, 28 lenient, with the 3-defect margin and the post-hoc 11-d5 named (README.md:21-25). The Claude-Gemini claim now states the sweep result, 12/12 lowest and 11/12 negative (README.md:32-37, matching docs/FORKING_PATHS.md:99-104). H4 has its line (README.md:38-40). Short of 9: the README links runs/RESULTS_model_only.md, which still carries two stale sentences. Now serves the fail-honestly objective sentence by sentence.",
+        "next": "Hold; the last step is the owner's erratum on the results record.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:21",
+         "README.md:32",
+         "README.md:38",
+         "runs/RESULTS.json",
+         "docs/FORKING_PATHS.md:99"
+        ],
+        "v1": {
+         "numbers-match": true,
+         "qualified": true,
+         "h4-verdict": true
+        },
+        "checks": {
+         "numbers-rerun": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -162,6 +199,32 @@
          "gap-size": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0032",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. Authorship now matches corpus/MANIFEST.md:32 (docs/index.md:45-50, 68-71); the Claude-Gemini sentence states least-correlated everywhere and anti-correlated in 11 of 12 sweep cells (docs/index.md:161-165); the gap sentence gives 0.06 to 0.10 in three of four variants (docs/index.md:142-144). Tables unchanged. Short of 9: the owner has not yet confirmed the reworded sentences read in their voice. The write-up now practices the measurement honesty it argues for.",
+        "next": "Owner confirms the reworded sentences.",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:45",
+         "docs/index.md:68",
+         "docs/index.md:142",
+         "docs/index.md:161",
+         "corpus/MANIFEST.md:32"
+        ],
+        "v1": {
+         "authorship": true,
+         "anti-corr": true,
+         "gap-size": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -210,6 +273,29 @@
          "erratum": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0033",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.5, weight 4. All three tables match runs/RESULTS.json. Two sentences are stale against later audits: 'flips on a single adjudication call' (runs/RESULTS_model_only.md:37) though the line-gap knob also flips H2 (docs/FORKING_PATHS.md:61-77), and 'phi gaps between the top two pairs are 0.06-0.09' (runs/RESULTS_model_only.md:45) though the lenient 30-defect gap is 0.27. CLAUDE.md marks published results as a research record that is never overwritten, so the fix is an owner call, not a silent edit.",
+        "next": "Owner decides whether to add a dated erratum note (erratum).",
+        "confidence": "high",
+        "evidence": [
+         "runs/RESULTS_model_only.md:37",
+         "runs/RESULTS_model_only.md:45",
+         "CLAUDE.md"
+        ],
+        "v1": {
+         "tables-match": true,
+         "erratum": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -253,6 +339,28 @@
          "h4-readme": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0034",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. README.md:38-40 now gives H4 with its counts (17 all caught, 0 all missed, 13 split, from harness/metrics.py). The write-up and runs/RESULTS_model_only.md still do not mention H4. Every pre-registered hypothesis now has a visible verdict at the front door.",
+        "next": "Optional: one H4 sentence in the write-up, owner's call.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:38",
+         "PRE_REGISTRATION.md:40",
+         "harness/metrics.py:10"
+        ],
+        "v1": {
+         "h4-readme": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -294,6 +402,29 @@
          "status-current": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0035",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. corpus/MANIFEST.md:54-67 now records that the reviews are done, H3 was reframed, and 11-d5 entered after reviews, names runs/gemini_audit/RECONCILIATION.md as the earlier 29-defect record and corpus/truth/ as current, and points to docs/FORKING_PATHS.md knob B. RECONCILIATION.md itself still says 'ground truth of record' (runs/gemini_audit/RECONCILIATION.md:1). A reader of the corpus now sees the 29-to-30 step where they look.",
+        "next": "Hold; RECONCILIATION.md is a dated record.",
+        "confidence": "high",
+        "evidence": [
+         "corpus/MANIFEST.md:54",
+         "runs/gemini_audit/RECONCILIATION.md:68",
+         "docs/FORKING_PATHS.md:39"
+        ],
+        "v1": {
+         "29-30-note": true,
+         "status-current": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -338,6 +469,29 @@
          "frozen-next": true
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0036",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 93,
+        "vision": 100,
+        "why": "Polish craft 9.0, fit 9.5, weight 5. Pre-registration frozen before data (PRE_REGISTRATION.md), the missed 1.20x bar ships (README.md:20-25), H2 shipped as unresolved (README.md:26-31), H3 withdrawn rather than faked (README.md:104-111), and an adversarial audit is in the repo (ROBUSTNESS_AUDIT_R2.md:14-33). Held back from 10 by the post-hoc 11-d5 adjudication (docs/FORKING_PATHS.md:39-58). Directly delivers the objective.",
+        "next": "Hold; round 2 pre-registration already freezes the knobs.",
+        "confidence": "high",
+        "evidence": [
+         "PRE_REGISTRATION.md",
+         "ROBUSTNESS_AUDIT_R2.md:14",
+         "README.md:26"
+        ],
+        "v1": {
+         "nulls-ship": true,
+         "frozen-next": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -390,6 +544,29 @@
          "constants-frozen": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0042",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 9.0, weight 4. Hypotheses, metrics, decision rule and five declared limitations (PRE_REGISTRATION.md:60-100); amendment logged before data. Matcher constants were not named (docs/FORKING_PATHS.md:80-93). Fits the pilot goal; the gaps are documented and frozen for round 2 (round2/PRE_REGISTRATION_R2.md).",
+        "next": "Round 2 pre-registration already covers constants-frozen; nothing to do until a new round runs.",
+        "confidence": "high",
+        "evidence": [
+         "PRE_REGISTRATION.md:60",
+         "PRE_REGISTRATION_AMENDMENT.md",
+         "round2/PRE_REGISTRATION_R2.md"
+        ],
+        "v1": {
+         "limits-declared": true,
+         "constants-frozen": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -433,6 +610,28 @@
          "sweep-script": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0043",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. docs/FORKING_PATHS.md names five knobs with verified numbers and a 12-cell sweep (docs/FORKING_PATHS.md:95-111). The sweep code is not in the repo ('no new analysis code shipped', docs/FORKING_PATHS.md:18), so the 11/12 and 12/12 results cannot be rerun from a checkout. Fits; a stranger can follow the reasoning but not rerun the sweep.",
+        "next": "Commit a small sweep script that drives harness/score.py and prints the 12 cells (sweep-script).",
+        "confidence": "high",
+        "evidence": [
+         "docs/FORKING_PATHS.md:18",
+         "docs/FORKING_PATHS.md:95"
+        ],
+        "v1": {
+         "ledger": true,
+         "sweep-script": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -477,6 +676,29 @@
          "bigger-n": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0044",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 60,
+        "vision": 0,
+        "why": "Polish craft 5.5, fit 6.5, weight 4. Round 1 reports phi point estimates with no intervals (runs/RESULTS_model_only.md:39-43); false-positive rates rest on 4 controls (ROBUSTNESS_AUDIT_R2.md:156-158). Round 3 does add a bootstrap interval (round3/RESULTS.md:32). The study says so openly, which serves the honesty goal, but the core numbers stay inside the noise.",
+        "next": "Needs new data; deferred to a future round (intervals, bigger-n).",
+        "confidence": "high",
+        "evidence": [
+         "runs/RESULTS_model_only.md:39",
+         "round3/RESULTS.md:32",
+         "ROBUSTNESS_AUDIT_R2.md:156"
+        ],
+        "v1": {
+         "intervals": false,
+         "bigger-n": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -521,6 +743,29 @@
          "independent-planter": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0045",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. 30 defects over 7 types (corpus/MANIFEST.md:9-14), self-checked by separate agents and blind-audited by Gemini (corpus/MANIFEST.md:32-44). The planter is also a rater family (PRE_REGISTRATION.md:79-85), and defects cluster (snippet 11 carries 5). Fits a pilot; the declared limits keep it honest.",
+        "next": "Deferred to a scaled round (independent-planter).",
+        "confidence": "high",
+        "evidence": [
+         "corpus/MANIFEST.md:9",
+         "corpus/MANIFEST.md:32",
+         "corpus/truth/11.json"
+        ],
+        "v1": {
+         "typed": true,
+         "independent-planter": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -565,6 +810,29 @@
          "linked": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0046",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. Pre-registered before any call (round3/PRE_REGISTRATION_R3.md:3-4), generated results with a bootstrap and a limits section (round3/RESULTS.md), tested (tests/test_round3.py). Now summarized in the README with its outcome and interval (README.md:113-119). Not in the write-up. Visible from the front door; the write-up still predates it.",
+        "next": "Owner decides on a write-up postscript.",
+        "confidence": "high",
+        "evidence": [
+         "round3/PRE_REGISTRATION_R3.md:3",
+         "round3/RESULTS.md:32",
+         "README.md:113"
+        ],
+        "v1": {
+         "prereg-r3": true,
+         "linked": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -619,6 +887,31 @@
          "verify-run": "pass"
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0047",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 93,
+        "vision": 50,
+        "why": "Polish craft 9.0, fit 9.5, weight 5. make verify regenerates runs/RESULTS.json and diffs against git (Makefile:39-45); it printed 'OK: strict results reproduce byte-identical' on BASE. Stdlib only. Lenient and align outputs are not pinned (ROBUSTNESS_AUDIT_R2.md:268-269). Directly delivers 'the numbers above reproduce from it'.",
+        "next": "Pin the lenient and align outputs (variants-pinned).",
+        "confidence": "high",
+        "evidence": [
+         "Makefile:39",
+         "harness/metrics.py:151"
+        ],
+        "v1": {
+         "strict-pinned": true,
+         "variants-pinned": false
+        },
+        "checks": {
+         "verify-run": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -672,6 +965,32 @@
          "pytest-run": "pass"
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0048",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 4. 68 pytest tests pass in under 1 s (bash bin/check.sh on BASE), including a pin against the committed results (tests/test_score.py:171). No tests for harness/align_report.py or harness/reconcile_audit.py. Covers the code paths that produce published numbers.",
+        "next": "Add a test for align_report (align-tested).",
+        "confidence": "high",
+        "evidence": [
+         "tests/test_score.py:171",
+         "tests/test_round3.py",
+         "bin/check.sh"
+        ],
+        "v1": {
+         "suite-green": true,
+         "align-tested": false
+        },
+        "checks": {
+         "pytest-run": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -722,6 +1041,29 @@
          "named-constants": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0049",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 8.0, weight 3. Clear module docstrings (harness/score.py:1-40), pure compute() (harness/metrics.py:57-59). Matcher constants are inline literals (harness/score.py:128 '<= 1', harness/score.py:137 'best_score = 2'), several imports per line (harness/score.py:13). ruff with its default rules reports 43 findings, mostly import order and style; pyflakes rules (F) report 0. Readable enough to audit, which is the use here.",
+        "next": "Name the matcher constants without changing values (named-constants); needs owner sign-off since it touches the scorer.",
+        "confidence": "high",
+        "evidence": [
+         "harness/score.py:13",
+         "harness/score.py:128",
+         "harness/metrics.py:57"
+        ],
+        "v1": {
+         "pyflakes-clean": true,
+         "named-constants": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -765,6 +1107,28 @@
          "separate-files": true
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0050",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 90,
+        "vision": 100,
+        "why": "Polish craft 9.0, fit 9.0, weight 3. Non-default modes write runs/RESULTS_<mode>.json (harness/metrics.py:45-54), covered by tests/test_score.py:177, and ignored in .gitignore:6. Closes the W6 trap from ROBUSTNESS_AUDIT_R2.md.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "harness/metrics.py:45",
+         "tests/test_score.py:177",
+         ".gitignore"
+        ],
+        "v1": {
+         "separate-files": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -803,6 +1167,28 @@
          "readme-env": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0051",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 93,
+        "vision": 100,
+        "why": "Polish craft 9.0, fit 9.5, weight 2. README.md:74 states Python 3.10+, standard library only, no network; README.md:94 says the checks need pytest. No requirements file declares pytest. Fits a small offline study.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:74",
+         "README.md:94",
+         "Makefile:3"
+        ],
+        "v1": {
+         "readme-env": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -842,6 +1228,28 @@
          "documented": true
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0052",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 100,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. harness/run_gemini_reviews.py and harness/run_codex_reviews.py shell out to vendor CLIs; README.md:87-89 says scoring is offline. Not rerunnable without accounts. Documented honestly; re-running needs paid access.",
+        "next": "Hold; re-running needs paid model access.",
+        "confidence": "high",
+        "evidence": [
+         "harness/run_gemini_reviews.py",
+         "harness/run_codex_reviews.py",
+         "README.md:87"
+        ],
+        "v1": {
+         "documented": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -892,6 +1300,30 @@
          "status-dated": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0037",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. Question, why, write-up link and headline findings now sit in README.md:1-40, above the map; zero em dashes; Status adds round 3 and a dated line (README.md:104-121). Short of 9: the opening paragraph is dense and there is no one-line 'how to check it yourself' above the fold. A cold reader gets what, why and the results in the first screen.",
+        "next": "Optional: a one-line 'check it yourself: make verify' near the top.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:1",
+         "README.md:19",
+         "README.md:120"
+        ],
+        "v1": {
+         "what-why": true,
+         "house-style": true,
+         "status-dated": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -938,6 +1370,27 @@
          "all-listed": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0038",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. 'What's here' (README.md:42-70) now names every top-level item, including round2/, round3/, probes/, protocol/, tests/, the audit and the forking-paths ledger, and flags snippet 001 as the smoke pilot. A reviewer can find the audit and round 3 from the README.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:42",
+         "README.md:64"
+        ],
+        "v1": {
+         "all-listed": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -979,6 +1432,30 @@
          "check-accurate": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0039",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. README.md:72-89 names make repro and make verify, the three commands, and which file each run writes; README.md:94 says bin/check.sh runs pytest then make verify, matching bin/check.sh:6-7. Commands rerun clean after the change. The one-command gate is now visible.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:72",
+         "README.md:94",
+         "bin/check.sh:6",
+         "Makefile:39"
+        ],
+        "v1": {
+         "make-targets": true,
+         "check-accurate": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1020,6 +1497,26 @@
          "invariants": true
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0040",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. CLAUDE.md states build commands, layout, house rules and invariants (frozen pre-registrations, never lint corpus snippets). Fits a solo research repo.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md"
+        ],
+        "v1": {
+         "invariants": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1059,6 +1556,28 @@
          "no-dashes": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0041",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. 0 em dashes in README.md, docs/index.md and docs/FORKING_PATHS.md after the cleanup (grep). Remaining ones are a test that asserts their absence (tests/test_round3.py:237) and a run record (runs/human/PACKET.md), which stay as recorded. User-facing text now follows CLAUDE.md.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md",
+         "docs/FORKING_PATHS.md:31",
+         "tests/test_round3.py:237"
+        ],
+        "v1": {
+         "no-dashes": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1107,6 +1626,29 @@
          "round3-mention": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0057",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 9.0, weight 5. Plain-language box for non-specialists (docs/index.md:12-17), one claim per section, a table for each result (docs/index.md:93-97, 135-139), and an honest close. Long (246 lines) for a 9-minute read, and round 3 is absent. Carries the study's thesis well.",
+        "next": "Owner decides whether to add a round 3 postscript (round3-mention).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:12",
+         "docs/index.md:93",
+         "docs/index.md:218"
+        ],
+        "v1": {
+         "plain-box": true,
+         "round3-mention": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1151,6 +1693,29 @@
          "followup-link": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0058",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. The pre-registration link now points at the file (docs/index.md:61) and the follow-up design is linked (docs/index.md:213-214). The byline link to '/' (docs/index.md:246) was not checked live. Two of three references now reach their source in one click.",
+        "next": "Check the byline link on the live site (live-checked under site.site-build).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:61",
+         "docs/index.md:214",
+         "docs/index.md:246"
+        ],
+        "v1": {
+         "prereg-link": true,
+         "followup-link": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1194,6 +1759,28 @@
          "live-checked": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0059",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.5, weight 3. Jekyll config with baseurl and sitemap (docs/_config.yml), layout with canonical, Open Graph and Twitter tags (docs/_layouts/default.html:1-30). Live render not checked in this pass. Fits a single-article research site.",
+        "next": "Check the live page in a browser (live-checked).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_config.yml",
+         "docs/_layouts/default.html"
+        ],
+        "v1": {
+         "meta-tags": true,
+         "live-checked": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1237,6 +1824,28 @@
          "notes-linked": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0060",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. docs/ holds the write-up plus four research notes, all public by design (CLAUDE.md layout). The write-up carries an author contact card on purpose (docs/index.md:19-22). Matches the stated intent.",
+        "next": "Owner decides whether the notes get an index (notes-linked).",
+        "confidence": "high",
+        "evidence": [
+         "docs/index.md:19",
+         "CLAUDE.md"
+        ],
+        "v1": {
+         "intended": true,
+         "notes-linked": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1288,6 +1897,29 @@
          "no-overclaim": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0053",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.5, weight 5. README.md:1-40 gives the question, results with their qualifiers and the honesty move; the write-up's three overstatements are fixed (docs/index.md:45, 142, 161). A close reader who follows the README link to runs/RESULTS_model_only.md still meets two stale sentences (runs/RESULTS_model_only.md:37, 45). Serves the portfolio goal; one linked record still lags.",
+        "next": "Owner erratum on the results record closes the last gap.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:1",
+         "docs/index.md:161",
+         "runs/RESULTS_model_only.md:37"
+        ],
+        "v1": {
+         "findings-visible": true,
+         "no-overclaim": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1330,6 +1962,27 @@
          "no-strays": true
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0054",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. .gitignore covers caches and variant results (.gitignore:1-8); no stray temp files in the tree; the smoke snippet 001 is documented (corpus/MANIFEST.md:3-4). Fits.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         ".gitignore",
+         "corpus/MANIFEST.md:3"
+        ],
+        "v1": {
+         "no-strays": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1369,6 +2022,28 @@
          "data-terms": false
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0055",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. MIT LICENSE present; README.md:123-125 says code is MIT and prose is the author's. The corpus and review data have no stated terms. Clear for code, silent for data.",
+        "next": "Owner decision on data terms (data-terms).",
+        "confidence": "high",
+        "evidence": [
+         "LICENSE",
+         "README.md:125"
+        ],
+        "v1": {
+         "code-licensed": true,
+         "data-terms": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
@@ -1411,6 +2086,27 @@
          "local-gate": true
         },
         "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md"
+       },
+       {
+        "id": "r0056",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 100,
+        "why": "Polish craft 7.0, fit 8.5, weight 2. No CI by explicit house rule (CLAUDE.md 'No GitHub Actions'); bin/check.sh is the local gate and passes. Fits the owner's rule; a visitor sees no badge.",
+        "next": "Hold under the house rule.",
+        "confidence": "high",
+        "evidence": [
+         "CLAUDE.md",
+         "bin/check.sh"
+        ],
+        "v1": {
+         "local-gate": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md"
        }
       ],
       "rubric": {
