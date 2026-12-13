@@ -235,6 +235,37 @@ are all in the [repository](https://github.com/KiwiMaddog2020/decorrelation-stud
 and the numbers above reproduce from it. If they do not reproduce on your machine,
 that is a bug, and I want to hear about it.
 
+## December 2026 update
+
+*Added 2026-12-13. The findings above are unchanged; this note only adds two
+later rounds.*
+
+Two follow-up rounds asked a narrower question inside one family: does a second
+review from a *different* Claude tier (Haiku, Sonnet, Opus, Fable) find more
+than a second review from the *same* tier? Both used the same 20 snippets, the
+same answer key and the same scorer, each with its own pre-registration.
+
+- **Round 3 (November 2026)**, two reviews per tier: cross-tier pairs gained
+  0.04 defects more than same-tier pairs. Verdict: a second look is just as good.
+- **Round 4 (December 2026)**, five reviews per tier (four for Haiku, after one
+  review was dropped under the pre-registered audit rule): cross-tier pairs
+  gained 0.30 defects more, with a 95% interval of -0.39 to 0.99. Same verdict.
+  A permutation test does find that tiers differ in *which* defects they miss
+  (p = 0.0005), but on this corpus that difference is worth well under one
+  defect per pair.
+
+Every review caught 22 to 27 of the 30 defects, so there is little room for any
+pair to gain, as the round 4 pre-registration said before any run. The contrast with the July
+results is still the useful part: today's Claude tiers overlap far more with
+each other (mean phi 0.51 across tiers) than Claude, Codex and Gemini did with
+each other in July (mean phi 0.14). That comparison also mixes in a change of
+prompt format, so treat it as a description, not a test. Within one family, a
+different tier is closer to a second look than to a different checker. New
+Codex and Gemini runs were not possible this time and are still pending.
+
+Details: [round 3](https://github.com/KiwiMaddog2020/decorrelation-study/tree/main/round3)
+and [round 4](https://github.com/KiwiMaddog2020/decorrelation-study/blob/main/round4/RESULT.md).
+
 ---
 
 <p class="byline"><em>I build agentic systems across multiple coding LLMs. More of my research notes are <a href="/">here</a>.</em></p>
