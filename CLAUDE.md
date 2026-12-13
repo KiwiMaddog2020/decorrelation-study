@@ -23,6 +23,7 @@ or cover for each other. Write-up is in docs/.
 - probes/: follow-up probe and its protocol.
 - round2/: round 2 pre-registration.
 - round3/: Claude tiers study: tooling, pre-registration, and its data.
+- round4/: December 2026 replication of round 3 with five reviews per tier.
 - tests/: pytest suite (never writes inside the repo).
 - protocol/: reviewer prompt.
 - docs/: GitHub Pages source for the write-up (the only published folder).
