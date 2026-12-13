@@ -210,3 +210,18 @@ with different model versions, so differences mix model, family and format.
 
 Planned: 80 helper calls (20 per tier), at most 100 with reruns. Actual counts
 per tier go in `round4/RESULT.md`.
+
+## Amendment 1 (2026-12-13, after the first call, before any scoring)
+
+The first helper call (haiku, r3-b1) showed that the helper harness requires
+every subagent to end its turn through a hand-back tool (`SubagentHandback`,
+logged under two names, one with an MCP prefix). The helper does not choose
+this; the harness instructs it. Under the Audit rule above, which counts any
+MCP tool as a violation, every call would be excluded. Round 3's audit listed
+the same tool and treated it as allowed.
+
+Change: the hand-back tool is allowed, provided its message is short (at most
+200 characters; the helpers are told to reply "done") so no review content
+travels outside the answer file. Every other rule is unchanged. The first
+call's answer was not scored or read for content when this was written; it
+was only checked to exist.
