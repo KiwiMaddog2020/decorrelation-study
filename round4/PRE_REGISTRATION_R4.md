@@ -225,3 +225,8 @@ Change: the hand-back tool is allowed, provided its message is short (at most
 travels outside the answer file. Every other rule is unchanged. The first
 call's answer was not scored or read for content when this was written; it
 was only checked to exist.
+
+Correction to Amendment 1 (2026-12-13, same day): to check that the file
+existed and had the expected section format, its first 600 characters were
+displayed in the orchestrating session. Nothing was scored and no decision was
+made from its content.
