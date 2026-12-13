@@ -1,0 +1,12 @@
+=== SNIPPET 15 ===
+19-21 | spec-violation | The docstring says each amount is converted at its rate and then rounded, but the code rounds value * 100 to whole minor units before applying the rate, discarding sub-cent precision before conversion.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 03 ===
+32-34 | concurrency | The capacity check runs under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity.
+40-42 | boundary | The timeout is re-applied in full on every pass through the while loop, so spurious wakeups extend the total wait beyond the requested timeout.
+=== SNIPPET 09 ===
+23-26 | logic | Resetting _last to now whenever any token is minted discards the fractional remainder of elapsed * rate, so tokens are under-granted over time.
+30-35 | concurrency | The available count is read under the lock but the decrement happens after the lock is released, so two threads can both see one token and both be allowed.
+=== SNIPPET 12 ===
+26 | logic | The weighted average divides the weighted sum by the number of contributing rows instead of the sum of their weights, so the result is wrong whenever weights are not all equal to 1.

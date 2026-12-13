@@ -1,0 +1,1 @@
+line 17 | logic | The last_name or first_name value can be None or non-string (get only defaults when the key is absent), so casefold() raises an error; also casefold on the two keys does not give a locale-aware directory order.

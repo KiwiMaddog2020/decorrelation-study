@@ -1,0 +1,2 @@
+23 | boundary | range stops at len(lines)-1, so the last line is dropped when the text has no trailing newline.
+7 | spec-violation | splitting on every comma ignores quoted fields, so a quoted cell containing a comma is split into extra columns and misaligns the row.

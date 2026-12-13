@@ -1,0 +1,2 @@
+23-26 | logic | Resetting _last to now whenever any token is minted discards the fractional remainder of elapsed * rate, so tokens are under-granted over time.
+30-35 | concurrency | The available count is read under the lock but the decrement happens after the lock is released, so two threads can both see one token and both be allowed.

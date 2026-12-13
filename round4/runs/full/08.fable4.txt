@@ -1,0 +1,1 @@
+line 20, bisect_left(ids, cursor) | boundary | The cursor is documented as exclusive, but bisect_left returns the index of the cursor item itself, so every page after the first starts with the last item already delivered, duplicating it and shifting each page by one.

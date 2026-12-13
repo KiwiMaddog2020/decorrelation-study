@@ -1,0 +1,3 @@
+Line 20 | boundary | `range(1, attempts)` runs only `attempts - 1` iterations, so the function makes one fewer call than requested and with `attempts=1` never calls `fn` at all, instead raising a misleading `TransientError`.
+Lines 25-29 | logic | The backoff sleep runs after every failure including the final one, so the caller waits the longest delay for nothing before the last exception is re-raised.
+Line 25 | logic | Because `i` starts at 1 the first delay is `base_delay * factor` rather than `base_delay`, so every backoff is one factor step longer than the documented base delay implies.

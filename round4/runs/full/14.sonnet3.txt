@@ -1,0 +1,2 @@
+21-25 (fingerprint) | logic | The fallback key leaves out the query string, the caller identity and the relevant headers, so different users or different requests can share a key and get another request's stored result.
+24 | logic | Using get_json(silent=True) or {} turns an unparseable or non-JSON body into {}, so different invalid or non-JSON bodies all get the same key.

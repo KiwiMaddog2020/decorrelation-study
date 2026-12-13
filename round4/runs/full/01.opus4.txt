@@ -1,0 +1,2 @@
+lines 18-20 | logic | A later duplicate always overwrites the stored event regardless of its ts, so if events are not already in timestamp order the function keeps the last-seen event rather than the most recent one as the docstring requires.
+lines 18-19 (seen_keys list) | performance | Membership tests and index lookups on a list make deduplication O(n^2), which is very slow for large ingestion batches where a dict would be O(n).

@@ -1,0 +1,2 @@
+lines 18-24 (convert_all) | logic | The rate is applied after the amount is already rounded to source minor units, and the result is rounded to integer minor units of the target currency without accounting for differing minor-unit exponents, so a fixed factor of 100 is assumed and double rounding can introduce error.
+line 18 (get_rate call) | boundary | A zero, negative, or missing rate from get_rate is not validated, so it silently yields zero or negative converted amounts.

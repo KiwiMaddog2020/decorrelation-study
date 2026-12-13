@@ -1,0 +1,2 @@
+lines 19-22 (minor * rate) | logic | The amount is converted to minor units with a factor of 100 before the rate is applied, which is fine for 2-decimal currencies but ignores the actual minor-unit exponent of the source and target currencies (such as JPY or KWD), giving wrong results.
+line 18 (get_rate(currency)) | api-misuse | The rate is fetched once per amount with no caching or validation, and a missing, zero or negative rate is not rejected, so bad rates silently produce wrong amounts.

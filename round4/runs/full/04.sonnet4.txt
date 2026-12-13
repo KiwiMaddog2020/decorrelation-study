@@ -1,0 +1,2 @@
+line 23 | boundary | The loop range stops at len(lines) - 1, so the last line is never parsed and the final data row is silently dropped.
+line 7 / line 17 | logic | Splitting on "," and "\n" ignores quoted fields and "\r\n" line endings, so quoted commas or embedded newlines corrupt the rows and a trailing "\r" is left on the last cell.

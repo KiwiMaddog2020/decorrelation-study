@@ -1,0 +1,1 @@
+line 31 | spec-violation | The docstring and comment say bankers rounding (round half to even), but quantize uses ROUND_HALF_UP, so half-cent tax amounts round differently than documented and than the accounting system's convention.

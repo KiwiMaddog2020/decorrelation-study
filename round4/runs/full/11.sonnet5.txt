@@ -1,0 +1,3 @@
+42 (set_active_tenant) | security | The tenant value is interpolated straight into the SQL with string formatting, allowing SQL injection through the search_path statement.
+33-38 (release) | logic | Connections are returned to the idle list without a rollback or reset, so open transactions and the tenant search_path leak to the next user of the connection, causing cross-tenant data exposure.
+22-31 (acquire) | logic | Pool never closes or discards surplus or broken connections, and idle connections are not checked for liveness, so a stale connection can be handed out.

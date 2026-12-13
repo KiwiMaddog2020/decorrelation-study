@@ -1,0 +1,2 @@
+lines 31-34, put | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity, and the deque is mutated without the lock that guards get and __len__.
+lines 40-42, get wait loop | logic | Each loop iteration waits for the full timeout again, so if a consumer is woken but another consumer takes the item first, the total blocking time can greatly exceed the requested timeout.

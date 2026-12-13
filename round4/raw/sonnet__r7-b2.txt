@@ -1,0 +1,14 @@
+=== SNIPPET 20 ===
+NO DEFECTS FOUND
+=== SNIPPET 07 ===
+get (line 16-20) | logic | get() never calls move_to_end, so reads do not refresh recency and the cache evicts by insertion/update order rather than least-recently-used, violating LRU semantics.
+=== SNIPPET 13 ===
+can_access line 27-32 | security | Role checks use substring matching against a space-joined string, so a role like "superadmin" or "administrator" matches "admin" and grants full access, and a required_role that is a substring of any role is wrongly satisfied.
+=== SNIPPET 10 ===
+line 25-26 | logic | Compares against datetime.utcnow() (current wall-clock date/time in UTC) instead of the local time, so events on today's date are wrongly rejected after 17:00 UTC (and the check mixes UTC time with local close_time), making results depend on when the function is called rather than on ts.
+line 25 | api-misuse | datetime.utcnow() is deprecated and returns a naive datetime, and its date/time are compared to local-zone values.
+=== SNIPPET 11 ===
+set_active_tenant line 42 | security | The tenant value is interpolated directly into the SET search_path SQL via string formatting, allowing SQL injection and cross-tenant schema access.
+release line 33-38 | logic | release does not roll back or reset the connection state (open transaction, search_path set by set_active_tenant), so a connection returned to the pool leaks tenant context and uncommitted state to the next user.
+acquire line 26-27 | concurrency | psycopg2.connect is called while holding the lock, blocking all other acquire/release calls during a slow network connection.
+release line 34-38 | logic | release does not check that conn was actually acquired from this pool and can add the same connection to the idle list twice if released twice, handing one connection to two callers.

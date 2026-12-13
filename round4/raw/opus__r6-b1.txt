@@ -1,0 +1,14 @@
+=== SNIPPET 11 ===
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL string with %, allowing SQL injection through a crafted tenant name.
+line 33-38 (release) | security | Connections are returned to the idle pool without resetting session state (search_path, open transaction), so the next borrower can silently run queries against the previous tenant's schema or inside a leftover aborted/open transaction.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 15 ===
+lines 19-24 (convert_all) | logic | The amount is rounded to whole source minor units before multiplying by the rate, so rounding happens twice and the converted result can be off by a cent compared with converting first and rounding once.
+=== SNIPPET 04 ===
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one line early, so the last data row is silently dropped whenever the text does not end with a trailing newline.
+line 7 (_split_fields) | spec-violation | Splitting on every comma ignores CSV quoting, so quoted fields containing commas or quotes are split into the wrong cells and misaligned with the header.
+line 28 (zip(header, cells)) | logic | zip silently truncates rows that have more cells than the header, discarding data without any error.
+=== SNIPPET 02 ===
+line 21 (get_token) | api-misuse | datetime.utcnow() returns a naive datetime that is compared against the timezone-aware _expires_at, raising TypeError on every call so no token is ever obtained.
+lines 21-22 (get_token) | concurrency | The expiry check is done outside the lock and not rechecked inside it, so concurrent callers that all see an expired token each perform a redundant refresh request.

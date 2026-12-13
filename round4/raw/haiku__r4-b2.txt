@@ -1,0 +1,17 @@
+=== SNIPPET 11 ===
+line 42 | security | set_active_tenant %-formats the caller-supplied tenant into an SQL identifier, so a crafted tenant value can inject arbitrary SQL or redirect the search_path to another schema.
+lines 33-38 | concurrency | release() never checks that the connection is currently checked out, so releasing the same connection twice appends it to _idle twice and two later acquirers receive the same connection.
+line 38 | logic | release() returns the connection to the idle list without rolling back any open transaction, so the next acquirer can inherit uncommitted or aborted transaction state.
+lines 40-42 | security | The search_path set by set_active_tenant persists on the pooled connection and nothing resets it, so a later checkout can query the previous tenant's schema.
+lines 23-27 | performance | psycopg2.connect() runs while _lock is held, so a slow or unreachable database serializes every acquire() and release() call behind one connection attempt.
+=== SNIPPET 14 ===
+line 23 | logic | The fingerprint uses request.path, which omits the query string, so requests that differ only in query parameters share a key and the second is treated as a retry of the first.
+line 24 | logic | get_json(silent=True) returns None for any non-JSON body and the code substitutes {}, so distinct non-JSON bodies with the same method and path collapse to one key and are wrongly deduplicated.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+lines 32-35 | concurrency | The lock is released after reading self.tokens (line 32) and before decrementing it (line 35), so concurrent callers can all pass the check and overdraw the bucket past zero.
+lines 17, 21 | logic | time.time() is the wall clock, so a backward clock adjustment makes elapsed negative and stalls refill until the clock catches up; time.monotonic() is the correct source.
+=== SNIPPET 01 ===
+lines 18-19 | performance | seen_keys is a list, so each membership test and index() call scans linearly, making dedupe_events O(n^2) in the number of events.
+line 20 | spec-violation | The docstring says the most recent event by the ts field is kept, but line 20 keeps whichever occurrence comes later in the input, so out-of-order input retains an older event.

@@ -1,0 +1,14 @@
+=== SNIPPET 15 ===
+lines 19-24 (quantize of `minor` before multiplying by `rate`) | logic | The source amount is rounded to whole minor units before the exchange rate is applied and then rounded again, so sub-cent precision is discarded early and the double rounding yields converted totals that differ from converting first and rounding once.
+line 19 (`value * Decimal(100)`) | boundary | The minor-unit factor is hardcoded to 100 for every currency, so currencies with zero or three decimal minor units (for example JPY or KWD) are converted to amounts that are off by a factor of 100 or 10.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 03 ===
+lines 31-34 (`put`) | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past its capacity, and the deque is mutated without the lock that `get` and `__len__` rely on.
+lines 40-42 (`get` wait loop) | logic | The full `timeout` is passed to every `wait` call in the loop, so a consumer that is woken but loses the item to another consumer restarts the whole timeout and can block far longer than the requested timeout.
+=== SNIPPET 09 ===
+lines 34-36 (`allow`) | concurrency | The token availability check and the `self.tokens -= 1` decrement run after the lock is released, so concurrent callers can all see the same available count and each consume a token, allowing more calls than the budget and driving tokens negative.
+lines 23-26 (`_refill`) | logic | Minted tokens are truncated to an integer while `_last` is advanced to `now`, so the fractional part of the elapsed time is thrown away on every refill and the effective rate falls below the configured `rate`.
+lines 17, 21 (`time.time()`) | api-misuse | Wall-clock time is used instead of a monotonic clock, so a system clock adjustment backwards stalls refills and a jump forwards mints a burst of unearned tokens.
+=== SNIPPET 12 ===
+lines 22, 26 (`contributing += 1` / `total / contributing`) | logic | The weighted sum is divided by the number of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever weights are not all equal to 1.

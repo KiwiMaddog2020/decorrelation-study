@@ -1,0 +1,2 @@
+line 31 | concurrency | The capacity check runs under the lock but the append on line 34 runs after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity.
+line 41 | boundary | The timeout is re-armed on every pass of the while loop, so a consumer that is notified but loses the item to another consumer can wait longer than the requested timeout in total.

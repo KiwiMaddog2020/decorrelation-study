@@ -1,0 +1,2 @@
+18-19 (key in seen_keys / seen_keys.index) | performance | Membership test and index on a list are O(n) per event, making deduplication O(n^2) on large inputs; a dict would avoid this.
+20 (deduped[position] = event) | logic | The later event unconditionally overwrites the earlier one without comparing ts, so an out-of-order older event replaces the most recent one, violating the documented "keep most recent by ts" contract.

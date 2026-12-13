@@ -1,0 +1,5 @@
+line 42 (set_active_tenant) | security | The tenant value is interpolated into the SQL string with % formatting, so a crafted tenant name enables SQL injection and arbitrary schema or statement execution.
+release (lines 33-38) | security | Connections are returned to the idle pool without resetting search_path or other session state, so the next borrower silently runs queries against the previous caller's tenant schema.
+release (lines 33-38) | logic | Connections are returned without rolling back any open or aborted transaction, so a failure inside connection() leaves the pooled connection in a failed transaction state that breaks or contaminates the next user.
+release (lines 35-38) | concurrency | A connection that was not checked out (or is released twice) is still appended to _idle, so the same connection can be handed to two threads at once.
+acquire (lines 24-25) | logic | Idle connections are handed out without checking whether they have been closed or broken by the server, so callers can receive dead connections.

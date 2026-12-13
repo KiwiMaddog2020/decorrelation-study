@@ -1,0 +1,2 @@
+line 20 (range(1, attempts)) | boundary | The loop runs only attempts-1 times, so the caller gets one fewer try than requested, and attempts=1 makes no call at all.
+line 25 (delay = base_delay * (factor ** i)) | logic | The exponent starts at i=1, so the first backoff is base_delay*factor instead of base_delay, and the delay is also slept after the final failed attempt for no benefit.

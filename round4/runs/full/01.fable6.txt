@@ -1,0 +1,2 @@
+lines 18-20 (dedupe_events, duplicate branch) | logic | A later-seen duplicate always overwrites the stored event without comparing `ts`, so the function keeps the last occurrence in input order rather than the most recent by timestamp, returning stale events whenever input is not sorted by ts.
+lines 13, 18-19 (seen_keys list membership and index) | performance | Using a list for `key in seen_keys` and `seen_keys.index(key)` makes each lookup linear, so deduplication is quadratic in the number of distinct keys, which matters for an ingestion pipeline.

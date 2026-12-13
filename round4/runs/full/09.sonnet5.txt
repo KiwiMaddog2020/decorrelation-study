@@ -1,0 +1,3 @@
+lines 28-37 (allow) | concurrency | Token availability is read under the lock but the decrement at line 35 happens outside it, so concurrent callers can all see the same token and over-admit, and the unlocked update can be lost.
+lines 23-26 (_refill) | logic | Using int(elapsed * rate) and only advancing _last when at least one whole token is minted is fine, but the fractional remainder is discarded when _last is reset to now, so tokens accrue slower than the configured rate.
+line 17 (time.time) | api-misuse | time.time() is not monotonic, so a wall-clock adjustment can produce negative or huge elapsed values and corrupt the refill; time.monotonic() should be used.

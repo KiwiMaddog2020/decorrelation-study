@@ -1,0 +1,3 @@
+lines 34-36 (`allow`) | concurrency | The token availability check and the `self.tokens -= 1` decrement run after the lock is released, so concurrent callers can all see the same available count and each consume a token, allowing more calls than the budget and driving tokens negative.
+lines 23-26 (`_refill`) | logic | Minted tokens are truncated to an integer while `_last` is advanced to `now`, so the fractional part of the elapsed time is thrown away on every refill and the effective rate falls below the configured `rate`.
+lines 17, 21 (`time.time()`) | api-misuse | Wall-clock time is used instead of a monotonic clock, so a system clock adjustment backwards stalls refills and a jump forwards mints a burst of unearned tokens.

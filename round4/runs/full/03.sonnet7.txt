@@ -1,0 +1,2 @@
+lines 31-34 (put) | concurrency | The capacity check is done under the lock but the append happens after releasing it, so concurrent producers can all pass the check and exceed capacity.
+lines 34-36 (put) | concurrency | The append is done without holding the lock, racing with get/popleft and __len__, and the notify happens in a separate lock acquisition, so state is not updated atomically.

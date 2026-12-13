@@ -1,0 +1,2 @@
+lines 18-20 | logic | A duplicate always overwrites the stored event regardless of its ts, so the result is the last occurrence in input order rather than the most recent by ts, and an older event arriving later replaces a newer one.
+lines 18-19 | performance | Membership and index lookups on the seen_keys list are linear scans, making deduplication quadratic in the number of distinct keys, which is too slow for an ingestion pipeline at volume.

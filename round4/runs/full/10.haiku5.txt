@@ -1,0 +1,1 @@
+25-26 | logic | the cutoff check compares the current UTC time-of-day and UTC date against the event's local date and local close time, so a valid event earlier in the local day is rejected whenever the UTC clock is past 17:00.

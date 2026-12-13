@@ -1,0 +1,1 @@
+line 26 | logic | The total is divided by the count of contributing rows instead of the sum of weights, so this is not a weighted average and gives wrong results for non-uniform weights.

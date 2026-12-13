@@ -1,0 +1,2 @@
+lines 19-24 (quantize of `minor` before multiplying by `rate`) | logic | The source amount is rounded to whole minor units before the exchange rate is applied and then rounded again, so sub-cent precision is discarded early and the double rounding yields converted totals that differ from converting first and rounding once.
+line 19 (`value * Decimal(100)`) | boundary | The minor-unit factor is hardcoded to 100 for every currency, so currencies with zero or three decimal minor units (for example JPY or KWD) are converted to amounts that are off by a factor of 100 or 10.

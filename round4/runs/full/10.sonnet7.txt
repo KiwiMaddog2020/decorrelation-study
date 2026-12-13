@@ -1,0 +1,2 @@
+line 25-26 | logic | Compares against datetime.utcnow() (current wall-clock date/time in UTC) instead of the local time, so events on today's date are wrongly rejected after 17:00 UTC (and the check mixes UTC time with local close_time), making results depend on when the function is called rather than on ts.
+line 25 | api-misuse | datetime.utcnow() is deprecated and returns a naive datetime, and its date/time are compared to local-zone values.

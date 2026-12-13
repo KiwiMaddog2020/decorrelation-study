@@ -1,0 +1,1 @@
+line 31 | spec-violation | The rounding uses ROUND_HALF_UP although the docstring and accounting convention require bankers rounding (ROUND_HALF_EVEN), so half-cent totals round differently from the ledger.

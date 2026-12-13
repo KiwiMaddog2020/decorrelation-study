@@ -1,0 +1,1863 @@
+{
+  "round": 4,
+  "seed": 20261213,
+  "batch_size": 5,
+  "reviews": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "tiers": {
+    "haiku": "claude-haiku-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "opus": "claude-opus-5-5",
+    "fable": "claude-fable-5-2"
+  },
+  "paths_are_relative_to": "the run directory given to --out",
+  "prompts": [
+    {
+      "call_id": "r3-b1",
+      "review": 3,
+      "batch": 1,
+      "prompt_path": "prompts/r3-b1.txt",
+      "snippet_ids": [
+        "11",
+        "07",
+        "14",
+        "09",
+        "19"
+      ],
+      "snippet_paths": [
+        "files/snippet-11.txt",
+        "files/snippet-07.txt",
+        "files/snippet-14.txt",
+        "files/snippet-09.txt",
+        "files/snippet-19.txt"
+      ]
+    },
+    {
+      "call_id": "r3-b2",
+      "review": 3,
+      "batch": 2,
+      "prompt_path": "prompts/r3-b2.txt",
+      "snippet_ids": [
+        "05",
+        "03",
+        "04",
+        "06",
+        "01"
+      ],
+      "snippet_paths": [
+        "files/snippet-05.txt",
+        "files/snippet-03.txt",
+        "files/snippet-04.txt",
+        "files/snippet-06.txt",
+        "files/snippet-01.txt"
+      ]
+    },
+    {
+      "call_id": "r3-b3",
+      "review": 3,
+      "batch": 3,
+      "prompt_path": "prompts/r3-b3.txt",
+      "snippet_ids": [
+        "02",
+        "15",
+        "08",
+        "13",
+        "18"
+      ],
+      "snippet_paths": [
+        "files/snippet-02.txt",
+        "files/snippet-15.txt",
+        "files/snippet-08.txt",
+        "files/snippet-13.txt",
+        "files/snippet-18.txt"
+      ]
+    },
+    {
+      "call_id": "r3-b4",
+      "review": 3,
+      "batch": 4,
+      "prompt_path": "prompts/r3-b4.txt",
+      "snippet_ids": [
+        "16",
+        "17",
+        "20",
+        "12",
+        "10"
+      ],
+      "snippet_paths": [
+        "files/snippet-16.txt",
+        "files/snippet-17.txt",
+        "files/snippet-20.txt",
+        "files/snippet-12.txt",
+        "files/snippet-10.txt"
+      ]
+    },
+    {
+      "call_id": "r4-b1",
+      "review": 4,
+      "batch": 1,
+      "prompt_path": "prompts/r4-b1.txt",
+      "snippet_ids": [
+        "20",
+        "06",
+        "15",
+        "18",
+        "08"
+      ],
+      "snippet_paths": [
+        "files/snippet-20.txt",
+        "files/snippet-06.txt",
+        "files/snippet-15.txt",
+        "files/snippet-18.txt",
+        "files/snippet-08.txt"
+      ]
+    },
+    {
+      "call_id": "r4-b2",
+      "review": 4,
+      "batch": 2,
+      "prompt_path": "prompts/r4-b2.txt",
+      "snippet_ids": [
+        "11",
+        "14",
+        "19",
+        "09",
+        "01"
+      ],
+      "snippet_paths": [
+        "files/snippet-11.txt",
+        "files/snippet-14.txt",
+        "files/snippet-19.txt",
+        "files/snippet-09.txt",
+        "files/snippet-01.txt"
+      ]
+    },
+    {
+      "call_id": "r4-b3",
+      "review": 4,
+      "batch": 3,
+      "prompt_path": "prompts/r4-b3.txt",
+      "snippet_ids": [
+        "03",
+        "16",
+        "10",
+        "13",
+        "05"
+      ],
+      "snippet_paths": [
+        "files/snippet-03.txt",
+        "files/snippet-16.txt",
+        "files/snippet-10.txt",
+        "files/snippet-13.txt",
+        "files/snippet-05.txt"
+      ]
+    },
+    {
+      "call_id": "r4-b4",
+      "review": 4,
+      "batch": 4,
+      "prompt_path": "prompts/r4-b4.txt",
+      "snippet_ids": [
+        "02",
+        "17",
+        "12",
+        "07",
+        "04"
+      ],
+      "snippet_paths": [
+        "files/snippet-02.txt",
+        "files/snippet-17.txt",
+        "files/snippet-12.txt",
+        "files/snippet-07.txt",
+        "files/snippet-04.txt"
+      ]
+    },
+    {
+      "call_id": "r5-b1",
+      "review": 5,
+      "batch": 1,
+      "prompt_path": "prompts/r5-b1.txt",
+      "snippet_ids": [
+        "08",
+        "02",
+        "10",
+        "17",
+        "11"
+      ],
+      "snippet_paths": [
+        "files/snippet-08.txt",
+        "files/snippet-02.txt",
+        "files/snippet-10.txt",
+        "files/snippet-17.txt",
+        "files/snippet-11.txt"
+      ]
+    },
+    {
+      "call_id": "r5-b2",
+      "review": 5,
+      "batch": 2,
+      "prompt_path": "prompts/r5-b2.txt",
+      "snippet_ids": [
+        "15",
+        "19",
+        "03",
+        "09",
+        "12"
+      ],
+      "snippet_paths": [
+        "files/snippet-15.txt",
+        "files/snippet-19.txt",
+        "files/snippet-03.txt",
+        "files/snippet-09.txt",
+        "files/snippet-12.txt"
+      ]
+    },
+    {
+      "call_id": "r5-b3",
+      "review": 5,
+      "batch": 3,
+      "prompt_path": "prompts/r5-b3.txt",
+      "snippet_ids": [
+        "06",
+        "05",
+        "18",
+        "16",
+        "13"
+      ],
+      "snippet_paths": [
+        "files/snippet-06.txt",
+        "files/snippet-05.txt",
+        "files/snippet-18.txt",
+        "files/snippet-16.txt",
+        "files/snippet-13.txt"
+      ]
+    },
+    {
+      "call_id": "r5-b4",
+      "review": 5,
+      "batch": 4,
+      "prompt_path": "prompts/r5-b4.txt",
+      "snippet_ids": [
+        "01",
+        "04",
+        "20",
+        "14",
+        "07"
+      ],
+      "snippet_paths": [
+        "files/snippet-01.txt",
+        "files/snippet-04.txt",
+        "files/snippet-20.txt",
+        "files/snippet-14.txt",
+        "files/snippet-07.txt"
+      ]
+    },
+    {
+      "call_id": "r6-b1",
+      "review": 6,
+      "batch": 1,
+      "prompt_path": "prompts/r6-b1.txt",
+      "snippet_ids": [
+        "11",
+        "17",
+        "15",
+        "04",
+        "02"
+      ],
+      "snippet_paths": [
+        "files/snippet-11.txt",
+        "files/snippet-17.txt",
+        "files/snippet-15.txt",
+        "files/snippet-04.txt",
+        "files/snippet-02.txt"
+      ]
+    },
+    {
+      "call_id": "r6-b2",
+      "review": 6,
+      "batch": 2,
+      "prompt_path": "prompts/r6-b2.txt",
+      "snippet_ids": [
+        "10",
+        "06",
+        "12",
+        "08",
+        "05"
+      ],
+      "snippet_paths": [
+        "files/snippet-10.txt",
+        "files/snippet-06.txt",
+        "files/snippet-12.txt",
+        "files/snippet-08.txt",
+        "files/snippet-05.txt"
+      ]
+    },
+    {
+      "call_id": "r6-b3",
+      "review": 6,
+      "batch": 3,
+      "prompt_path": "prompts/r6-b3.txt",
+      "snippet_ids": [
+        "01",
+        "16",
+        "19",
+        "09",
+        "18"
+      ],
+      "snippet_paths": [
+        "files/snippet-01.txt",
+        "files/snippet-16.txt",
+        "files/snippet-19.txt",
+        "files/snippet-09.txt",
+        "files/snippet-18.txt"
+      ]
+    },
+    {
+      "call_id": "r6-b4",
+      "review": 6,
+      "batch": 4,
+      "prompt_path": "prompts/r6-b4.txt",
+      "snippet_ids": [
+        "07",
+        "14",
+        "20",
+        "13",
+        "03"
+      ],
+      "snippet_paths": [
+        "files/snippet-07.txt",
+        "files/snippet-14.txt",
+        "files/snippet-20.txt",
+        "files/snippet-13.txt",
+        "files/snippet-03.txt"
+      ]
+    },
+    {
+      "call_id": "r7-b1",
+      "review": 7,
+      "batch": 1,
+      "prompt_path": "prompts/r7-b1.txt",
+      "snippet_ids": [
+        "05",
+        "01",
+        "03",
+        "15",
+        "04"
+      ],
+      "snippet_paths": [
+        "files/snippet-05.txt",
+        "files/snippet-01.txt",
+        "files/snippet-03.txt",
+        "files/snippet-15.txt",
+        "files/snippet-04.txt"
+      ]
+    },
+    {
+      "call_id": "r7-b2",
+      "review": 7,
+      "batch": 2,
+      "prompt_path": "prompts/r7-b2.txt",
+      "snippet_ids": [
+        "20",
+        "07",
+        "13",
+        "10",
+        "11"
+      ],
+      "snippet_paths": [
+        "files/snippet-20.txt",
+        "files/snippet-07.txt",
+        "files/snippet-13.txt",
+        "files/snippet-10.txt",
+        "files/snippet-11.txt"
+      ]
+    },
+    {
+      "call_id": "r7-b3",
+      "review": 7,
+      "batch": 3,
+      "prompt_path": "prompts/r7-b3.txt",
+      "snippet_ids": [
+        "02",
+        "14",
+        "08",
+        "06",
+        "18"
+      ],
+      "snippet_paths": [
+        "files/snippet-02.txt",
+        "files/snippet-14.txt",
+        "files/snippet-08.txt",
+        "files/snippet-06.txt",
+        "files/snippet-18.txt"
+      ]
+    },
+    {
+      "call_id": "r7-b4",
+      "review": 7,
+      "batch": 4,
+      "prompt_path": "prompts/r7-b4.txt",
+      "snippet_ids": [
+        "16",
+        "09",
+        "12",
+        "19",
+        "17"
+      ],
+      "snippet_paths": [
+        "files/snippet-16.txt",
+        "files/snippet-09.txt",
+        "files/snippet-12.txt",
+        "files/snippet-19.txt",
+        "files/snippet-17.txt"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "r3-b1",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 3,
+      "rater": "haiku3",
+      "prompt_path": "prompts/r3-b1.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r3-b1.txt",
+      "answer_path": "raw/haiku__r3-b1.txt",
+      "snippet_ids": [
+        "11",
+        "07",
+        "14",
+        "09",
+        "19"
+      ]
+    },
+    {
+      "call_id": "r3-b2",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 3,
+      "rater": "haiku3",
+      "prompt_path": "prompts/r3-b2.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r3-b2.txt",
+      "answer_path": "raw/haiku__r3-b2.txt",
+      "snippet_ids": [
+        "05",
+        "03",
+        "04",
+        "06",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r3-b3",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 3,
+      "rater": "haiku3",
+      "prompt_path": "prompts/r3-b3.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r3-b3.txt",
+      "answer_path": "raw/haiku__r3-b3.txt",
+      "snippet_ids": [
+        "02",
+        "15",
+        "08",
+        "13",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r3-b4",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 3,
+      "rater": "haiku3",
+      "prompt_path": "prompts/r3-b4.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r3-b4.txt",
+      "answer_path": "raw/haiku__r3-b4.txt",
+      "snippet_ids": [
+        "16",
+        "17",
+        "20",
+        "12",
+        "10"
+      ]
+    },
+    {
+      "call_id": "r4-b1",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 4,
+      "rater": "haiku4",
+      "prompt_path": "prompts/r4-b1.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r4-b1.txt",
+      "answer_path": "raw/haiku__r4-b1.txt",
+      "snippet_ids": [
+        "20",
+        "06",
+        "15",
+        "18",
+        "08"
+      ]
+    },
+    {
+      "call_id": "r4-b2",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 4,
+      "rater": "haiku4",
+      "prompt_path": "prompts/r4-b2.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r4-b2.txt",
+      "answer_path": "raw/haiku__r4-b2.txt",
+      "snippet_ids": [
+        "11",
+        "14",
+        "19",
+        "09",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r4-b3",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 4,
+      "rater": "haiku4",
+      "prompt_path": "prompts/r4-b3.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r4-b3.txt",
+      "answer_path": "raw/haiku__r4-b3.txt",
+      "snippet_ids": [
+        "03",
+        "16",
+        "10",
+        "13",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r4-b4",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 4,
+      "rater": "haiku4",
+      "prompt_path": "prompts/r4-b4.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r4-b4.txt",
+      "answer_path": "raw/haiku__r4-b4.txt",
+      "snippet_ids": [
+        "02",
+        "17",
+        "12",
+        "07",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r5-b1",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 5,
+      "rater": "haiku5",
+      "prompt_path": "prompts/r5-b1.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r5-b1.txt",
+      "answer_path": "raw/haiku__r5-b1.txt",
+      "snippet_ids": [
+        "08",
+        "02",
+        "10",
+        "17",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r5-b2",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 5,
+      "rater": "haiku5",
+      "prompt_path": "prompts/r5-b2.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r5-b2.txt",
+      "answer_path": "raw/haiku__r5-b2.txt",
+      "snippet_ids": [
+        "15",
+        "19",
+        "03",
+        "09",
+        "12"
+      ]
+    },
+    {
+      "call_id": "r5-b3",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 5,
+      "rater": "haiku5",
+      "prompt_path": "prompts/r5-b3.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r5-b3.txt",
+      "answer_path": "raw/haiku__r5-b3.txt",
+      "snippet_ids": [
+        "06",
+        "05",
+        "18",
+        "16",
+        "13"
+      ]
+    },
+    {
+      "call_id": "r5-b4",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 5,
+      "rater": "haiku5",
+      "prompt_path": "prompts/r5-b4.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r5-b4.txt",
+      "answer_path": "raw/haiku__r5-b4.txt",
+      "snippet_ids": [
+        "01",
+        "04",
+        "20",
+        "14",
+        "07"
+      ]
+    },
+    {
+      "call_id": "r6-b1",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 6,
+      "rater": "haiku6",
+      "prompt_path": "prompts/r6-b1.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r6-b1.txt",
+      "answer_path": "raw/haiku__r6-b1.txt",
+      "snippet_ids": [
+        "11",
+        "17",
+        "15",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "call_id": "r6-b2",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 6,
+      "rater": "haiku6",
+      "prompt_path": "prompts/r6-b2.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r6-b2.txt",
+      "answer_path": "raw/haiku__r6-b2.txt",
+      "snippet_ids": [
+        "10",
+        "06",
+        "12",
+        "08",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r6-b3",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 6,
+      "rater": "haiku6",
+      "prompt_path": "prompts/r6-b3.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r6-b3.txt",
+      "answer_path": "raw/haiku__r6-b3.txt",
+      "snippet_ids": [
+        "01",
+        "16",
+        "19",
+        "09",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r6-b4",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 6,
+      "rater": "haiku6",
+      "prompt_path": "prompts/r6-b4.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r6-b4.txt",
+      "answer_path": "raw/haiku__r6-b4.txt",
+      "snippet_ids": [
+        "07",
+        "14",
+        "20",
+        "13",
+        "03"
+      ]
+    },
+    {
+      "call_id": "r7-b1",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 7,
+      "rater": "haiku7",
+      "prompt_path": "prompts/r7-b1.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r7-b1.txt",
+      "answer_path": "raw/haiku__r7-b1.txt",
+      "snippet_ids": [
+        "05",
+        "01",
+        "03",
+        "15",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r7-b2",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 7,
+      "rater": "haiku7",
+      "prompt_path": "prompts/r7-b2.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r7-b2.txt",
+      "answer_path": "raw/haiku__r7-b2.txt",
+      "snippet_ids": [
+        "20",
+        "07",
+        "13",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r7-b3",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 7,
+      "rater": "haiku7",
+      "prompt_path": "prompts/r7-b3.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r7-b3.txt",
+      "answer_path": "raw/haiku__r7-b3.txt",
+      "snippet_ids": [
+        "02",
+        "14",
+        "08",
+        "06",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r7-b4",
+      "tier": "haiku",
+      "requested_model": "claude-haiku-5-5",
+      "agent_model": "haiku",
+      "review": 7,
+      "rater": "haiku7",
+      "prompt_path": "prompts/r7-b4.txt",
+      "helper_prompt_path": "helper_prompts/haiku__r7-b4.txt",
+      "answer_path": "raw/haiku__r7-b4.txt",
+      "snippet_ids": [
+        "16",
+        "09",
+        "12",
+        "19",
+        "17"
+      ]
+    },
+    {
+      "call_id": "r3-b1",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 3,
+      "rater": "sonnet3",
+      "prompt_path": "prompts/r3-b1.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r3-b1.txt",
+      "answer_path": "raw/sonnet__r3-b1.txt",
+      "snippet_ids": [
+        "11",
+        "07",
+        "14",
+        "09",
+        "19"
+      ]
+    },
+    {
+      "call_id": "r3-b2",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 3,
+      "rater": "sonnet3",
+      "prompt_path": "prompts/r3-b2.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r3-b2.txt",
+      "answer_path": "raw/sonnet__r3-b2.txt",
+      "snippet_ids": [
+        "05",
+        "03",
+        "04",
+        "06",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r3-b3",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 3,
+      "rater": "sonnet3",
+      "prompt_path": "prompts/r3-b3.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r3-b3.txt",
+      "answer_path": "raw/sonnet__r3-b3.txt",
+      "snippet_ids": [
+        "02",
+        "15",
+        "08",
+        "13",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r3-b4",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 3,
+      "rater": "sonnet3",
+      "prompt_path": "prompts/r3-b4.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r3-b4.txt",
+      "answer_path": "raw/sonnet__r3-b4.txt",
+      "snippet_ids": [
+        "16",
+        "17",
+        "20",
+        "12",
+        "10"
+      ]
+    },
+    {
+      "call_id": "r4-b1",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 4,
+      "rater": "sonnet4",
+      "prompt_path": "prompts/r4-b1.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r4-b1.txt",
+      "answer_path": "raw/sonnet__r4-b1.txt",
+      "snippet_ids": [
+        "20",
+        "06",
+        "15",
+        "18",
+        "08"
+      ]
+    },
+    {
+      "call_id": "r4-b2",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 4,
+      "rater": "sonnet4",
+      "prompt_path": "prompts/r4-b2.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r4-b2.txt",
+      "answer_path": "raw/sonnet__r4-b2.txt",
+      "snippet_ids": [
+        "11",
+        "14",
+        "19",
+        "09",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r4-b3",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 4,
+      "rater": "sonnet4",
+      "prompt_path": "prompts/r4-b3.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r4-b3.txt",
+      "answer_path": "raw/sonnet__r4-b3.txt",
+      "snippet_ids": [
+        "03",
+        "16",
+        "10",
+        "13",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r4-b4",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 4,
+      "rater": "sonnet4",
+      "prompt_path": "prompts/r4-b4.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r4-b4.txt",
+      "answer_path": "raw/sonnet__r4-b4.txt",
+      "snippet_ids": [
+        "02",
+        "17",
+        "12",
+        "07",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r5-b1",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 5,
+      "rater": "sonnet5",
+      "prompt_path": "prompts/r5-b1.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r5-b1.txt",
+      "answer_path": "raw/sonnet__r5-b1.txt",
+      "snippet_ids": [
+        "08",
+        "02",
+        "10",
+        "17",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r5-b2",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 5,
+      "rater": "sonnet5",
+      "prompt_path": "prompts/r5-b2.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r5-b2.txt",
+      "answer_path": "raw/sonnet__r5-b2.txt",
+      "snippet_ids": [
+        "15",
+        "19",
+        "03",
+        "09",
+        "12"
+      ]
+    },
+    {
+      "call_id": "r5-b3",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 5,
+      "rater": "sonnet5",
+      "prompt_path": "prompts/r5-b3.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r5-b3.txt",
+      "answer_path": "raw/sonnet__r5-b3.txt",
+      "snippet_ids": [
+        "06",
+        "05",
+        "18",
+        "16",
+        "13"
+      ]
+    },
+    {
+      "call_id": "r5-b4",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 5,
+      "rater": "sonnet5",
+      "prompt_path": "prompts/r5-b4.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r5-b4.txt",
+      "answer_path": "raw/sonnet__r5-b4.txt",
+      "snippet_ids": [
+        "01",
+        "04",
+        "20",
+        "14",
+        "07"
+      ]
+    },
+    {
+      "call_id": "r6-b1",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 6,
+      "rater": "sonnet6",
+      "prompt_path": "prompts/r6-b1.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r6-b1.txt",
+      "answer_path": "raw/sonnet__r6-b1.txt",
+      "snippet_ids": [
+        "11",
+        "17",
+        "15",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "call_id": "r6-b2",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 6,
+      "rater": "sonnet6",
+      "prompt_path": "prompts/r6-b2.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r6-b2.txt",
+      "answer_path": "raw/sonnet__r6-b2.txt",
+      "snippet_ids": [
+        "10",
+        "06",
+        "12",
+        "08",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r6-b3",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 6,
+      "rater": "sonnet6",
+      "prompt_path": "prompts/r6-b3.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r6-b3.txt",
+      "answer_path": "raw/sonnet__r6-b3.txt",
+      "snippet_ids": [
+        "01",
+        "16",
+        "19",
+        "09",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r6-b4",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 6,
+      "rater": "sonnet6",
+      "prompt_path": "prompts/r6-b4.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r6-b4.txt",
+      "answer_path": "raw/sonnet__r6-b4.txt",
+      "snippet_ids": [
+        "07",
+        "14",
+        "20",
+        "13",
+        "03"
+      ]
+    },
+    {
+      "call_id": "r7-b1",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 7,
+      "rater": "sonnet7",
+      "prompt_path": "prompts/r7-b1.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r7-b1.txt",
+      "answer_path": "raw/sonnet__r7-b1.txt",
+      "snippet_ids": [
+        "05",
+        "01",
+        "03",
+        "15",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r7-b2",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 7,
+      "rater": "sonnet7",
+      "prompt_path": "prompts/r7-b2.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r7-b2.txt",
+      "answer_path": "raw/sonnet__r7-b2.txt",
+      "snippet_ids": [
+        "20",
+        "07",
+        "13",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r7-b3",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 7,
+      "rater": "sonnet7",
+      "prompt_path": "prompts/r7-b3.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r7-b3.txt",
+      "answer_path": "raw/sonnet__r7-b3.txt",
+      "snippet_ids": [
+        "02",
+        "14",
+        "08",
+        "06",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r7-b4",
+      "tier": "sonnet",
+      "requested_model": "claude-sonnet-5-5",
+      "agent_model": "sonnet",
+      "review": 7,
+      "rater": "sonnet7",
+      "prompt_path": "prompts/r7-b4.txt",
+      "helper_prompt_path": "helper_prompts/sonnet__r7-b4.txt",
+      "answer_path": "raw/sonnet__r7-b4.txt",
+      "snippet_ids": [
+        "16",
+        "09",
+        "12",
+        "19",
+        "17"
+      ]
+    },
+    {
+      "call_id": "r3-b1",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 3,
+      "rater": "opus3",
+      "prompt_path": "prompts/r3-b1.txt",
+      "helper_prompt_path": "helper_prompts/opus__r3-b1.txt",
+      "answer_path": "raw/opus__r3-b1.txt",
+      "snippet_ids": [
+        "11",
+        "07",
+        "14",
+        "09",
+        "19"
+      ]
+    },
+    {
+      "call_id": "r3-b2",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 3,
+      "rater": "opus3",
+      "prompt_path": "prompts/r3-b2.txt",
+      "helper_prompt_path": "helper_prompts/opus__r3-b2.txt",
+      "answer_path": "raw/opus__r3-b2.txt",
+      "snippet_ids": [
+        "05",
+        "03",
+        "04",
+        "06",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r3-b3",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 3,
+      "rater": "opus3",
+      "prompt_path": "prompts/r3-b3.txt",
+      "helper_prompt_path": "helper_prompts/opus__r3-b3.txt",
+      "answer_path": "raw/opus__r3-b3.txt",
+      "snippet_ids": [
+        "02",
+        "15",
+        "08",
+        "13",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r3-b4",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 3,
+      "rater": "opus3",
+      "prompt_path": "prompts/r3-b4.txt",
+      "helper_prompt_path": "helper_prompts/opus__r3-b4.txt",
+      "answer_path": "raw/opus__r3-b4.txt",
+      "snippet_ids": [
+        "16",
+        "17",
+        "20",
+        "12",
+        "10"
+      ]
+    },
+    {
+      "call_id": "r4-b1",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 4,
+      "rater": "opus4",
+      "prompt_path": "prompts/r4-b1.txt",
+      "helper_prompt_path": "helper_prompts/opus__r4-b1.txt",
+      "answer_path": "raw/opus__r4-b1.txt",
+      "snippet_ids": [
+        "20",
+        "06",
+        "15",
+        "18",
+        "08"
+      ]
+    },
+    {
+      "call_id": "r4-b2",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 4,
+      "rater": "opus4",
+      "prompt_path": "prompts/r4-b2.txt",
+      "helper_prompt_path": "helper_prompts/opus__r4-b2.txt",
+      "answer_path": "raw/opus__r4-b2.txt",
+      "snippet_ids": [
+        "11",
+        "14",
+        "19",
+        "09",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r4-b3",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 4,
+      "rater": "opus4",
+      "prompt_path": "prompts/r4-b3.txt",
+      "helper_prompt_path": "helper_prompts/opus__r4-b3.txt",
+      "answer_path": "raw/opus__r4-b3.txt",
+      "snippet_ids": [
+        "03",
+        "16",
+        "10",
+        "13",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r4-b4",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 4,
+      "rater": "opus4",
+      "prompt_path": "prompts/r4-b4.txt",
+      "helper_prompt_path": "helper_prompts/opus__r4-b4.txt",
+      "answer_path": "raw/opus__r4-b4.txt",
+      "snippet_ids": [
+        "02",
+        "17",
+        "12",
+        "07",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r5-b1",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 5,
+      "rater": "opus5",
+      "prompt_path": "prompts/r5-b1.txt",
+      "helper_prompt_path": "helper_prompts/opus__r5-b1.txt",
+      "answer_path": "raw/opus__r5-b1.txt",
+      "snippet_ids": [
+        "08",
+        "02",
+        "10",
+        "17",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r5-b2",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 5,
+      "rater": "opus5",
+      "prompt_path": "prompts/r5-b2.txt",
+      "helper_prompt_path": "helper_prompts/opus__r5-b2.txt",
+      "answer_path": "raw/opus__r5-b2.txt",
+      "snippet_ids": [
+        "15",
+        "19",
+        "03",
+        "09",
+        "12"
+      ]
+    },
+    {
+      "call_id": "r5-b3",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 5,
+      "rater": "opus5",
+      "prompt_path": "prompts/r5-b3.txt",
+      "helper_prompt_path": "helper_prompts/opus__r5-b3.txt",
+      "answer_path": "raw/opus__r5-b3.txt",
+      "snippet_ids": [
+        "06",
+        "05",
+        "18",
+        "16",
+        "13"
+      ]
+    },
+    {
+      "call_id": "r5-b4",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 5,
+      "rater": "opus5",
+      "prompt_path": "prompts/r5-b4.txt",
+      "helper_prompt_path": "helper_prompts/opus__r5-b4.txt",
+      "answer_path": "raw/opus__r5-b4.txt",
+      "snippet_ids": [
+        "01",
+        "04",
+        "20",
+        "14",
+        "07"
+      ]
+    },
+    {
+      "call_id": "r6-b1",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 6,
+      "rater": "opus6",
+      "prompt_path": "prompts/r6-b1.txt",
+      "helper_prompt_path": "helper_prompts/opus__r6-b1.txt",
+      "answer_path": "raw/opus__r6-b1.txt",
+      "snippet_ids": [
+        "11",
+        "17",
+        "15",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "call_id": "r6-b2",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 6,
+      "rater": "opus6",
+      "prompt_path": "prompts/r6-b2.txt",
+      "helper_prompt_path": "helper_prompts/opus__r6-b2.txt",
+      "answer_path": "raw/opus__r6-b2.txt",
+      "snippet_ids": [
+        "10",
+        "06",
+        "12",
+        "08",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r6-b3",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 6,
+      "rater": "opus6",
+      "prompt_path": "prompts/r6-b3.txt",
+      "helper_prompt_path": "helper_prompts/opus__r6-b3.txt",
+      "answer_path": "raw/opus__r6-b3.txt",
+      "snippet_ids": [
+        "01",
+        "16",
+        "19",
+        "09",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r6-b4",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 6,
+      "rater": "opus6",
+      "prompt_path": "prompts/r6-b4.txt",
+      "helper_prompt_path": "helper_prompts/opus__r6-b4.txt",
+      "answer_path": "raw/opus__r6-b4.txt",
+      "snippet_ids": [
+        "07",
+        "14",
+        "20",
+        "13",
+        "03"
+      ]
+    },
+    {
+      "call_id": "r7-b1",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 7,
+      "rater": "opus7",
+      "prompt_path": "prompts/r7-b1.txt",
+      "helper_prompt_path": "helper_prompts/opus__r7-b1.txt",
+      "answer_path": "raw/opus__r7-b1.txt",
+      "snippet_ids": [
+        "05",
+        "01",
+        "03",
+        "15",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r7-b2",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 7,
+      "rater": "opus7",
+      "prompt_path": "prompts/r7-b2.txt",
+      "helper_prompt_path": "helper_prompts/opus__r7-b2.txt",
+      "answer_path": "raw/opus__r7-b2.txt",
+      "snippet_ids": [
+        "20",
+        "07",
+        "13",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r7-b3",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 7,
+      "rater": "opus7",
+      "prompt_path": "prompts/r7-b3.txt",
+      "helper_prompt_path": "helper_prompts/opus__r7-b3.txt",
+      "answer_path": "raw/opus__r7-b3.txt",
+      "snippet_ids": [
+        "02",
+        "14",
+        "08",
+        "06",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r7-b4",
+      "tier": "opus",
+      "requested_model": "claude-opus-5-5",
+      "agent_model": "opus",
+      "review": 7,
+      "rater": "opus7",
+      "prompt_path": "prompts/r7-b4.txt",
+      "helper_prompt_path": "helper_prompts/opus__r7-b4.txt",
+      "answer_path": "raw/opus__r7-b4.txt",
+      "snippet_ids": [
+        "16",
+        "09",
+        "12",
+        "19",
+        "17"
+      ]
+    },
+    {
+      "call_id": "r3-b1",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 3,
+      "rater": "fable3",
+      "prompt_path": "prompts/r3-b1.txt",
+      "helper_prompt_path": "helper_prompts/fable__r3-b1.txt",
+      "answer_path": "raw/fable__r3-b1.txt",
+      "snippet_ids": [
+        "11",
+        "07",
+        "14",
+        "09",
+        "19"
+      ]
+    },
+    {
+      "call_id": "r3-b2",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 3,
+      "rater": "fable3",
+      "prompt_path": "prompts/r3-b2.txt",
+      "helper_prompt_path": "helper_prompts/fable__r3-b2.txt",
+      "answer_path": "raw/fable__r3-b2.txt",
+      "snippet_ids": [
+        "05",
+        "03",
+        "04",
+        "06",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r3-b3",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 3,
+      "rater": "fable3",
+      "prompt_path": "prompts/r3-b3.txt",
+      "helper_prompt_path": "helper_prompts/fable__r3-b3.txt",
+      "answer_path": "raw/fable__r3-b3.txt",
+      "snippet_ids": [
+        "02",
+        "15",
+        "08",
+        "13",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r3-b4",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 3,
+      "rater": "fable3",
+      "prompt_path": "prompts/r3-b4.txt",
+      "helper_prompt_path": "helper_prompts/fable__r3-b4.txt",
+      "answer_path": "raw/fable__r3-b4.txt",
+      "snippet_ids": [
+        "16",
+        "17",
+        "20",
+        "12",
+        "10"
+      ]
+    },
+    {
+      "call_id": "r4-b1",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 4,
+      "rater": "fable4",
+      "prompt_path": "prompts/r4-b1.txt",
+      "helper_prompt_path": "helper_prompts/fable__r4-b1.txt",
+      "answer_path": "raw/fable__r4-b1.txt",
+      "snippet_ids": [
+        "20",
+        "06",
+        "15",
+        "18",
+        "08"
+      ]
+    },
+    {
+      "call_id": "r4-b2",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 4,
+      "rater": "fable4",
+      "prompt_path": "prompts/r4-b2.txt",
+      "helper_prompt_path": "helper_prompts/fable__r4-b2.txt",
+      "answer_path": "raw/fable__r4-b2.txt",
+      "snippet_ids": [
+        "11",
+        "14",
+        "19",
+        "09",
+        "01"
+      ]
+    },
+    {
+      "call_id": "r4-b3",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 4,
+      "rater": "fable4",
+      "prompt_path": "prompts/r4-b3.txt",
+      "helper_prompt_path": "helper_prompts/fable__r4-b3.txt",
+      "answer_path": "raw/fable__r4-b3.txt",
+      "snippet_ids": [
+        "03",
+        "16",
+        "10",
+        "13",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r4-b4",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 4,
+      "rater": "fable4",
+      "prompt_path": "prompts/r4-b4.txt",
+      "helper_prompt_path": "helper_prompts/fable__r4-b4.txt",
+      "answer_path": "raw/fable__r4-b4.txt",
+      "snippet_ids": [
+        "02",
+        "17",
+        "12",
+        "07",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r5-b1",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 5,
+      "rater": "fable5",
+      "prompt_path": "prompts/r5-b1.txt",
+      "helper_prompt_path": "helper_prompts/fable__r5-b1.txt",
+      "answer_path": "raw/fable__r5-b1.txt",
+      "snippet_ids": [
+        "08",
+        "02",
+        "10",
+        "17",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r5-b2",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 5,
+      "rater": "fable5",
+      "prompt_path": "prompts/r5-b2.txt",
+      "helper_prompt_path": "helper_prompts/fable__r5-b2.txt",
+      "answer_path": "raw/fable__r5-b2.txt",
+      "snippet_ids": [
+        "15",
+        "19",
+        "03",
+        "09",
+        "12"
+      ]
+    },
+    {
+      "call_id": "r5-b3",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 5,
+      "rater": "fable5",
+      "prompt_path": "prompts/r5-b3.txt",
+      "helper_prompt_path": "helper_prompts/fable__r5-b3.txt",
+      "answer_path": "raw/fable__r5-b3.txt",
+      "snippet_ids": [
+        "06",
+        "05",
+        "18",
+        "16",
+        "13"
+      ]
+    },
+    {
+      "call_id": "r5-b4",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 5,
+      "rater": "fable5",
+      "prompt_path": "prompts/r5-b4.txt",
+      "helper_prompt_path": "helper_prompts/fable__r5-b4.txt",
+      "answer_path": "raw/fable__r5-b4.txt",
+      "snippet_ids": [
+        "01",
+        "04",
+        "20",
+        "14",
+        "07"
+      ]
+    },
+    {
+      "call_id": "r6-b1",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 6,
+      "rater": "fable6",
+      "prompt_path": "prompts/r6-b1.txt",
+      "helper_prompt_path": "helper_prompts/fable__r6-b1.txt",
+      "answer_path": "raw/fable__r6-b1.txt",
+      "snippet_ids": [
+        "11",
+        "17",
+        "15",
+        "04",
+        "02"
+      ]
+    },
+    {
+      "call_id": "r6-b2",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 6,
+      "rater": "fable6",
+      "prompt_path": "prompts/r6-b2.txt",
+      "helper_prompt_path": "helper_prompts/fable__r6-b2.txt",
+      "answer_path": "raw/fable__r6-b2.txt",
+      "snippet_ids": [
+        "10",
+        "06",
+        "12",
+        "08",
+        "05"
+      ]
+    },
+    {
+      "call_id": "r6-b3",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 6,
+      "rater": "fable6",
+      "prompt_path": "prompts/r6-b3.txt",
+      "helper_prompt_path": "helper_prompts/fable__r6-b3.txt",
+      "answer_path": "raw/fable__r6-b3.txt",
+      "snippet_ids": [
+        "01",
+        "16",
+        "19",
+        "09",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r6-b4",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 6,
+      "rater": "fable6",
+      "prompt_path": "prompts/r6-b4.txt",
+      "helper_prompt_path": "helper_prompts/fable__r6-b4.txt",
+      "answer_path": "raw/fable__r6-b4.txt",
+      "snippet_ids": [
+        "07",
+        "14",
+        "20",
+        "13",
+        "03"
+      ]
+    },
+    {
+      "call_id": "r7-b1",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 7,
+      "rater": "fable7",
+      "prompt_path": "prompts/r7-b1.txt",
+      "helper_prompt_path": "helper_prompts/fable__r7-b1.txt",
+      "answer_path": "raw/fable__r7-b1.txt",
+      "snippet_ids": [
+        "05",
+        "01",
+        "03",
+        "15",
+        "04"
+      ]
+    },
+    {
+      "call_id": "r7-b2",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 7,
+      "rater": "fable7",
+      "prompt_path": "prompts/r7-b2.txt",
+      "helper_prompt_path": "helper_prompts/fable__r7-b2.txt",
+      "answer_path": "raw/fable__r7-b2.txt",
+      "snippet_ids": [
+        "20",
+        "07",
+        "13",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "call_id": "r7-b3",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 7,
+      "rater": "fable7",
+      "prompt_path": "prompts/r7-b3.txt",
+      "helper_prompt_path": "helper_prompts/fable__r7-b3.txt",
+      "answer_path": "raw/fable__r7-b3.txt",
+      "snippet_ids": [
+        "02",
+        "14",
+        "08",
+        "06",
+        "18"
+      ]
+    },
+    {
+      "call_id": "r7-b4",
+      "tier": "fable",
+      "requested_model": "claude-fable-5-2",
+      "agent_model": "fable",
+      "review": 7,
+      "rater": "fable7",
+      "prompt_path": "prompts/r7-b4.txt",
+      "helper_prompt_path": "helper_prompts/fable__r7-b4.txt",
+      "answer_path": "raw/fable__r7-b4.txt",
+      "snippet_ids": [
+        "16",
+        "09",
+        "12",
+        "19",
+        "17"
+      ]
+    }
+  ]
+}

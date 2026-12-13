@@ -1,0 +1,1 @@
+20 | boundary | range(1, attempts) runs only attempts-1 calls, so the configured attempt count is not honored, and attempts=1 never calls fn at all.

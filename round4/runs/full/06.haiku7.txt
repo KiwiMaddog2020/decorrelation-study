@@ -1,0 +1,1 @@
+31 | spec-violation | Uses ROUND_HALF_UP although the docstring specifies bankers rounding (round half to even), so half-cent totals diverge from the stated accounting convention.

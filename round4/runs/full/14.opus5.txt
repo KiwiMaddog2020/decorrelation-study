@@ -1,0 +1,4 @@
+lines 21-25 (fingerprint) | security | The auto-generated fingerprint omits any caller identity (user, account or auth token), so two different users sending the same method, path and body get the same key and one can receive the other's stored result.
+line 19 (return explicit) | security | The client-supplied key is returned without being scoped to the caller or endpoint, so keys from different users or operations can collide and replay each other's stored responses.
+line 24 (request.get_json(silent=True) or {}) | logic | Non-JSON or invalid bodies all collapse to ``{}``, so distinct requests with different form or raw bodies produce the same key and a genuinely different operation is treated as a retry.
+line 23 (request.path) | logic | ``request.path`` excludes the query string, so requests differing only in query parameters map to the same idempotency key.

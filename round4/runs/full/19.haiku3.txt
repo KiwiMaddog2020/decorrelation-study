@@ -1,0 +1,1 @@
+17 | boundary | casefold() is called on the stored last_name or first_name value, so a record that holds an explicit None raises AttributeError instead of falling back to the default.

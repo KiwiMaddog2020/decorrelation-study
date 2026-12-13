@@ -1,0 +1,11 @@
+=== SNIPPET 20 ===
+lines 16-18, os.path.abspath in safe_join | security | The docstring promises a symlink-resolved real path, but only abspath is used (never os.path.realpath), so a symlink inside base that points outside it passes the prefix check and lets callers escape the base directory.
+=== SNIPPET 06 ===
+line 31, rounding=ROUND_HALF_UP | spec-violation | The docstring specifies bankers rounding (round half to even) to match the accounting system, but the code rounds half up, so totals landing exactly on a half cent are biased upward and disagree with the ledger.
+=== SNIPPET 15 ===
+lines 19-24, quantize of minor before multiplying by rate | logic | The amount is rounded to whole minor units before the exchange rate is applied and then rounded again, so sub-cent precision is discarded early and the double rounding yields converted totals that differ from converting first and rounding once.
+line 19, Decimal(100) | logic | The scaling factor of 100 minor units is hard-coded for every currency, so currencies with zero or three decimal places (for example JPY or KWD) are converted to amounts that are off by a factor of 100 or 10.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 08 ===
+line 20, bisect_left(ids, cursor) | boundary | The cursor is documented as exclusive, but bisect_left returns the index of the cursor item itself, so every page after the first starts with the last item already delivered, duplicating it and shifting each page by one.

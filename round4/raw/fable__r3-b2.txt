@@ -1,0 +1,16 @@
+=== SNIPPET 05 ===
+line 20, range(1, attempts) | boundary | The loop runs only attempts-1 times, so fn is called one time fewer than requested and attempts=1 never calls fn at all, instead raising a spurious TransientError at line 30.
+lines 25-29, sleep before re-raise | logic | After the final failed attempt the code still sleeps the full backoff delay before propagating the exception, delaying the failure for no benefit.
+line 25, factor ** i | logic | Because i starts at 1 the first backoff is base_delay*factor rather than base_delay, so every delay is one factor step larger than the documented base delay implies.
+=== SNIPPET 03 ===
+lines 31-34, put | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity, and the deque is mutated without the lock that guards consumers.
+line 41, get wait(timeout) | logic | The full timeout is reapplied on every loop iteration, so a consumer that is woken but loses the item to another consumer can block far longer than the requested timeout.
+=== SNIPPET 04 ===
+line 23, range(1, len(lines) - 1) | boundary | The loop stops one line early, so the last data row is silently dropped whenever the text does not end with a trailing newline.
+line 7, _split_fields | logic | Splitting on every comma ignores CSV quoting, so quoted fields containing commas (or newlines, via line 17) are broken into wrong cells and the quote characters are kept in the values.
+line 28, dict(zip(header, cells)) | logic | Rows with more cells than the header are silently truncated and duplicate header names overwrite each other, so uploaded data is lost without any error.
+=== SNIPPET 06 ===
+line 31, rounding=ROUND_HALF_UP | spec-violation | The docstring specifies bankers rounding (half to even) to match the accounting system, but the code rounds half up, so exact half-cent totals round differently from the ledger and bias totals upward.
+=== SNIPPET 01 ===
+lines 18-20, replacement branch | logic | A duplicate always overwrites the stored event regardless of its ts, so the result keeps the last occurrence in input order rather than the most recent by ts when events arrive out of order.
+lines 13, 18-19, seen_keys list | performance | Membership and index lookups on a list are linear, making deduplication quadratic in the number of distinct keys, which is costly for an ingestion pipeline.

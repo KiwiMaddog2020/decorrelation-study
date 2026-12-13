@@ -1,0 +1,2 @@
+19-21 | spec-violation | the amount is rounded to whole minor units before the rate is applied, contrary to the docstring which says conversion happens first and rounding after.
+19 | logic | the factor of 100 is hardcoded for every currency, so zero-decimal and three-decimal currencies are scaled wrongly.

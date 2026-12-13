@@ -1,0 +1,5 @@
+lines 21-25 | security | The auto fingerprint contains no caller identity (user, tenant, or credentials), so identical requests from different clients map to the same key and one client can receive another client's stored result.
+lines 21-25 | logic | Because the fallback key is purely content-derived, two intentional, distinct operations with the same method, path and body (for example two identical payments) are wrongly deduplicated as a retry.
+line 23 | logic | request.path omits the query string, so requests that differ only in query parameters collide on the same idempotency key.
+line 24 | logic | get_json(silent=True) or {} collapses every non-JSON or unparseable body (form data, raw bytes) and any falsy JSON body to {}, so requests with different bodies share one key.
+lines 14-19 | security | The explicit Idempotency-Key is returned unscoped by client, so a key chosen or guessed by one client can collide with or retrieve another client's stored result.

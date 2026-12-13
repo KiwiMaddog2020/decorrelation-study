@@ -1,0 +1,2 @@
+get_token (lines 21-36) | concurrency | The expiry check happens outside the lock and is not re-checked inside it, so several threads can refresh at once and all post to the token endpoint, and the unlocked read of _access_token can race with writes.
+line 21 | api-misuse | datetime.utcnow() returns a naive datetime, and comparing it with the timezone-aware _expires_at raises TypeError.

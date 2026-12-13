@@ -1,0 +1,2 @@
+line 20 (for i in range(1, attempts)) | boundary | The loop makes only attempts-1 calls, and with attempts=1 it never calls fn at all and raises "made no attempts", violating the requested attempt count.
+line 27 (time.sleep(delay)) | performance | The function sleeps with backoff even after the final failed attempt, adding a needless delay before the exception is raised.

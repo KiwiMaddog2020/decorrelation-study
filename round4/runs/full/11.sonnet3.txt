@@ -1,0 +1,3 @@
+42 (set_active_tenant) | security | The tenant value is interpolated straight into the SET search_path statement with %, so it allows SQL injection and lets a caller reach other schemas.
+38 (release) | logic | A connection goes back to the idle list without a rollback or a reset of search_path, so the previous tenant's search_path and any open transaction leak to the next borrower.
+35-38 (release) | logic | Releasing a connection that is not in use, or releasing the same one twice, appends it to _idle again, so two callers can receive the same connection.

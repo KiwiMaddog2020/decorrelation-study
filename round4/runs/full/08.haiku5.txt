@@ -1,0 +1,2 @@
+20 | boundary | bisect_left places the cursor item itself at the start of the window, but the cursor is documented as exclusive, so every page after the first repeats the previous page's last item.
+15 | performance | ids is rebuilt from every item on each call, so each page request costs O(n) in the total number of items.

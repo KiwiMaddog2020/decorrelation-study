@@ -1,0 +1,13 @@
+=== SNIPPET 02 ===
+line 21 (get_token, datetime.utcnow() comparison) | api-misuse | datetime.utcnow() returns a naive datetime while self._expires_at is timezone-aware, so the comparison raises TypeError on every call and no token can ever be obtained.
+lines 21-22 (get_token, expiry check outside the lock) | concurrency | The expiry check is made outside the lock and is not repeated after acquiring it, so every thread that saw the token as stale queues up and performs its own redundant token request one after another instead of reusing the token just refreshed.
+=== SNIPPET 14 ===
+lines 21-25 (fingerprint dict) | security | The fallback fingerprint contains no caller identity (user, tenant or credential), so two different clients sending the same method, path and body get the same key and one can be served the other's stored result or have its own operation silently suppressed.
+line 24 (request.get_json(silent=True) or {}) | logic | Any body that is not valid JSON, and any falsy JSON body, collapses to {}, so distinct form-encoded, binary or malformed requests to the same path all share one key and are wrongly treated as retries of each other.
+line 23 ("path": request.path) | logic | The query string is left out of the fingerprint, so requests to the same path that differ only in their query parameters map to the same key and the later one is wrongly deduplicated.
+=== SNIPPET 08 ===
+line 20 (bisect_left(ids, cursor)) | boundary | bisect_left returns the index of the cursor item itself, so the page starts at the item the caller already received rather than strictly after it, repeating the last item of every page at the head of the next one and violating the documented exclusive cursor.
+=== SNIPPET 06 ===
+line 31 (rounding=ROUND_HALF_UP) | spec-violation | The docstring specifies bankers rounding (round half to even) to match the accounting system, but the code rounds half up, so exact half-cent totals are biased upward and disagree with the ledger.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

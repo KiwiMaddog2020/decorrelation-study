@@ -1,0 +1,13 @@
+=== SNIPPET 07 ===
+get (lines 16-20) | logic | get returns the value without calling move_to_end, so reads do not refresh recency and the cache evicts in insertion order (FIFO) rather than least-recently-used.
+=== SNIPPET 14 ===
+fingerprint "body" (line 24) | logic | The fallback key hashes only method, path and body and ignores the caller identity, query string and relevant headers, so different users or requests with the same body collide and one gets another's stored result.
+line 24 | logic | `request.get_json(silent=True) or {}` maps unparseable, empty and missing bodies to the same `{}`, so distinct malformed or non-JSON payloads share one key.
+=== SNIPPET 20 ===
+line 18-27 | security | safe_join uses os.path.abspath, which does not resolve symlinks, so a symlink inside base that points outside passes the check despite the docstring promising symlink-resolved paths and rejection (realpath is needed).
+=== SNIPPET 13 ===
+line 29 | security | `"admin" in granted` is a substring check on the space-joined role string, so any role containing "admin" (e.g. "sysadmin", "administrator-readonly") grants full access.
+line 32 | security | `resource.required_role in granted` is also a substring match on the joined string, so a role like "superuser" satisfies a required role "user", granting unintended access.
+=== SNIPPET 03 ===
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the lock is released before `self._items.append(item)`, so concurrent producers can all pass the check and exceed capacity, and the append is unsynchronized with consumers.
+put, lines 34-36 | concurrency | The append happens outside the lock and before the notify, so a consumer may observe the item state inconsistently with the capacity check, breaking the bounded-buffer invariant.

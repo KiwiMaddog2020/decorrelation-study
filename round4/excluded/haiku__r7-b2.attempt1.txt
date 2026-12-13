@@ -1,0 +1,14 @@
+=== SNIPPET 20 ===
+16-18 | security | safe_join uses os.path.abspath, not os.path.realpath, so a symlink inside base pointing outside it is not resolved and the escape is not rejected, contrary to the docstring's promise of symlink-resolved paths.
+=== SNIPPET 07 ===
+16-20 | logic | get() does not move the accessed key to the end of the OrderedDict, so reads do not refresh recency and the eviction policy is FIFO by insertion, not least-recently-used.
+=== SNIPPET 13 ===
+29 | security | "admin" in granted tests substring membership in a space-joined string, so roles such as "sysadmin" or "admin_readonly" grant full access.
+32 | logic | resource.required_role in granted is a substring match, so a required role like "read" is satisfied by a held role like "thread", and a role name containing a space can match across role boundaries.
+=== SNIPPET 10 ===
+25-27 | logic | The same-day check compares the event's local date with the current UTC date and the current UTC time-of-day against the local close time, so events inside 9-to-5 local time are rejected whenever the UTC clock is past 17:00 on that date.
+25 | api-misuse | datetime.utcnow() returns a naive datetime and is deprecated since Python 3.12, and it is compared against an aware local timestamp's date and time.
+=== SNIPPET 11 ===
+42 | security | The tenant name is interpolated into the SQL with % formatting, so a crafted tenant value injects arbitrary SQL into the SET search_path statement.
+36-38 | logic | release() returns the connection to the idle list without rolling back open transactions or resetting session state such as search_path, so the next acquirer can inherit an open transaction or another tenant's search_path.
+24-25 | resource | acquire() hands out an idle connection without checking that it is still open or alive, so a connection dropped by the server is returned to callers.

@@ -1,0 +1,1 @@
+line 20 (bisect_left(ids, cursor)) | boundary | The cursor is documented as exclusive but bisect_left returns the index of the cursor item itself, so every page after the first re-serves the last item of the previous page (bisect_right is needed).

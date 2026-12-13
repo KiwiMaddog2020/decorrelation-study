@@ -1,0 +1,3 @@
+lines 34-36 (allow) | concurrency | The availability check and the tokens decrement happen after the lock is released, so concurrent callers can all see the same token count and each consume it, letting through more calls than the budget and driving tokens negative.
+lines 23-26 (_refill) | logic | Elapsed time is truncated to whole tokens with int() and then _last is set to now, discarding the fractional remainder, so tokens accrue more slowly than the configured rate (up to nearly one token lost per refill).
+lines 17, 21 | api-misuse | time.time() is a wall clock rather than a monotonic clock, so a backward clock adjustment stalls refills and a forward jump mints a burst of tokens.

@@ -1,0 +1,2 @@
+24 (request.get_json(silent=True) or {}) | logic | Invalid or non-JSON bodies and empty bodies both collapse to {}, so different malformed or non-JSON requests to the same path produce the same fingerprint and are wrongly treated as duplicates.
+21-25 (fingerprint) | logic | The fingerprint omits the query string and the caller identity (user/auth), so distinct requests differing only by query parameters or by user collide on the same key and one may receive another's stored result.

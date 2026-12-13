@@ -1,0 +1,1 @@
+line 26 | logic | The average divides the weighted total by the count of contributing rows rather than by the sum of weights, so the result is not a weighted average.

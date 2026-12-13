@@ -1,0 +1,1 @@
+18-20 | spec-violation | get() does not refresh recency, so the cache evicts the least recently inserted key rather than the least recently used one, contrary to the class contract.

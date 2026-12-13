@@ -1,0 +1,1 @@
+line 31 | spec-violation | The docstring requires bankers rounding (half to even) to match the accounting system, but the code uses ROUND_HALF_UP, so half-cent ties round up and totals drift from the ledger.

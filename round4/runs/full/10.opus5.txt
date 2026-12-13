@@ -1,0 +1,1 @@
+lines 25-27 (now = datetime.utcnow() ... now.time() > close_time) | logic | The extra check compares the current naive UTC wall clock against the event's local date and the local close time, mixing timezones and the current time with the event time, so valid in-hours events are wrongly rejected (or not) depending on when the function is called.

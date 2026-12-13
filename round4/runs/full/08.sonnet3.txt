@@ -1,0 +1,2 @@
+Line 20 (page) | logic | bisect_left returns the index of the cursor id itself, so the page starts at the cursor item instead of strictly after it (should be bisect_right), causing the last item of the previous page to be returned again and duplicated.
+Line 24 (page) | boundary | The end-of-data check is based on start + size, which is shifted by the off-by-one start, so the final-page detection and next_cursor can be wrong (e.g. an extra page or premature None).

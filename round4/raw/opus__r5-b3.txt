@@ -1,0 +1,11 @@
+=== SNIPPET 06 ===
+line 31 | spec-violation | The total is rounded with ROUND_HALF_UP although the docstring requires bankers rounding (half to even) to match the accounting system, so half-cent totals round up instead of to even and diverge from the ledger.
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls (and zero calls when attempts is 1, raising "made no attempts"), so the function performs one fewer attempt than requested.
+line 27 | performance | The helper sleeps after every failure including the final one, adding a useless backoff delay before the last exception is raised.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 13 ===
+lines 27-32 | security | Roles are joined into one string and checked with substring "in", so any role containing "admin" (e.g. "nonadmin") grants admin access and a required role matching part of another role (e.g. "user" within "superuser") is wrongly granted, allowing privilege escalation.

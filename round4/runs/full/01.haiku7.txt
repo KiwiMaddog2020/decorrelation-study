@@ -1,0 +1,2 @@
+20 | spec-violation | the duplicate branch overwrites the stored event without comparing ts, so the last-arriving event wins instead of the most recent by ts.
+18-19 | performance | seen_keys is a list, so the membership test and index() are linear scans, making deduplication O(n^2) for large inputs.

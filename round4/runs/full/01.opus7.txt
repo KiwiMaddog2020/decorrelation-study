@@ -1,0 +1,2 @@
+lines 18-20 | logic | A later duplicate unconditionally replaces the stored event regardless of its ts, so the function keeps the last-seen occurrence in input order rather than the one with the greatest ts as the docstring requires.
+lines 13,18-19 | performance | seen_keys is a list, so the membership test and index lookup are linear and the whole dedupe is O(n^2) on large event batches.

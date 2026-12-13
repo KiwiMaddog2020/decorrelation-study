@@ -1,0 +1,4 @@
+line 42 | security | The tenant value is interpolated into the SQL with % string formatting, allowing SQL injection through the tenant argument.
+release (lines 33-38) | security | Connections are returned to the idle pool without resetting search_path, rolling back, or clearing session state, so a later borrower inherits the previous tenant's search_path and can read or write another tenant's data.
+connection (lines 44-50) | logic | On an exception the connection is released without a rollback, so a connection left in an aborted or open transaction is handed to the next caller.
+release (lines 33-38) | logic | release accepts any connection, including one not acquired from this pool or released twice, appending it to _idle and allowing duplicates or pool growth beyond maxconn.

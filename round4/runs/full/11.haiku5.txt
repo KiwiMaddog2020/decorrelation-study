@@ -1,0 +1,3 @@
+42 | security | set_active_tenant builds the SET search_path statement with % formatting from the unvalidated tenant value, allowing SQL injection.
+33-38 | security | release returns the connection to the idle list without resetting search_path or ending any open transaction, so the next acquirer can run queries under a previous tenant's schema or inside a stale transaction.
+27 | performance | psycopg2.connect is called while holding self._lock, so one slow connection attempt blocks every acquire and release in every thread.

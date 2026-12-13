@@ -1,0 +1,3 @@
+line 42 | security | The tenant name is %-formatted into the SQL statement without identifier quoting, so a crafted tenant value can inject SQL or change the search_path.
+line 40-42 | security | The search_path set by set_active_tenant stays on the pooled connection and is never reset before release, so the next borrower can query another tenant's schema.
+line 33-38 | logic | release() appends the connection to the idle list without checking that it was in use, so a double release puts the same connection in the idle list twice and it can be handed to two callers.

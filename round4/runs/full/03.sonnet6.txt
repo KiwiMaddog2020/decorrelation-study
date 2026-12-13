@@ -1,0 +1,2 @@
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the lock is released before `self._items.append(item)`, so concurrent producers can all pass the check and exceed capacity, and the append is unsynchronized with consumers.
+put, lines 34-36 | concurrency | The append happens outside the lock and before the notify, so a consumer may observe the item state inconsistently with the capacity check, breaking the bounded-buffer invariant.

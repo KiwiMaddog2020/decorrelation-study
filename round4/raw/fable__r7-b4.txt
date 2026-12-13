@@ -1,0 +1,11 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+lines 34-36 (allow) | concurrency | The availability check and the `self.tokens -= 1` decrement happen after the lock is released, so concurrent callers can all see the same available token and each consume it, letting more calls through than the budget allows and driving tokens negative.
+lines 23-26 (_refill) | logic | Elapsed time is truncated to whole tokens with int() and `_last` is then reset to now, so the fractional remainder of accrued time is discarded on every refill and the limiter mints tokens more slowly than the configured rate.
+=== SNIPPET 12 ===
+line 26 (weighted_score, also line 22) | logic | The weighted sum is divided by the count of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever weights are not all 1.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND

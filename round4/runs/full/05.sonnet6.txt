@@ -1,0 +1,2 @@
+20 | boundary | range(1, attempts) performs only attempts-1 calls, so the function makes one fewer attempt than requested and with attempts=1 never calls fn at all.
+25 | logic | The backoff exponent uses i starting at 1, so the first delay is base_delay*factor rather than base_delay, and a sleep is also performed after the final failed attempt before raising, wasting time.

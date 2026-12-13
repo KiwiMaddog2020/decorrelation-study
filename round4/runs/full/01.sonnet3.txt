@@ -1,0 +1,2 @@
+lines 18-20 (seen_keys list lookup) | performance | Membership test and index on a list are O(n) per event, making deduplication O(n^2) instead of using a dict.
+line 20 (deduped[position] = event) | logic | The later event replaces the earlier one without comparing the ts field, so an older event arriving later overwrites the most recent occurrence.

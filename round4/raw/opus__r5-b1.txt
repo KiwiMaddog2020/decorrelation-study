@@ -1,0 +1,12 @@
+=== SNIPPET 08 ===
+line 20 (bisect_left(ids, cursor)) | boundary | The cursor is documented as exclusive but bisect_left returns the index of the cursor item itself, so every page after the first re-serves the last item of the previous page (bisect_right is needed).
+=== SNIPPET 02 ===
+line 21 (datetime.utcnow() >= self._expires_at - ...) | api-misuse | datetime.utcnow() returns a naive datetime while _expires_at is timezone-aware, so the comparison raises TypeError on every call and no token is ever obtained.
+lines 21-22 (expiry check outside the lock) | concurrency | The expiry check is not repeated after acquiring the lock, so every thread that saw an expiring token performs its own redundant refresh request one after another instead of reusing the token just fetched.
+=== SNIPPET 10 ===
+lines 25-27 (now = datetime.utcnow() ... now.time() > close_time) | logic | The extra check compares the current naive UTC wall clock against the event's local date and the local close time, mixing timezones and the current time with the event time, so valid in-hours events are wrongly rejected (or not) depending on when the function is called.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 11 ===
+line 42 (cur.execute("SET search_path TO tenant_%s, public" % tenant)) | security | The tenant value is interpolated directly into SQL with string formatting, allowing SQL injection through the tenant name.
+release (lines 33-38) | security | Connections are returned to the idle pool without resetting session state (search_path, open transaction), so the next borrower inherits the previous tenant's search_path and can read or write another tenant's data, or get a connection stuck in an aborted transaction.

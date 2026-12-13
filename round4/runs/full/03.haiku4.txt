@@ -1,0 +1,2 @@
+31-34 | concurrency | The capacity check runs under the lock but the append runs after the lock is released, so concurrent producers can both pass the check and push the buffer past capacity.
+41 | boundary | The same timeout is passed to each wait() call inside the loop, so spurious or repeated wakeups let total blocking time exceed the requested timeout.

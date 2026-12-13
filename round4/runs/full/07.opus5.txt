@@ -1,0 +1,2 @@
+lines 16-20 (get) | logic | ``get`` does not call ``move_to_end`` on a hit, so reads never refresh recency and the cache evicts by insertion/update order (FIFO) rather than least-recently-used.
+line 19 (return None) | api-misuse | Returning None for a miss is indistinguishable from a cached None value, so callers cannot tell a stored None from an absent key.

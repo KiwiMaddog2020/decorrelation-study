@@ -1,0 +1,13 @@
+=== SNIPPET 02 ===
+line 21 | logic | datetime.utcnow() returns a naive datetime but self._expires_at is timezone-aware, so the comparison raises TypeError on every call and no token is ever returned.
+line 21-22 | concurrency | The expiry check is done outside the lock and not re-checked after acquiring it, so concurrent callers that all see an expiring token each perform a redundant refresh in turn instead of reusing the one just fetched.
+=== SNIPPET 14 ===
+line 21-25 | security | The auto-derived fingerprint omits any caller identity (user, tenant, auth), so two different clients sending the same method, path and body get the same key and one can receive the other's stored result.
+line 14-19 | security | The explicit Idempotency-Key is returned without being scoped to the caller, so a key chosen by one client can collide with or replay another client's stored result.
+line 23 | logic | request.path excludes the query string, so requests that differ only in query parameters map to the same key and a distinct operation is wrongly treated as a retry.
+=== SNIPPET 08 ===
+line 20 | boundary | bisect_left returns the index of the cursor item itself, so the "exclusive" cursor is included again and every page after the first repeats the last item of the previous page; it should start strictly after the cursor (bisect_right).
+=== SNIPPET 06 ===
+line 31 | spec-violation | The docstring requires bankers rounding (half to even) to match the accounting system, but the code uses ROUND_HALF_UP, so half-cent ties round up and totals drift from the ledger.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

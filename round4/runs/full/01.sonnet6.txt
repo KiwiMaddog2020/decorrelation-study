@@ -1,0 +1,2 @@
+lines 16-23 (loop body, replacement at line 20) | logic | The later event always overwrites the earlier one without comparing the integer ts field, so the most recent event by ts is not kept when events arrive out of order, contradicting the docstring.
+line 18 (key in seen_keys / seen_keys.index) | performance | Membership test and index on a list are linear scans per event, making the whole function quadratic in the number of distinct keys instead of using a dict.

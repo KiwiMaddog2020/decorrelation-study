@@ -1,0 +1,13 @@
+=== SNIPPET 01 ===
+line 20 (deduped[position] = event) | logic | A duplicate unconditionally replaces the stored event without comparing the integer ``ts`` field, so the result keeps the last occurrence in input order rather than the most recent by timestamp, contradicting the docstring whenever events arrive out of order.
+lines 13, 18-19 (seen_keys list with `in` and `.index`) | performance | Membership tests and index lookups on a list are linear, making deduplication O(n^2) for large ingestion batches where a dict keyed by (user_id, kind) would be O(n).
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+lines 34-35 (allow: check and decrement after the with block) | concurrency | The token check and ``self.tokens -= 1`` run outside the lock, so concurrent callers can all observe the same available count and each consume a token, overdrawing the bucket (negative tokens) and admitting more calls than the limit while also racing with _refill.
+lines 23-26 (_refill: int(elapsed * rate) then self._last = now) | logic | Truncating minted tokens to an int and then resetting ``_last`` to now discards the fractional elapsed time, so the bucket systematically refills slower than ``rate`` (e.g. 1.9 tokens' worth of time yields only 1).
+lines 17, 21 (time.time()) | api-misuse | Wall-clock time.time() is not monotonic, so clock adjustments can produce negative or huge elapsed values that stall refills or instantly refill the bucket; time.monotonic() is required for interval measurement.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

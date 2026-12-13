@@ -1,0 +1,2 @@
+Line 21 (get_token) | api-misuse | Compares naive datetime.utcnow() against the timezone-aware self._expires_at, which raises TypeError ("can't compare offset-naive and offset-aware datetimes") on every call.
+Lines 21-22 (get_token) | concurrency | The expiry check happens outside the lock and is not rechecked inside it, so many threads can all refresh simultaneously, causing redundant token requests; the unlocked read of _access_token can also race with the write.

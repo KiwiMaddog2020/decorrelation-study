@@ -1,0 +1,1 @@
+lines 27-32 | security | Roles are joined into one string and checked with substring "in", so a role like "superadmin" or "readonly-admin" grants admin access and a required_role that is a substring of any held role (or spans the joining space) is wrongly granted.

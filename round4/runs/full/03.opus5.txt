@@ -1,0 +1,2 @@
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity, and the deque is mutated without holding the lock that get uses.
+get, lines 40-42 | boundary | Each loop iteration waits for the full timeout again, so repeated wakeups that find the buffer empty (another consumer took the item) can make get block far longer than the requested timeout.

@@ -1,0 +1,2 @@
+line 29 | security | `"admin" in granted` is a substring check on the space-joined role string, so any role containing "admin" (e.g. "sysadmin", "administrator-readonly") grants full access.
+line 32 | security | `resource.required_role in granted` is also a substring match on the joined string, so a role like "superuser" satisfies a required role "user", granting unintended access.

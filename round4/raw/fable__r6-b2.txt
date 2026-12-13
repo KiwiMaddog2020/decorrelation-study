@@ -1,0 +1,18 @@
+=== SNIPPET 10 ===
+lines 25-27 (now = datetime.utcnow() check) | logic | The result depends on the current wall clock rather than only on ts, and it compares a naive UTC date and time against the local-timezone date and local close_time, so events that are inside the local business window are wrongly rejected whenever the current UTC time is past 17:00 (for example any Toronto afternoon after about 12:00-13:00 local).
+line 25 datetime.utcnow() | api-misuse | utcnow() returns a naive datetime (and is deprecated), so its date and time are silently treated as comparable to timezone-converted local values, mixing UTC and local wall-clock time.
+
+=== SNIPPET 06 ===
+line 31 rounding=ROUND_HALF_UP | spec-violation | The docstring specifies bankers rounding (round half to even) to match the accounting system, but the code rounds half up, so exact half-cent totals round differently from the ledger and batches drift upward.
+
+=== SNIPPET 12 ===
+line 26 return total / contributing | logic | The weighted sum is divided by the count of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever weights are not all exactly 1.
+
+=== SNIPPET 08 ===
+line 20 bisect_left(ids, cursor) | boundary | The cursor is documented as exclusive but bisect_left returns the index of the cursor item itself, so every following page begins with the item the caller already received (duplicates, and with size 1 pagination never advances).
+line 24 start + size >= len(items) | boundary | The final-page test and slice do not guard against size <= 0, so a zero or negative size returns an empty or wrongly bounded window with next_cursor None, signalling the end of data while items remain.
+
+=== SNIPPET 05 ===
+line 20 range(1, attempts) | boundary | The loop runs attempts - 1 times, so fn is called one time fewer than requested and with attempts=1 it is never called at all and a spurious TransientError is raised.
+lines 25-27 backoff after failure | logic | The helper sleeps after every failed attempt including the last one, delaying propagation of the final exception for the longest backoff with no retry following it.
+line 25 base_delay * (factor ** i) | logic | Because i starts at 1 the first backoff is base_delay * factor rather than base_delay, so every delay is one factor step longer than the configured base implies.

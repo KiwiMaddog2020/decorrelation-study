@@ -1,0 +1,2 @@
+line 20 | boundary | range(1, attempts) performs only attempts-1 tries, so attempts=1 makes no call at all and raises "no attempts", an off-by-one against the intended number of attempts.
+line 25 | logic | The backoff delay uses factor ** i starting at i=1, so the first delay is base_delay*factor rather than base_delay, and a sleep also occurs after the final failed attempt before the exception is raised, wasting time.

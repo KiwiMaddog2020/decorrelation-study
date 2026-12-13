@@ -1,0 +1,1 @@
+Lines 19-24 (convert_all) | logic | The amount is converted to minor units and then multiplied by the rate, but the rate is applied to the minor-unit value before the result is quantized, so rounding is applied twice (first on value*100, then on the converted value), which can introduce double-rounding error in the result.

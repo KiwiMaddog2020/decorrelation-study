@@ -1,0 +1,1 @@
+line 31, rounding=ROUND_HALF_UP | spec-violation | The docstring specifies bankers rounding (round half to even) to match the accounting system, but the code rounds half up, so totals landing exactly on a half cent are biased upward and disagree with the ledger.

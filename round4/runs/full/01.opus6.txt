@@ -1,0 +1,2 @@
+line 20 (deduped[position] = event) | logic | A duplicate unconditionally replaces the stored event without comparing the integer ``ts`` field, so the result keeps the last occurrence in input order rather than the most recent by timestamp, contradicting the docstring whenever events arrive out of order.
+lines 13, 18-19 (seen_keys list with `in` and `.index`) | performance | Membership tests and index lookups on a list are linear, making deduplication O(n^2) for large ingestion batches where a dict keyed by (user_id, kind) would be O(n).

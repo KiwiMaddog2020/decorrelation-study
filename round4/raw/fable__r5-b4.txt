@@ -1,0 +1,16 @@
+=== SNIPPET 01 ===
+lines 18-20 (duplicate-key branch in dedupe_events) | logic | A duplicate key unconditionally overwrites the stored event without comparing `ts`, so the last occurrence in input order is kept rather than the most recent one, giving wrong results whenever events arrive out of timestamp order.
+lines 13, 18-19 (seen_keys list membership and index) | performance | Keys are tracked in a list, so `key in seen_keys` and `seen_keys.index(key)` are linear scans per event, making deduplication quadratic in the number of distinct keys for an ingestion pipeline.
+=== SNIPPET 04 ===
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one short of the final line, so the last data row is silently dropped whenever the text does not end with a trailing newline.
+line 7 (_split_fields) and line 17 (text.split("\n")) | logic | Splitting naively on commas and newlines ignores CSV quoting, so quoted fields containing commas or line breaks are split into wrong cells and rows, corrupting uploaded spreadsheet data.
+line 28 (dict(zip(header, cells))) | logic | Rows with more cells than the header silently lose the extra cells and duplicate header names silently overwrite each other, so data is dropped without any error.
+=== SNIPPET 20 ===
+lines 16-18 (os.path.abspath for base_root and candidate) | security | The paths are only normalized with abspath and never resolved with realpath, so a symlink inside the base that points outside it passes the check, contradicting the documented guarantee that symlink escapes are rejected and that the result is a real path.
+=== SNIPPET 14 ===
+lines 21-25 (fingerprint dict) | security | The fallback fingerprint contains no caller identity (user, account or credentials), so identical requests from different clients map to the same key and one client can be served another client's stored result or have its operation suppressed.
+lines 21-28 (automatic fingerprint fallback) | logic | With no time window or nonce, two deliberate, legitimate identical operations (for example two equal payments) hash to the same key forever, so the second one is wrongly treated as a retry and never processed.
+line 24 (request.get_json(silent=True) or {}) | logic | Non-JSON, malformed or falsy bodies all collapse to `{}`, and the query string is not included, so distinct requests to the same path with form data, raw bodies or different query parameters collide on one key.
+lines 14-19 (explicit key returned as-is) | security | The client-supplied key is returned without being namespaced or bound to the caller, method or path, so a client can submit a value such as `auto-<sha256>` or another user's key to collide with stored entries and replay or block unrelated operations.
+=== SNIPPET 07 ===
+lines 16-20 (LRUCache.get) | logic | `get` returns the value without moving the key to the end of the ordered dict, so reads do not refresh recency and eviction is by insertion/update order rather than least-recently-used, evicting hot entries.

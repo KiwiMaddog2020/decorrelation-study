@@ -1,0 +1,1 @@
+lines 19-24 | logic | The source amount is rounded to whole minor units before applying the rate and then rounded again after, so double rounding introduces conversion errors instead of converting first and rounding once as documented.

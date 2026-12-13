@@ -1,0 +1,2 @@
+line 21 | logic | datetime.utcnow() returns a naive datetime that is compared against the timezone-aware self._expires_at, which raises TypeError on every call so no token can ever be obtained.
+lines 21-22 | concurrency | The expiry check happens outside the lock and is not repeated after acquiring it, so concurrent callers that all see an expiring token each perform a redundant refresh request in turn.

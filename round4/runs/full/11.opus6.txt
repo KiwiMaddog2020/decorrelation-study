@@ -1,0 +1,2 @@
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL string with %, allowing SQL injection through a crafted tenant name.
+line 33-38 (release) | security | Connections are returned to the idle pool without resetting session state (search_path, open transaction), so the next borrower can silently run queries against the previous tenant's schema or inside a leftover aborted/open transaction.

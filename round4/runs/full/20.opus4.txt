@@ -1,0 +1,1 @@
+lines 16-18 (os.path.abspath) | security | The path is normalized with abspath rather than realpath, so symlinks are never resolved and a symlink inside base that points outside it passes the prefix check, violating the documented guarantee and allowing traversal out of the base directory.

@@ -1,0 +1,2 @@
+lines 21-28 | logic | The fallback fingerprint ignores the query string and relevant headers such as the user or auth identity, so distinct requests with the same path and body collide on one key and get the stored result of another request.
+line 24 | logic | A missing, empty or invalid JSON body is replaced with {}, so different non-JSON or malformed payloads all map to the same key and are treated as duplicates.

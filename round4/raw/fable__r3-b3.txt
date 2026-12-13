@@ -1,0 +1,12 @@
+=== SNIPPET 02 ===
+line 21 (get_token expiry check) | api-misuse | datetime.utcnow() returns a naive datetime while self._expires_at is timezone-aware, so the comparison raises TypeError on every call and no token can ever be obtained.
+lines 21-22 (get_token check then lock) | concurrency | The expiry check is made outside the lock and not repeated after acquiring it, so every thread that saw a stale token queues up and performs its own redundant refresh request one after another instead of reusing the token just fetched.
+=== SNIPPET 15 ===
+lines 19-24 (convert_all rounding order) | logic | The amount is rounded to whole minor units before the rate is applied and then rounded again, contrary to the documented convert-then-round order, so sub-cent precision is lost before conversion and the double rounding yields wrong converted totals.
+=== SNIPPET 08 ===
+line 20 (bisect_left(ids, cursor)) | boundary | bisect_left returns the index of the cursor item itself, so the cursor is treated as inclusive and each following page repeats the last item of the previous page instead of starting strictly after it.
+=== SNIPPET 13 ===
+lines 27-30 ("admin" in granted) | security | The admin check is a substring test on the space-joined role string, so any role that merely contains "admin" (for example "nonadmin" or "admin_readonly") is granted access to every resource.
+line 32 (resource.required_role in granted) | security | The required-role check is a substring test rather than list membership, so a role such as "editor_trainee" satisfies a requirement of "editor" and an empty required_role matches every user, granting access that was never assigned.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

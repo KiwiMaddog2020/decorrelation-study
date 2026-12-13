@@ -1,0 +1,3 @@
+30-35 (allow) | concurrency | The lock is released before tokens is checked and decremented, so concurrent callers can all see the same available count and overspend the budget, and the unlocked decrement can race.
+23-26 (_refill) | logic | int(elapsed * rate) drops the fractional token while _last is still moved to now, so tokens are lost and the effective rate falls below the configured one with frequent calls.
+17 | api-misuse | time.time() is not monotonic, so a system clock change can stall or distort refilling; time.monotonic() should be used.

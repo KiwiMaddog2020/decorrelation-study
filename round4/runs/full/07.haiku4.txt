@@ -1,0 +1,1 @@
+16-20 | logic | get() does not move the accessed key to the end of the order, so eviction follows insertion/update order rather than least-recently-used, contrary to the class contract.

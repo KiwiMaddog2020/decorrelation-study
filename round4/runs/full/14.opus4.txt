@@ -1,0 +1,4 @@
+lines 21-25 (fingerprint) | security | The auto-derived key does not include any caller identity, so two different users sending the same method, path and body get the same key and one can receive the other's stored result.
+line 19 (explicit key) | security | The client-supplied Idempotency-Key is returned without scoping it to the caller, so a key chosen by one user can collide with or replay another user's stored response.
+line 23 (request.path) | logic | request.path excludes the query string, so requests that differ only in query parameters map to the same key and the second is wrongly treated as a retry of the first.
+line 24 (get_json(silent=True) or {}) | logic | Non-JSON or invalid bodies (and empty JSON values like [] or 0) all collapse to {}, so distinct form or raw-body requests to the same path are deduplicated as if identical.

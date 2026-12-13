@@ -1,0 +1,1 @@
+lines 19-24 | logic | The amount is rounded to whole minor units before the exchange rate is applied and then rounded again, so the source amount is quantized in the wrong currency and the double rounding produces converted values that differ from converting first and rounding once as the docstring specifies.

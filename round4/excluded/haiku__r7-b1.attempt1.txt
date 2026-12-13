@@ -1,0 +1,14 @@
+=== SNIPPET 05 ===
+20 | boundary | The loop uses range(1, attempts), so fn is called only attempts-1 times, and with attempts=1 it is never called at all before raising "made no attempts".
+27 | performance | The function sleeps after the final failed attempt even though no retry follows, adding a needless delay before the last exception is raised.
+=== SNIPPET 01 ===
+18 | performance | Membership is tested with a list (seen_keys.index / key in seen_keys), making deduplication O(n^2) on large event batches.
+20 | spec-violation | The docstring promises the most recent occurrence by ts is kept, but the code overwrites with whichever event appears later in the input list and never compares ts.
+=== SNIPPET 03 ===
+34 | concurrency | The append happens outside the lock, so a concurrent put can pass the capacity check and then both append, exceeding capacity, and the deque is mutated without synchronization against get.
+41 | boundary | The timeout is passed to wait() afresh on every loop iteration, so spurious wakeups or lost races restart the full timeout and the total wait can exceed the requested timeout.
+=== SNIPPET 15 ===
+19-21 | spec-violation | The amount is rounded to whole minor units before the rate is applied, but the docstring says conversion happens first and rounding afterwards, so the first rounding discards precision and changes the result.
+=== SNIPPET 04 ===
+7 | spec-violation | Splitting on every comma ignores quoted fields, so a valid CSV cell containing a comma is split into several cells and misaligned against the header.
+23 | boundary | The range stops at len(lines) - 1, so the last line is silently dropped whenever it is a data row (for example, text without a trailing newline).

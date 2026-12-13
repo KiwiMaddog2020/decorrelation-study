@@ -1,0 +1,11 @@
+=== SNIPPET 02 ===
+line 21 | logic | datetime.utcnow() returns a naive datetime that is compared against the timezone-aware self._expires_at, which raises TypeError on every call so no token can ever be obtained.
+lines 21-22 | concurrency | The expiry check happens outside the lock and is not repeated after acquiring it, so concurrent callers that all see an expiring token each perform a redundant refresh request in turn.
+=== SNIPPET 15 ===
+lines 19-24 | logic | The source amount is rounded to whole minor units before the rate is applied and then rounded again after, so the double rounding produces off-by-one-cent errors instead of converting first and rounding once as the docstring specifies.
+=== SNIPPET 08 ===
+line 20 | boundary | bisect_left returns the index of the cursor item itself when it is present, so each page after the first repeats the last item of the previous page, violating the documented exclusive cursor (bisect_right is needed).
+=== SNIPPET 13 ===
+lines 27-32 | security | Roles are joined into one string and checked with substring matching, so any role containing "admin" (for example "nonadmin") grants full access and a required role matches any role that contains it as a substring or spans a space boundary, giving unauthorized access.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

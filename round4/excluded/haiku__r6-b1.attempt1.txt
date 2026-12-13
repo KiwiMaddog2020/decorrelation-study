@@ -1,0 +1,13 @@
+=== SNIPPET 11 ===
+42 | security | set_active_tenant interpolates the tenant value into the SQL string with % formatting, so a crafted tenant value injects arbitrary SQL.
+38 | security | release returns the connection to the idle pool without resetting session state, so the search_path set by set_active_tenant persists and can expose another tenant's schema to the next borrower.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 15 ===
+19-21 | logic | The amount is always multiplied by 100 to reach minor units, which is wrong for zero-decimal (e.g. JPY) and three-decimal (e.g. KWD) currencies, so their converted amounts are off by orders of magnitude.
+=== SNIPPET 04 ===
+23 | boundary | The loop range stops at len(lines) - 1, so the final line is skipped whenever the text does not end with a newline, silently dropping the last data row.
+7 | logic | Splitting on every comma ignores quoted fields, so a value containing a comma is split into multiple cells and shifts every later column.
+=== SNIPPET 02 ===
+21 | logic | datetime.utcnow() returns a naive datetime that is compared with the timezone-aware _expires_at, which raises TypeError on every call to get_token.
+21-22 | concurrency | The expiry check runs outside the lock with no re-check inside it, so concurrent threads can each perform a token refresh.

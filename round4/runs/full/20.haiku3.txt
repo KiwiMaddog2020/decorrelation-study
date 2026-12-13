@@ -1,0 +1,1 @@
+line 18 | security | The docstring promises a symlink-resolved path, but the code only calls abspath, so a symlink inside the base that points outside it is accepted and traversal escapes the base.

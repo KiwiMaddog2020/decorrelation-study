@@ -1,0 +1,4 @@
+42 | security | The tenant value is interpolated directly into the SET search_path statement with string formatting, allowing SQL injection through a crafted tenant name.
+35-38 | logic | release() puts connections back in the idle list without rolling back or resetting state, so an open transaction or the tenant search_path set by set_active_tenant leaks to the next borrower.
+35-38 | logic | release() never checks whether the connection was actually acquired from this pool, so a double release or a foreign connection can place the same connection in the idle list twice and hand it to two threads.
+19-20 | logic | The constructor opens connections without a try/except, so a failure partway through leaks the already opened connections.

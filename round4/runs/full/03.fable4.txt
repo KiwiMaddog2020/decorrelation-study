@@ -1,0 +1,2 @@
+Lines 31-34 (put) | concurrency | The capacity check is done under the lock but the lock is released before `self._items.append(item)`, so concurrent producers can all pass the check and push the buffer past `capacity`, and the deque is mutated without the lock that `get` and `__len__` rely on.
+Lines 40-42 (get) | logic | The full `timeout` is passed to `wait` on every loop iteration, so when a woken consumer finds the item already taken by another consumer it waits a fresh full timeout, letting `get` block far longer than the requested timeout.

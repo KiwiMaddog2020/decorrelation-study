@@ -1,0 +1,2 @@
+lines 32-35 | concurrency | The lock is released after reading self.tokens (line 32) and before decrementing it (line 35), so concurrent callers can all pass the check and overdraw the bucket past zero.
+lines 17, 21 | logic | time.time() is the wall clock, so a backward clock adjustment makes elapsed negative and stalls refill until the clock catches up; time.monotonic() is the correct source.

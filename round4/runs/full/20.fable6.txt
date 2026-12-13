@@ -1,0 +1,2 @@
+line 16-18 | security | The code uses os.path.abspath rather than os.path.realpath for both base and candidate, so symlinks are never resolved and a symlink inside the base that points outside it passes the check, contrary to the docstring's guarantee of a symlink-resolved path inside base.
+line 16 | spec-violation | The returned path is not a real (symlink-resolved) path as documented, and if the base itself is or contains a symlink the comparison is done on unresolved paths, so the containment result does not reflect the true filesystem location.

@@ -1,0 +1,13 @@
+=== SNIPPET 02 ===
+21 | api-misuse | Compares the naive datetime.utcnow() with the timezone-aware _expires_at set in __init__, which raises TypeError on the first call so get_token never returns a token.
+20-23 | concurrency | The expiry check runs outside the lock and is not repeated inside it, so several threads can all see an expired token and each POST a refresh.
+=== SNIPPET 14 ===
+23 | logic | request.path omits the query string, so requests that differ only in query parameters produce the same key and the second is wrongly treated as a retry.
+24 | logic | get_json(silent=True) returns None for non-JSON bodies, which are replaced with {}, so all non-JSON requests to the same path share one key and are wrongly deduplicated.
+=== SNIPPET 08 ===
+15 | performance | Builds the full id list from all items on every call, so each page costs O(n) even though bisect is meant to make the cursor lookup cheap.
+20 | boundary | bisect_left places the cursor at its own index, so the item named by the exclusive cursor is included again at the start of the next page, contradicting the docstring; bisect_right is needed.
+=== SNIPPET 06 ===
+31 | spec-violation | Uses ROUND_HALF_UP although the docstring specifies bankers rounding (round half to even), so half-cent totals diverge from the stated accounting convention.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

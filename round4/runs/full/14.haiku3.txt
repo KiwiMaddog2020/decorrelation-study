@@ -1,0 +1,2 @@
+24 | logic | get_json(silent=True) returns None for any non-JSON body, so all non-JSON requests with the same method and path collapse to one fingerprint and distinct form or raw-body requests are wrongly deduplicated.
+22-23 | logic | The fingerprint uses request.path and omits the query string, so requests that differ only in query parameters map to the same key and are wrongly deduplicated.

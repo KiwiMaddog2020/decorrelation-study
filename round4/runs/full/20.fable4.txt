@@ -1,0 +1,1 @@
+lines 16-18, os.path.abspath in safe_join | security | The docstring promises a symlink-resolved real path, but only abspath is used (never os.path.realpath), so a symlink inside base that points outside it passes the prefix check and lets callers escape the base directory.

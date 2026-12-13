@@ -1,0 +1,2 @@
+23 | logic | request.path omits the query string, so requests that differ only in query parameters produce the same key and the second is wrongly treated as a retry.
+24 | logic | get_json(silent=True) returns None for non-JSON bodies, which are replaced with {}, so all non-JSON requests to the same path share one key and are wrongly deduplicated.

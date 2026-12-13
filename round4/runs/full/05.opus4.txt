@@ -1,0 +1,2 @@
+line 20 | boundary | range(1, attempts) runs fn only attempts-1 times, so attempts=1 makes no call at all and raises "made no attempts" instead of calling fn once.
+line 27 | performance | The backoff sleep also runs after the final failed attempt, delaying the propagation of the error for no benefit.

@@ -1,0 +1,11 @@
+=== SNIPPET 03 ===
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the append on line 34 happens after the lock is released, so concurrent producers can both pass the check and overfill the buffer, and the deque is mutated without holding the lock that get and __len__ rely on.
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 10 ===
+lines 25-27 | logic | The function compares the event's local date against the current UTC wall clock from datetime.utcnow(), so the result depends on when it is called rather than on ts, and mixes a naive UTC time with the local close_time, wrongly rejecting in-hours events evaluated after 17:00 UTC.
+=== SNIPPET 13 ===
+lines 27-32 | security | Roles are joined into one string and checked with substring "in", so a role like "superadmin" or "readonly-admin" grants admin access and a required_role that is a substring of any held role (or spans the joining space) is wrongly granted.
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) runs fn only attempts-1 times, so attempts=1 makes no call at all and raises "made no attempts" instead of calling fn once.
+line 27 | performance | The backoff sleep also runs after the final failed attempt, delaying the propagation of the error for no benefit.

@@ -1,0 +1,12 @@
+=== SNIPPET 06 ===
+line 31 | spec-violation | The docstring and module header require bankers (round-half-to-even) rounding on the final cent, but ROUND_HALF_UP is used, so half-cent cases round differently from the stated accounting convention.
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls, so attempts=1 or attempts=0 never calls fn at all and raises "made no attempts" instead of trying once.
+line 27 | performance | The helper sleeps after the final failed attempt before raising, adding a needless delay on every exhausted retry.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 13 ===
+line 29 | security | "admin" is tested as a substring of the space-joined role string, so a role such as "superadmin" or "admin_readonly" grants full access to any resource.
+line 32 | security | required_role is tested as a substring of the joined roles string, so a user holding "preview" satisfies a required role of "view", and an empty required_role matches every user.

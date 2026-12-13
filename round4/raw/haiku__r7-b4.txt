@@ -1,0 +1,12 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+allow lines 30-35 | concurrency | The token check runs under the lock but the decrement runs after the lock is released, so two threads can both see the last token as available and both be allowed.
+_refill lines 23-26 | logic | Setting _last to now after minting discards the fractional token accrued since the last refill, so the effective rate is lower than configured under frequent calls.
+_refill lines 21-22 | logic | time.time() is wall-clock and can jump backwards, which makes elapsed negative and stalls refills; time.monotonic() is the appropriate clock for rate limiting.
+=== SNIPPET 12 ===
+26 | logic | The function divides the weighted sum by the count of contributing rows rather than by the total weight, so the result is not a weighted average and is wrong whenever weights differ.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND

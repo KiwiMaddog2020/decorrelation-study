@@ -1,0 +1,2 @@
+line 23 | logic | The fingerprint uses request.path, which omits the query string, so requests that differ only in query parameters share a key and the second is treated as a retry of the first.
+line 24 | logic | get_json(silent=True) returns None for any non-JSON body and the code substitutes {}, so distinct non-JSON bodies with the same method and path collapse to one key and are wrongly deduplicated.

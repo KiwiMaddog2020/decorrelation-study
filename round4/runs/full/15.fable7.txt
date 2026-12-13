@@ -1,0 +1,2 @@
+lines 19-24, convert_all | logic | The amount is rounded to whole minor units before the rate is applied and then rounded again, so the double rounding yields results that differ from converting first and rounding once, producing wrong billed amounts.
+line 19, Decimal(100) | logic | The code hard-codes 100 minor units per major unit for every currency, which is wrong for currencies with zero or three decimal places (for example JPY or KWD), giving results off by factors of 100 or 10.

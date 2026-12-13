@@ -1,0 +1,2 @@
+line 23 | logic | The fingerprint uses request.path, which omits the query string, so requests that differ only in query parameters map to the same key and the second is wrongly treated as a duplicate.
+line 19 | logic | Client-supplied Idempotency-Key values share a namespace with generated "auto-" fingerprint keys, so a client can supply a value that collides with the key of a different request.

@@ -1,0 +1,10 @@
+=== SNIPPET 20 ===
+safe_join, lines 16-18 and 27 | security | The check uses os.path.abspath, which does not resolve symlinks, so a symlink inside the base that points outside it passes the check despite the docstring promising a real, symlink-resolved path and rejection of such escapes.
+=== SNIPPET 06 ===
+line_total, line 31 | spec-violation | The docstring and accounting convention require round-half-to-even (bankers rounding), but the code uses ROUND_HALF_UP, so half-cent totals are rounded the wrong way and ledgers drift from the accounting system.
+=== SNIPPET 15 ===
+convert_all, lines 19-21 | logic | The source value is rounded to whole minor units before the rate is applied, so the result is rounded twice and can differ by a cent from rounding once after conversion as the docstring describes.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 08 ===
+page, line 20 | logic | bisect_left returns the index of the item whose id equals the cursor, so that already-served item is returned again, although the cursor is documented as exclusive (bisect_right is needed), causing duplicate items across pages.

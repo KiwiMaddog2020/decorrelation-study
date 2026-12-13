@@ -1,0 +1,1 @@
+line 18-27 | security | safe_join uses os.path.abspath, which does not resolve symlinks, so a symlink inside base that points outside passes the check despite the docstring promising symlink-resolved paths and rejection (realpath is needed).

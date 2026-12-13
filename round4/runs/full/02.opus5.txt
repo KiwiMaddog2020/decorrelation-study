@@ -1,0 +1,2 @@
+line 21 (datetime.utcnow() >= self._expires_at - ...) | api-misuse | datetime.utcnow() returns a naive datetime while _expires_at is timezone-aware, so the comparison raises TypeError on every call and no token is ever obtained.
+lines 21-22 (expiry check outside the lock) | concurrency | The expiry check is not repeated after acquiring the lock, so every thread that saw an expiring token performs its own redundant refresh request one after another instead of reusing the token just fetched.

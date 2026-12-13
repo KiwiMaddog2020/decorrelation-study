@@ -1,0 +1,3 @@
+line 20, range(1, attempts) | boundary | The loop runs only attempts-1 times, so fn is called one time fewer than requested and attempts=1 never calls fn at all, instead raising a spurious TransientError at line 30.
+lines 25-29, sleep before re-raise | logic | After the final failed attempt the code still sleeps the full backoff delay before propagating the exception, delaying the failure for no benefit.
+line 25, factor ** i | logic | Because i starts at 1 the first backoff is base_delay*factor rather than base_delay, so every delay is one factor step larger than the documented base delay implies.

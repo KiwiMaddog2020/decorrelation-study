@@ -1,0 +1,2 @@
+23 | boundary | The range stops at len(lines) - 1, so the final line is silently dropped whenever the text does not end with a newline.
+7 | logic | _split_fields splits on every comma, so quoted fields containing commas are split into wrong cells.

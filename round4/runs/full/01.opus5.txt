@@ -1,0 +1,2 @@
+lines 18-20 (dedupe_events) | logic | A duplicate unconditionally replaces the stored event in input order without comparing the ``ts`` field, so an older event that arrives later overwrites a newer one, violating the "keep the most recent occurrence" contract.
+lines 13, 18-19 (seen_keys list) | performance | Membership tests and ``index`` on a list make deduplication O(n^2), which degrades badly on large ingestion batches where a dict keyed by (user_id, kind) would be O(n).

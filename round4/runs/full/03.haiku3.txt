@@ -1,0 +1,2 @@
+31-34 | concurrency | the capacity check runs under the lock but the append at line 34 happens after the lock is released, so concurrent producers can pass the check and push the buffer past capacity.
+38-43 | logic | each loop iteration restarts the full timeout after a wakeup, so get(timeout) can block far longer than the requested timeout.

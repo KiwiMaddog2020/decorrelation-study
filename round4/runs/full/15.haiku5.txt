@@ -1,0 +1,1 @@
+19-21 | spec-violation | The docstring says each amount is converted at its rate and then rounded, but the code rounds value * 100 to whole minor units before applying the rate, discarding sub-cent precision before conversion.

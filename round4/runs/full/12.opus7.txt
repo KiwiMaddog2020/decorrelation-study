@@ -1,0 +1,1 @@
+line 26 | logic | The result divides by the count of contributing rows instead of the sum of their weights, so it is not a weighted average as documented.

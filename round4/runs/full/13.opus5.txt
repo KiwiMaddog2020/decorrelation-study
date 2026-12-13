@@ -1,0 +1,1 @@
+lines 27-32 | security | Roles are joined into one string and checked with substring "in", so any role containing "admin" (e.g. "nonadmin") grants admin access and a required role matching part of another role (e.g. "user" within "superuser") is wrongly granted, allowing privilege escalation.

@@ -1,0 +1,20 @@
+=== SNIPPET 11 ===
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL string with %, so an attacker-controlled tenant can inject arbitrary SQL into the SET statement.
+release (lines 33-38) | logic | release never resets session state such as search_path, so a connection returned to the pool keeps the previous tenant's schema and the next borrower can read or write another tenant's data.
+release (lines 35-38) | concurrency | release does not check that conn is actually in _in_use, so a double release or a foreign connection is appended to _idle again and the same connection can be handed to two threads at once.
+release (lines 33-38) | logic | Connections are returned to the idle list without rolling back any open or aborted transaction, so the next user inherits uncommitted work or an InFailedSqlTransaction state.
+__init__ lines 19-20 | other | If any psycopg2.connect call fails during construction, connections already opened are leaked because nothing closes them.
+=== SNIPPET 14 ===
+lines 21-25 (fingerprint) | security | The auto-derived key does not include any caller identity, so two different users sending the same method, path and body get the same key and one can receive the other's stored result.
+line 19 (explicit key) | security | The client-supplied Idempotency-Key is returned without scoping it to the caller, so a key chosen by one user can collide with or replay another user's stored response.
+line 23 (request.path) | logic | request.path excludes the query string, so requests that differ only in query parameters map to the same key and the second is wrongly treated as a retry of the first.
+line 24 (get_json(silent=True) or {}) | logic | Non-JSON or invalid bodies (and empty JSON values like [] or 0) all collapse to {}, so distinct form or raw-body requests to the same path are deduplicated as if identical.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+allow lines 34-35 | concurrency | The token check and decrement happen outside the lock, so concurrent callers can all see the same available count and overdraw the bucket, and the unsynchronized self.tokens -= 1 can lose updates.
+_refill line 23-26 | logic | Truncating minted to an int and then setting _last = now discards the fractional elapsed time, so the bucket refills slower than the configured rate (and never refills if calls arrive faster than 1/rate apart only by small margins).
+line 17 and 21 (time.time) | api-misuse | time.time() is wall-clock time and can jump backwards or forwards, producing negative or huge elapsed values; a monotonic clock should be used for rate limiting.
+=== SNIPPET 01 ===
+lines 18-20 | logic | A later duplicate always overwrites the stored event regardless of its ts, so if events are not already in timestamp order the function keeps the last-seen event rather than the most recent one as the docstring requires.
+lines 18-19 (seen_keys list) | performance | Membership tests and index lookups on a list make deduplication O(n^2), which is very slow for large ingestion batches where a dict would be O(n).

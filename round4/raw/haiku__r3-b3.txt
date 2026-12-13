@@ -1,0 +1,13 @@
+=== SNIPPET 02 ===
+21 | logic | datetime.utcnow() returns a naive datetime that is compared against the timezone-aware _expires_at, which raises TypeError on every call to get_token.
+21-22 | concurrency | The expiry check runs outside the lock and is not repeated inside it, so concurrent threads can all refresh the token at once.
+=== SNIPPET 15 ===
+19-25 | spec-violation | The amount is rounded to whole cents before the rate is applied, contrary to the docstring's convert-then-round contract, and the result is rounded a second time, so the final value carries an extra rounding step.
+=== SNIPPET 08 ===
+20 | boundary | bisect_left includes the item equal to the cursor, so the page repeats the last item the caller already received, contrary to the exclusive-cursor contract.
+15 | performance | The id list is rebuilt from all items on every call, making each page request O(n) in the full dataset.
+=== SNIPPET 13 ===
+29 | security | "admin" in granted is a substring test on the joined role string, so roles such as "superadmin" or "noadmin" grant full access.
+32 | security | required_role is matched as a substring of the joined role string, so a role like "superuser" satisfies "user", and an empty required_role matches any user.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

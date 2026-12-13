@@ -1,0 +1,17 @@
+=== SNIPPET 05 ===
+line 20, range(1, attempts) | boundary | The loop runs only attempts-1 times, so fn is called one time fewer than requested and with attempts=1 it is never called at all, raising a synthetic TransientError instead of trying the call.
+lines 25-29, sleep before re-raise | logic | After the final failed attempt the code still sleeps for the full backoff delay before propagating the exception, delaying the failure for no benefit.
+line 25, base_delay * (factor ** i) | logic | Because i starts at 1 the first backoff is base_delay*factor rather than base_delay, so every delay is one factor step longer than the documented exponential backoff from base_delay.
+=== SNIPPET 01 ===
+lines 18-20, dedupe_events replacement branch | logic | A duplicate key always overwrites the stored event with the later one in input order without comparing ts, so when events arrive out of order an older event replaces the most recent one, contrary to the docstring.
+lines 18-19, key in seen_keys / seen_keys.index | performance | Membership and index lookups on a list are linear, making deduplication quadratic in the number of distinct keys, which matters for an ingestion pipeline.
+=== SNIPPET 03 ===
+lines 31-34, put | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity, and the deque is mutated without the lock that guards get and __len__.
+lines 40-42, get wait loop | logic | Each loop iteration waits for the full timeout again, so if a consumer is woken but another consumer takes the item first, the total blocking time can greatly exceed the requested timeout.
+=== SNIPPET 15 ===
+lines 19-24, convert_all | logic | The amount is rounded to whole minor units before the rate is applied and then rounded again, so the double rounding yields results that differ from converting first and rounding once, producing wrong billed amounts.
+line 19, Decimal(100) | logic | The code hard-codes 100 minor units per major unit for every currency, which is wrong for currencies with zero or three decimal places (for example JPY or KWD), giving results off by factors of 100 or 10.
+=== SNIPPET 04 ===
+line 23, range(1, len(lines) - 1) | boundary | The loop stops one line early, so the final data row is silently dropped whenever the text does not end with a trailing newline.
+line 7, _split_fields | logic | Splitting on every comma ignores CSV quoting, so quoted fields containing commas (or embedded newlines, via line 17) are split into wrong cells and shift data under the wrong headers.
+line 28, dict(zip(header, cells)) | logic | Rows with more cells than the header are silently truncated by zip, losing data without any error or signal.

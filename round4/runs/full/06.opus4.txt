@@ -1,0 +1,1 @@
+line 31 | spec-violation | The code rounds with ROUND_HALF_UP while the docstring and the accounting convention require bankers rounding (round half to even), so half-cent totals round differently from the accounting system and bias large batches upward.

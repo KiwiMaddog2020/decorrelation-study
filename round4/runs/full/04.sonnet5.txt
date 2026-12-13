@@ -1,0 +1,4 @@
+23 (range(1, len(lines) - 1)) | boundary | The loop stops one line early, so the last data row is silently dropped (and a single data row with no trailing newline is lost entirely).
+7 (_split_fields) | logic | Splitting on a bare comma ignores quoted fields and embedded commas or newlines, so valid CSV cells are split or corrupted.
+17 (text.split("\n")) | logic | Splitting only on "\n" leaves trailing "\r" on CRLF input, which is stripped for fields but means embedded multiline quoted cells and bare "\r" line endings are mishandled.
+28 (dict(zip(header, cells))) | logic | zip silently truncates ragged rows and drops extra cells or missing columns, so malformed rows pass without error or data loss detection.

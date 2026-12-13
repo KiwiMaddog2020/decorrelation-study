@@ -1,0 +1,2 @@
+20 | spec-violation | Duplicate keys are resolved by keeping the later input occurrence in place rather than the one with the greatest integer ts, so the documented "most recent" rule is not implemented.
+18 | performance | seen_keys is a list searched with `in` and `.index`, making deduplication O(n^2) on large event batches.

@@ -1,0 +1,2 @@
+lines 18-19 | performance | seen_keys is a list, so each membership test and index() call scans linearly, making dedupe_events O(n^2) in the number of events.
+line 20 | spec-violation | The docstring says the most recent event by the ts field is kept, but line 20 keeps whichever occurrence comes later in the input, so out-of-order input retains an older event.

@@ -1,0 +1,10 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 20 ===
+lines 16-18 (os.path.abspath) | security | abspath does not resolve symlinks, so a symlink inside base pointing outside it passes the prefix check, contradicting the documented guarantee and allowing traversal.
+=== SNIPPET 12 ===
+line 26 (return total / contributing) | logic | The sum of score*weight is divided by the count of rows instead of the sum of weights, so this is not a weighted average and gives wrong results whenever weights differ from 1.
+=== SNIPPET 10 ===
+lines 25-27 (now = datetime.utcnow(); comparison with close_time) | logic | The current UTC date and time are compared against the local-timezone close_time and local.date(), so events on the current day are wrongly rejected based on the wall clock at call time rather than the event's own time, and the UTC/local mismatch makes the result incorrect and non-deterministic.

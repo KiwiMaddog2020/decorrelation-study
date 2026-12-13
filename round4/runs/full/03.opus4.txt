@@ -1,0 +1,1 @@
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the append on line 34 happens after the lock is released, so concurrent producers can both pass the check and overfill the buffer, and the deque is mutated without holding the lock that get and __len__ rely on.

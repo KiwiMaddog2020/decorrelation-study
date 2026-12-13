@@ -1,0 +1,20 @@
+=== SNIPPET 11 ===
+line 42 (set_active_tenant) | security | The tenant value is interpolated into the SQL string with % formatting, so a crafted tenant name enables SQL injection and arbitrary schema or statement execution.
+release (lines 33-38) | security | Connections are returned to the idle pool without resetting search_path or other session state, so the next borrower silently runs queries against the previous caller's tenant schema.
+release (lines 33-38) | logic | Connections are returned without rolling back any open or aborted transaction, so a failure inside connection() leaves the pooled connection in a failed transaction state that breaks or contaminates the next user.
+release (lines 35-38) | concurrency | A connection that was not checked out (or is released twice) is still appended to _idle, so the same connection can be handed to two threads at once.
+acquire (lines 24-25) | logic | Idle connections are handed out without checking whether they have been closed or broken by the server, so callers can receive dead connections.
+=== SNIPPET 07 ===
+get (lines 16-20) | logic | get does not call move_to_end on a hit, so reads do not refresh recency and the cache evicts by insertion order rather than least-recently-used.
+get (lines 18-19) | api-misuse | Returning None for a miss is indistinguishable from a cached value of None, so callers cannot tell a stored None from a cache miss.
+=== SNIPPET 14 ===
+lines 21-25 (fingerprint) | security | The auto-derived key omits the caller identity (user, account or auth credentials), so two different users sending the same request collide and one can receive the other's stored result.
+line 23 (path) | logic | The fingerprint uses request.path and ignores the query string, so requests that differ only in query parameters are wrongly treated as duplicates.
+line 24 (get_json silent or {}) | logic | Non-JSON or invalid bodies (form data, raw bytes) all collapse to {}, so distinct requests with different payloads map to the same key and are deduplicated incorrectly.
+lines 14-19 (explicit key) | security | The explicit Idempotency-Key is returned unscoped by user, method or path, so a key reused by another client or for a different operation returns an unrelated stored result.
+=== SNIPPET 09 ===
+allow (lines 30-36) | concurrency | The token check and decrement happen outside the lock, so concurrent callers can all see available >= 1 and over-consume tokens, letting more requests through than the budget allows and racing on self.tokens.
+_refill (lines 23-26) | logic | Truncating minted to an int and then setting _last to now discards the fractional elapsed time, so the bucket refills slower than the configured rate.
+lines 17, 21 (time.time) | logic | Wall-clock time.time() is not monotonic, so clock adjustments can produce negative or huge elapsed values that stall or instantly refill the bucket.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND

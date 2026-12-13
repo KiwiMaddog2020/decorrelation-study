@@ -1,0 +1,12 @@
+=== SNIPPET 06 ===
+31 | spec-violation | ROUND_HALF_UP rounds ties away from zero, but the docstring and accounting convention require round-half-to-even (ROUND_HALF_EVEN), so tied cent amounts round the wrong way.
+=== SNIPPET 05 ===
+20 | boundary | range(1, attempts) makes only attempts-1 calls, so attempts=1 never invokes fn and raises "made no attempts" instead of calling it once.
+27 | performance | The backoff sleep runs after the final failed attempt as well, delaying the propagation of the error when no retry follows.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 13 ===
+29 | security | "admin" is tested as a substring of the space-joined role string, so a role such as "superadmin" or "admin_readonly" wrongly grants full access.
+32 | security | required_role is also matched as a substring of the joined roles, so a required role "user" is satisfied by a held role such as "superuser".

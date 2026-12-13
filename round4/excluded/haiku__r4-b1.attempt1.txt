@@ -1,0 +1,12 @@
+=== SNIPPET 20 ===
+line 18 | security | The docstring promises symlink-resolved paths that reject symlinks escaping the base, but abspath does not resolve symlinks, so a symlink inside base that points outside it is accepted.
+=== SNIPPET 06 ===
+line 31 | spec-violation | The docstring requires bankers (half-to-even) rounding of the final cent, but ROUND_HALF_UP is used, so exact half-cent cases round differently from the stated convention.
+=== SNIPPET 15 ===
+lines 19-24 | logic | Each amount is rounded to whole source-currency cents before the rate is applied, so the conversion rounds twice and loses precision that a single final rounding would keep.
+line 19 | boundary | Multiplying by 100 hardcodes two minor-unit decimals for every source currency, so zero-decimal or three-decimal currencies are scaled incorrectly.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 08 ===
+line 20 | boundary | bisect_left returns the index of the cursor item itself when it is present, so the exclusive cursor's item is included again in the page, contrary to the docstring.
+line 15 | performance | The full id list is rebuilt from every item on each call, making each page request O(n) rather than a keyset lookup.

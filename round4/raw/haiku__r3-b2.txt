@@ -1,0 +1,13 @@
+=== SNIPPET 05 ===
+20 | boundary | range(1, attempts) runs only attempts-1 calls, so the configured attempt count is not honored, and attempts=1 never calls fn at all.
+=== SNIPPET 03 ===
+31-34 | concurrency | the capacity check runs under the lock but the append at line 34 happens after the lock is released, so concurrent producers can pass the check and push the buffer past capacity.
+38-43 | logic | each loop iteration restarts the full timeout after a wakeup, so get(timeout) can block far longer than the requested timeout.
+=== SNIPPET 04 ===
+23 | boundary | range stops at len(lines)-1, so the last line is dropped when the text has no trailing newline.
+7 | spec-violation | splitting on every comma ignores quoted fields, so a quoted cell containing a comma is split into extra columns and misaligns the row.
+=== SNIPPET 06 ===
+18-20 | spec-violation | the docstring says the most recent occurrence by ts is kept, but the code overwrites with whichever event arrives later in the input and never compares ts.
+18-19 | performance | seen_keys is a list, so each membership test and index() call is linear and the dedupe is quadratic in the number of events.
+=== SNIPPET 01 ===
+31 | spec-violation | the docstring and comment require half-to-even (bankers) rounding, but ROUND_HALF_UP is used, so exact half-cent taxes round up instead of to even.

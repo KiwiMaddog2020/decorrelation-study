@@ -1,0 +1,1 @@
+lines 15-16 (sort_key) | boundary | A record with a None last_name or first_name value (or a missing key mapped to a non-string) makes casefold() raise AttributeError, so the sort crashes instead of ordering such records.

@@ -1,0 +1,16 @@
+=== SNIPPET 20 ===
+line 16-18 (os.path.abspath) | security | The paths are normalized with abspath instead of realpath, so symlinks are never resolved and a symlink inside base pointing outside it passes the check, violating the documented guarantee of a real, symlink-resolved path confined to base.
+=== SNIPPET 07 ===
+get (lines 16-20) | logic | get never calls move_to_end on a hit, so reads do not refresh recency and the cache evicts by insertion order (FIFO) rather than least-recently-used, evicting hot entries.
+get (lines 16-20) | api-misuse | Returning None for a miss is indistinguishable from a cached None value, so callers cannot tell a stored None from an absent key.
+=== SNIPPET 13 ===
+line 27-29 | security | Roles are joined into one string and "admin" is checked as a substring, so any role containing "admin" (e.g. "sysadmin" or "not_admin") grants full admin access.
+line 32 | security | required_role is matched as a substring of the joined roles string, so a partial or spanning match (e.g. required "edit" matching role "editor", or "a b" spanning two roles, or an empty required_role) grants access the user does not hold.
+=== SNIPPET 10 ===
+lines 25-27 | logic | The extra check compares a naive UTC "now" (datetime.utcnow) against the local-timezone date and close_time, mixing timezones and making the result depend on the current wall clock rather than on ts, so valid in-hours events are wrongly rejected after 17:00 UTC (around midday local time).
+line 25 | api-misuse | datetime.utcnow() returns a naive datetime and is deprecated; its date and time are UTC values compared against local wall-clock values.
+=== SNIPPET 11 ===
+line 42 | security | The tenant value is interpolated into the SQL with % string formatting, allowing SQL injection through the tenant argument.
+release (lines 33-38) | security | Connections are returned to the idle pool without resetting search_path, rolling back, or clearing session state, so a later borrower inherits the previous tenant's search_path and can read or write another tenant's data.
+connection (lines 44-50) | logic | On an exception the connection is released without a rollback, so a connection left in an aborted or open transaction is handed to the next caller.
+release (lines 33-38) | logic | release accepts any connection, including one not acquired from this pool or released twice, appending it to _idle and allowing duplicates or pool growth beyond maxconn.

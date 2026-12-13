@@ -1,0 +1,16 @@
+=== SNIPPET 15 ===
+lines 18-24 (convert_all) | logic | The rate is applied after the amount is already rounded to source minor units, and the result is rounded to integer minor units of the target currency without accounting for differing minor-unit exponents, so a fixed factor of 100 is assumed and double rounding can introduce error.
+line 18 (get_rate call) | boundary | A zero, negative, or missing rate from get_rate is not validated, so it silently yields zero or negative converted amounts.
+=== SNIPPET 19 ===
+lines 15-16 (sort_key) | boundary | A record with a None last_name or first_name value (or a missing key mapped to a non-string) makes casefold() raise AttributeError, so the sort crashes instead of ordering such records.
+=== SNIPPET 03 ===
+lines 31-36 (put) | concurrency | The capacity check is made under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and exceed capacity.
+line 34 (append) | concurrency | The append mutates the deque without holding the lock, racing with get() and __len__().
+lines 35-36 (put notify) | concurrency | The notify is issued after the append in a separate lock acquisition, so a consumer can miss the wakeup window between the unlocked append and the notify.
+=== SNIPPET 09 ===
+lines 28-37 (allow) | concurrency | Token availability is read under the lock but the decrement at line 35 happens outside it, so concurrent callers can all see the same token and over-admit, and the unlocked update can be lost.
+lines 23-26 (_refill) | logic | Using int(elapsed * rate) and only advancing _last when at least one whole token is minted is fine, but the fractional remainder is discarded when _last is reset to now, so tokens accrue slower than the configured rate.
+line 17 (time.time) | api-misuse | time.time() is not monotonic, so a wall-clock adjustment can produce negative or huge elapsed values and corrupt the refill; time.monotonic() should be used.
+=== SNIPPET 12 ===
+line 26 (return total / contributing) | logic | The result divides by the count of contributing rows instead of the sum of weights, so it is not a weighted average and the weights only scale the numerator.
+line 19 (weight <= 0) | spec-violation | Negative weights are silently skipped, although the contract describes only zero weights as skipped and negative weights as invalid.

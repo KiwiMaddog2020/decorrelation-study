@@ -1,0 +1,1 @@
+line 20, bisect_left | logic | The cursor is meant to be exclusive, but bisect_left returns the index of the cursor item itself, so the last item of the previous page is returned again at the start of the next page.

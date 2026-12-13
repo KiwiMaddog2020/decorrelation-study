@@ -1,0 +1,19 @@
+=== SNIPPET 11 ===
+42 | security | The tenant value is interpolated directly into the SET search_path statement with string formatting, allowing SQL injection through a crafted tenant name.
+35-38 | logic | release() puts connections back in the idle list without rolling back or resetting state, so an open transaction or the tenant search_path set by set_active_tenant leaks to the next borrower.
+35-38 | logic | release() never checks whether the connection was actually acquired from this pool, so a double release or a foreign connection can place the same connection in the idle list twice and hand it to two threads.
+19-20 | logic | The constructor opens connections without a try/except, so a failure partway through leaks the already opened connections.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 15 ===
+22 | logic | The rate is applied to the minor-unit amount in the source currency, but the result is rounded without any currency-specific minor unit scaling, so target currencies with a different exponent (e.g. JPY, KWD) get a wrong result.
+19-24 | logic | The value is rounded to whole minor units before the rate is applied, then rounded again afterward, which introduces double rounding error compared with rounding once after conversion.
+=== SNIPPET 04 ===
+23 | boundary | The loop stops at len(lines) - 1, so the last line is never parsed and the final data row is silently dropped when the text has no trailing newline.
+7 | logic | Splitting on commas with line.split(",") ignores quoted fields, so cells containing commas or embedded newlines are split incorrectly.
+17 | logic | Splitting only on "\n" leaves a trailing "\r" on Windows line endings, and text.split always returns at least one element so the empty-input guard on line 18 is dead code.
+28 | logic | zip silently truncates when a row has more cells than the header, losing data, and short rows leave keys missing rather than being flagged.
+=== SNIPPET 02 ===
+21 | logic | datetime.utcnow() returns a naive datetime that is compared with the timezone-aware self._expires_at, which raises TypeError on every call.
+20-22 | concurrency | The expiry check is done outside the lock and is not repeated after acquiring it, so multiple threads that see an expired token all refresh it in turn instead of once.
+37 | concurrency | The token is read outside the lock while another thread may be updating it, and the initial None token is returned if the expiry check passes before any refresh.

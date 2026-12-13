@@ -1,0 +1,1 @@
+lines 21-25, fingerprint | logic | The fallback fingerprint leaves out the query string (and any caller or user identity), so different operations on the same path and body get the same key and one can be wrongly treated as a replay of another.

@@ -1,0 +1,16 @@
+=== SNIPPET 10 ===
+lines 25-27 | logic | The early-close check compares the UTC wall-clock time (now) against the local close time and the UTC date against the local date, so events on the current date are rejected once the UTC time passes 17:00 even when the local time is inside business hours.
+
+=== SNIPPET 06 ===
+line 31 | spec-violation | The docstring and comment say bankers rounding (round half to even), but quantize uses ROUND_HALF_UP, so half-cent tax amounts round differently than documented and than the accounting system's convention.
+
+=== SNIPPET 12 ===
+line 26 | logic | The average divides the weighted sum by the count of contributing rows instead of the sum of their weights, so the result is wrong whenever weights are not all equal to 1.
+
+=== SNIPPET 08 ===
+line 20 | boundary | bisect_left places the cursor item itself into the returned page even though the cursor is documented as exclusive, so the last item served is repeated at the start of the next page.
+line 15 | performance | The full id list is rebuilt from all items on every call, making each page request O(n) regardless of page size.
+
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls, so attempts=1 never calls fn and the function raises "made no attempts" without trying once.
+lines 25-27 | performance | The function sleeps after the final failed attempt before raising, adding a wasted delay whenever all attempts are exhausted.

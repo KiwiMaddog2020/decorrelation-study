@@ -1,0 +1,2 @@
+lines 32-36 (allow) | concurrency | The token check and the decrement self.tokens -= 1 happen outside the lock after it is released, so concurrent callers can all see the same available count and overspend the bucket, defeating the rate limit.
+line 17/21 (time.time) | api-misuse | Wall-clock time.time() is used for elapsed measurement and can jump backwards or forwards on clock adjustments, causing negative elapsed time or a burst of spurious tokens; time.monotonic() should be used.

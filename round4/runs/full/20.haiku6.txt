@@ -1,0 +1,1 @@
+line 16 | spec-violation | The docstring promises a real, symlink-resolved path and rejection of symlinks that escape base, but the code only applies abspath and never resolves symlinks, so a symlink inside base pointing outside it is accepted.

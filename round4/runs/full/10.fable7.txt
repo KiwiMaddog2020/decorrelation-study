@@ -1,0 +1,2 @@
+lines 25-27 (now = datetime.utcnow() check) | logic | The result depends on the current wall-clock time rather than only on ts, and it compares a naive UTC date and time against the local-timezone date and the local close_time, so events genuinely inside business hours are wrongly rejected whenever the current UTC time is past 17:00 (which is early afternoon in Toronto).
+line 25 (datetime.utcnow()) | api-misuse | utcnow returns a naive datetime that is mixed with timezone-local values (and is deprecated), making the date and time comparison meaningless across timezones.

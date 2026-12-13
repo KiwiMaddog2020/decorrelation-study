@@ -1,0 +1,2 @@
+line 29 ("admin" in granted) | security | The admin check is a substring test on the space-joined role string, so any role merely containing "admin" (e.g. "sysadmin", "non-admin", "admin_readonly") grants access to every resource.
+line 32 (resource.required_role in granted) | security | The required-role check is a substring test on the joined string rather than list membership, so a user with role "editor-in-chief" passes for "editor", an empty required_role matches every user, and a required role can match across the joined boundary of two adjacent roles.

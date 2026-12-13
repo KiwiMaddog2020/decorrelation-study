@@ -1,0 +1,17 @@
+=== SNIPPET 07 ===
+get (lines 18-20) | logic | get returns the value without calling move_to_end, so reads never refresh recency and the cache evicts in insertion order (FIFO) rather than least-recently-used order, contradicting the class contract.
+=== SNIPPET 14 ===
+lines 21-25 | security | The auto fingerprint contains no caller identity (user, tenant, or credentials), so identical requests from different clients map to the same key and one client can receive another client's stored result.
+lines 21-25 | logic | Because the fallback key is purely content-derived, two intentional, distinct operations with the same method, path and body (for example two identical payments) are wrongly deduplicated as a retry.
+line 23 | logic | request.path omits the query string, so requests that differ only in query parameters collide on the same idempotency key.
+line 24 | logic | get_json(silent=True) or {} collapses every non-JSON or unparseable body (form data, raw bytes) and any falsy JSON body to {}, so requests with different bodies share one key.
+lines 14-19 | security | The explicit Idempotency-Key is returned unscoped by client, so a key chosen or guessed by one client can collide with or retrieve another client's stored result.
+=== SNIPPET 20 ===
+lines 16-18 | security | os.path.abspath does not resolve symlinks, so a symlink inside base pointing outside it passes the prefix check and allows traversal, and the returned path is not the real path the docstring promises; os.path.realpath is needed for both base and candidate.
+=== SNIPPET 13 ===
+line 27-29 | security | Joining roles into one string and using substring containment means any role containing "admin" (for example "sysadmin" or "not_admin") grants full admin access.
+line 32 | security | resource.required_role in granted is a substring test, so a user with role "readonly" satisfies required_role "read" (or "only", "ad", etc.) and gains unintended access.
+line 32 | boundary | An empty required_role is a substring of every string, so any user, even one with no roles, is granted access to such a resource.
+=== SNIPPET 03 ===
+lines 31-34 | concurrency | The capacity check is done under the lock but append happens after the lock is released, so concurrent producers can all pass the check and overflow the capacity, and the deque is mutated without holding the lock that get relies on.
+lines 40-42 | boundary | The full timeout is restarted on every wait iteration, so after a wakeup where another consumer took the item, get can block well beyond the requested timeout.

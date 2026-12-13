@@ -1,0 +1,1 @@
+line 26 (return total / contributing) | logic | The sum of score*weight is divided by the count of rows instead of the sum of weights, so this is not a weighted average and gives wrong results whenever weights differ from 1.

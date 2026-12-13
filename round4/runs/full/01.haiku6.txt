@@ -1,0 +1,2 @@
+lines 18-20 | logic | The replacement keeps the last occurrence in input order and never compares the integer ts field, so an older event that appears later overwrites a newer one, contrary to the docstring.
+lines 13 and 18-19 | performance | seen_keys is a list searched with "in" and "index", so deduplication is quadratic in the number of events.

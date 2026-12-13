@@ -1,0 +1,1 @@
+line 20 (bisect_left(ids, cursor)) | boundary | bisect_left returns the index of the cursor item itself, so the page starts at the item the caller already received rather than strictly after it, repeating the last item of every page at the head of the next one and violating the documented exclusive cursor.

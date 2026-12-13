@@ -1,0 +1,1 @@
+lines 16-18 (os.path.abspath for base_root and candidate) | security | The paths are only normalized with abspath and never resolved with realpath, so a symlink inside the base that points outside it passes the check, contradicting the documented guarantee that symlink escapes are rejected and that the result is a real path.

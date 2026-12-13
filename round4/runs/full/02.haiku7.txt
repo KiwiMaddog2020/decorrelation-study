@@ -1,0 +1,2 @@
+21 | api-misuse | Compares the naive datetime.utcnow() with the timezone-aware _expires_at set in __init__, which raises TypeError on the first call so get_token never returns a token.
+20-23 | concurrency | The expiry check runs outside the lock and is not repeated inside it, so several threads can all see an expired token and each POST a refresh.

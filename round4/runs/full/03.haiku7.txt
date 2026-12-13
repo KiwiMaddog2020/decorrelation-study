@@ -1,0 +1,2 @@
+31-34 | concurrency | the capacity check and the append happen under separate lock acquisitions, so concurrent producers can pass the check together and push the buffer past capacity.
+41 | logic | the timeout is passed to wait() again on every wakeup, so spurious or repeated notifications extend the total wait beyond the requested timeout.

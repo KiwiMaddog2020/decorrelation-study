@@ -1,0 +1,2 @@
+lines 13-23 | performance | The membership check and index lookup on the seen_keys list are O(n) per event, making deduplication O(n^2) for large inputs instead of using a dict.
+lines 18-20 | logic | A later duplicate unconditionally replaces the earlier event without comparing the ts field, so the most recent occurrence is not kept when events arrive out of order.

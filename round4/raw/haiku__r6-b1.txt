@@ -1,0 +1,14 @@
+=== SNIPPET 11 ===
+line 42 | security | The tenant name is %-formatted into the SQL statement without identifier quoting, so a crafted tenant value can inject SQL or change the search_path.
+line 40-42 | security | The search_path set by set_active_tenant stays on the pooled connection and is never reset before release, so the next borrower can query another tenant's schema.
+line 33-38 | logic | release() appends the connection to the idle list without checking that it was in use, so a double release puts the same connection in the idle list twice and it can be handed to two callers.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 15 ===
+lines 19-24 | spec-violation | Amounts are rounded to whole cents before the rate is applied and then rounded again, contrary to the docstring, which says conversion happens first and rounding after; this double rounding loses precision.
+=== SNIPPET 04 ===
+line 23 | boundary | The range stops at len(lines) - 1, so the final line is silently dropped when the text has no trailing newline.
+line 7 | logic | Splitting on every comma ignores quoted fields, so a quoted value containing a comma is split into extra cells and misaligns the row.
+=== SNIPPET 02 ===
+line 21 | logic | datetime.utcnow() returns a naive datetime that is compared with the timezone-aware _expires_at, raising TypeError on every call to get_token.
+line 21-22 | concurrency | The expiry check runs outside the lock and is not repeated inside it, so several threads can all see an expired token and each POST a refresh.

@@ -1,0 +1,2 @@
+lines 18-19 (key in seen_keys / seen_keys.index) | performance | Membership checks and index lookups on a list are O(n) per event, making deduplication O(n^2) on large event streams.
+line 20 (deduped[position] = event) | logic | The later occurrence replaces the earlier one without comparing the ts field, so an older event that arrives later overwrites a more recent one, contradicting the "keep most recent" contract.

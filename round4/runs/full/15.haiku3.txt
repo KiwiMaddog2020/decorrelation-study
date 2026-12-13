@@ -1,0 +1,1 @@
+19-25 | spec-violation | The amount is rounded to whole cents before the rate is applied, contrary to the docstring's convert-then-round contract, and the result is rounded a second time, so the final value carries an extra rounding step.

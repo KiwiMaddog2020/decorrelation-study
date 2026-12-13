@@ -1,0 +1,2 @@
+22-24 | logic | The fingerprint omits the query string (request.path excludes it), so requests differing only in query parameters map to the same key and one is wrongly treated as a duplicate.
+24 | logic | Absent or non-JSON bodies all collapse to {} via `or {}`, so distinct form or raw-body requests with the same method and path share one key.

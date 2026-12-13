@@ -1,0 +1,3 @@
+lines 32-35 | concurrency | The token count is read under the lock but the check and the decrement happen after the lock is released, so concurrent callers can all see the same token and exceed the rate limit, or drive tokens negative.
+line 23 | logic | Using int(elapsed * rate) discards fractional tokens, and _last is only advanced when minted is above 0, which is fine, but at low rates the truncation combined with resetting _last to now loses the leftover fractional time and under-issues tokens.
+line 17 | api-misuse | time.time() is not monotonic, so a system clock change can produce negative or huge elapsed values and break refill; time.monotonic() should be used.

@@ -1,0 +1,26 @@
+=== SNIPPET 11 ===
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL text with the % operator, so a crafted tenant string can inject arbitrary SQL or select another tenant's schema.
+lines 33-38 (release) | security | Connections go back to the idle list without resetting session state such as search_path, so the next borrower silently runs against the previous tenant's schema and can read or write another tenant's data.
+lines 33-38 (release) | logic | A connection is returned to the pool without rollback, so one left mid-transaction or in an aborted transaction state is handed to the next caller, who inherits open locks, uncommitted work or "current transaction is aborted" errors.
+lines 24-25 (acquire) | logic | Idle connections are popped and handed out with no liveness or closed check, so a connection dropped by the server while idle is returned to the caller and fails on first use.
+lines 33-38 (release) | logic | release does not verify the connection was actually in use, so a double release or a foreign connection is appended to the idle list again and the same connection can be handed to two threads at once.
+line 27 (acquire) | performance | A new connection is opened with psycopg2.connect while holding the pool lock, so a slow or hanging connect blocks every other thread's acquire and release.
+
+=== SNIPPET 14 ===
+lines 21-28 (fallback fingerprint) | security | The automatic key contains no caller identity (user, account or credential), so two different clients sending the same method, path and body collide and the second one is served the first one's stored result instead of having its own request processed.
+lines 21-28 (fallback fingerprint) | logic | With no time window or nonce, two intentional identical requests from the same client (for example two separate identical payments) are treated as a retry and the second one is silently dropped.
+line 24 | logic | get_json(silent=True) or {} collapses every non-JSON, malformed or empty body to {}, so different form-encoded or raw payloads to the same path get the same fingerprint and are wrongly deduplicated.
+lines 21-25 | logic | The fingerprint ignores the query string, so requests to the same path that differ only in query parameters map to the same key.
+lines 14-19 | security | An explicit client key is returned as is with no scoping to the caller or the endpoint and can even start with "auto-", so one client can collide with or replay against another client's stored result or an auto-generated key.
+
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+
+=== SNIPPET 09 ===
+lines 34-36 (allow) | concurrency | The availability check and the tokens decrement happen after the lock is released, so concurrent callers can all see the same token count and each consume it, letting through more calls than the budget and driving tokens negative.
+lines 23-26 (_refill) | logic | Elapsed time is truncated to whole tokens with int() and then _last is set to now, discarding the fractional remainder, so tokens accrue more slowly than the configured rate (up to nearly one token lost per refill).
+lines 17, 21 | api-misuse | time.time() is a wall clock rather than a monotonic clock, so a backward clock adjustment stalls refills and a forward jump mints a burst of tokens.
+
+=== SNIPPET 01 ===
+lines 18-20 | logic | A duplicate always overwrites the stored event regardless of its ts, so the result is the last occurrence in input order rather than the most recent by ts, and an older event arriving later replaces a newer one.
+lines 18-19 | performance | Membership and index lookups on the seen_keys list are linear scans, making deduplication quadratic in the number of distinct keys, which is too slow for an ingestion pipeline at volume.

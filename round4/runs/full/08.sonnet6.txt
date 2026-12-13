@@ -1,0 +1,2 @@
+20 | logic | bisect_left on the exclusive cursor returns the index of the cursor item itself, so the page starts at the cursor item and repeats the last item already received instead of starting strictly after it.
+24 | boundary | The end-of-data check is computed from start+size so when the cursor start is off by one the final-page detection and next_cursor are inconsistent, and a non-positive size yields an empty or wrong window.

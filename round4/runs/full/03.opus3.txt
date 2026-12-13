@@ -1,0 +1,1 @@
+line 34 | concurrency | self._items.append(item) runs after the lock is released, so the capacity check and the append are not atomic and concurrent producers can exceed capacity or race on the deque against consumers.

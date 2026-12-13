@@ -1,0 +1,1 @@
+lines 16-18 (os.path.abspath) | security | abspath does not resolve symlinks, so a symlink inside base pointing outside it passes the prefix check, contradicting the documented guarantee and allowing traversal.

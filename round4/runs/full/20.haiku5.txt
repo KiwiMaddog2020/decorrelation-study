@@ -1,0 +1,1 @@
+18 | spec-violation | os.path.abspath does not resolve symlinks, so a symlink inside base that points outside it passes the check, contrary to the docstring.

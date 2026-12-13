@@ -1,0 +1,2 @@
+lines 16-18 (os.path.abspath in safe_join) | security | The path is only normalized with abspath and never symlink-resolved with realpath, so a symlink inside base that points outside it passes the prefix check, allowing escape from the base directory.
+line 32 (return candidate) | spec-violation | The docstring promises a real (symlink-resolved) path inside base, but the returned value is an unresolved abspath, and base itself is not resolved either, so the documented contract is not met.

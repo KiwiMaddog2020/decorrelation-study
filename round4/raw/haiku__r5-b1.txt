@@ -1,0 +1,14 @@
+=== SNIPPET 08 ===
+20 | boundary | bisect_left places the cursor item itself at the start of the window, but the cursor is documented as exclusive, so every page after the first repeats the previous page's last item.
+15 | performance | ids is rebuilt from every item on each call, so each page request costs O(n) in the total number of items.
+=== SNIPPET 02 ===
+21 | api-misuse | datetime.utcnow() returns a naive datetime that is compared with _expires_at, which is timezone-aware (set in __init__ with timezone.utc), so the comparison raises TypeError on every call.
+21-22 | concurrency | the expiry check runs outside the lock and is not repeated inside it, so several threads can see an expired token and all POST for a new one at once.
+=== SNIPPET 10 ===
+25-26 | logic | the cutoff check compares the current UTC time-of-day and UTC date against the event's local date and local close time, so a valid event earlier in the local day is rejected whenever the UTC clock is past 17:00.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 11 ===
+42 | security | set_active_tenant builds the SET search_path statement with % formatting from the unvalidated tenant value, allowing SQL injection.
+33-38 | security | release returns the connection to the idle list without resetting search_path or ending any open transaction, so the next acquirer can run queries under a previous tenant's schema or inside a stale transaction.
+27 | performance | psycopg2.connect is called while holding self._lock, so one slow connection attempt blocks every acquire and release in every thread.

@@ -1,0 +1,11 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 20 ===
+line 16-18 (os.path.abspath instead of os.path.realpath) | security | Paths are only normalized lexically and symlinks are never resolved, so a symlink inside base that points outside it passes the check and is returned, violating the documented guarantee of a real, symlink-resolved path confined to base.
+=== SNIPPET 12 ===
+line 26 (total / contributing) | logic | The weighted sum is divided by the count of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever weights differ from 1.
+=== SNIPPET 10 ===
+lines 25-27 (datetime.utcnow() comparison) | logic | The check compares the event's local date and close_time against the current naive UTC date and time rather than local wall-clock time, so it wrongly rejects in-hours events (or mismatches dates near midnight) depending on when the function is called, making the result nondeterministic and outside the documented contract.
+line 25 (datetime.utcnow) | api-misuse | datetime.utcnow() returns a naive datetime (and is deprecated), mixing naive UTC values with timezone-aware local values instead of using datetime.now(tz).

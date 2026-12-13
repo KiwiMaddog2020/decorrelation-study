@@ -1,0 +1,2 @@
+15 | performance | Builds the full id list from all items on every call, so each page costs O(n) even though bisect is meant to make the cursor lookup cheap.
+20 | boundary | bisect_left places the cursor at its own index, so the item named by the exclusive cursor is included again at the start of the next page, contradicting the docstring; bisect_right is needed.

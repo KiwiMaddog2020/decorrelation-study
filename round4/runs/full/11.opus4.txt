@@ -1,0 +1,5 @@
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL string with %, so an attacker-controlled tenant can inject arbitrary SQL into the SET statement.
+release (lines 33-38) | logic | release never resets session state such as search_path, so a connection returned to the pool keeps the previous tenant's schema and the next borrower can read or write another tenant's data.
+release (lines 35-38) | concurrency | release does not check that conn is actually in _in_use, so a double release or a foreign connection is appended to _idle again and the same connection can be handed to two threads at once.
+release (lines 33-38) | logic | Connections are returned to the idle list without rolling back any open or aborted transaction, so the next user inherits uncommitted work or an InFailedSqlTransaction state.
+__init__ lines 19-20 | other | If any psycopg2.connect call fails during construction, connections already opened are leaked because nothing closes them.

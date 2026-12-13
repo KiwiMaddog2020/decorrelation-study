@@ -1,0 +1,1 @@
+25-27 | logic | The "already closed today" check compares the naive UTC clock (datetime.utcnow) against the local close time, so an event at 16:30 Toronto time is rejected when the UTC clock reads past 17:00 on the same date.

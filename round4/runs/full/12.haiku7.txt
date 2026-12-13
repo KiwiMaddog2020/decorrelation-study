@@ -1,0 +1,1 @@
+26 | logic | The function divides the weighted sum by the count of contributing rows rather than by the total weight, so the result is not a weighted average and is wrong whenever weights differ.

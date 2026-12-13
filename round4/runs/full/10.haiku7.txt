@@ -1,0 +1,1 @@
+line 25-27 | logic | The late-day check compares the current UTC wall clock (naive datetime.utcnow) against the local close time and the local date of ts, so the verdict depends on when the check runs rather than on ts, and mixes UTC with local time.

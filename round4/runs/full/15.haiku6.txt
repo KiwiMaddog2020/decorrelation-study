@@ -1,0 +1,1 @@
+lines 19-24 | spec-violation | Amounts are rounded to whole cents before the rate is applied and then rounded again, contrary to the docstring, which says conversion happens first and rounding after; this double rounding loses precision.

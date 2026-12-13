@@ -1,0 +1,1 @@
+get (lines 18-20) | logic | get returns the value without calling move_to_end, so reads never refresh recency and the cache evicts in insertion order (FIFO) rather than least-recently-used order, contradicting the class contract.

@@ -1,0 +1,1 @@
+line 20 | spec-violation | get() never refreshes an entry's recency, so reads do not count as use and eviction follows insertion order instead of the documented least-recently-used policy.

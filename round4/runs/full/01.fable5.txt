@@ -1,0 +1,2 @@
+lines 18-20 (duplicate-key branch in dedupe_events) | logic | A duplicate key unconditionally overwrites the stored event without comparing `ts`, so the last occurrence in input order is kept rather than the most recent one, giving wrong results whenever events arrive out of timestamp order.
+lines 13, 18-19 (seen_keys list membership and index) | performance | Keys are tracked in a list, so `key in seen_keys` and `seen_keys.index(key)` are linear scans per event, making deduplication quadratic in the number of distinct keys for an ingestion pipeline.

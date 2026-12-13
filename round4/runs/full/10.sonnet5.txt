@@ -1,0 +1,2 @@
+25-27 (within_business_hours) | logic | Compares the current wall-clock time (UTC) to close_time and rejects events on today's date after 17:00 UTC, so the result depends on when the function is called and mixes UTC with local time.
+25 (datetime.utcnow) | api-misuse | datetime.utcnow() returns a naive datetime and is deprecated; the check also ignores the tz argument.

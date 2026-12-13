@@ -1,0 +1,2 @@
+25-27 | logic | The check compares the event's local date to the UTC "now" date and compares the UTC current time to close_time (a local wall-clock time), so events on the current day are wrongly rejected based on the server clock and timezone mismatch, making the result depend on when the function is called rather than only on ts.
+25 | api-misuse | datetime.utcnow() is deprecated and returns a naive datetime, which is then mixed with local-time values.

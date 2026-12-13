@@ -1,0 +1,1 @@
+lines 19-24 (convert_all) | logic | The amount is rounded to whole source minor units before multiplying by the rate, so rounding happens twice and the converted result can be off by a cent compared with converting first and rounding once.

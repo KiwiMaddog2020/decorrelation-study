@@ -1,0 +1,2 @@
+line 20 (for i in range(1, attempts)) | boundary | The loop runs only attempts-1 times, so the function makes one fewer call than requested (and with attempts=1 never calls fn at all).
+line 25-27 (delay/sleep) | logic | The backoff sleeps even after the final failed attempt before raising, adding a pointless delay, and the exponent starts at factor**1 so the first delay is base_delay*factor rather than base_delay.

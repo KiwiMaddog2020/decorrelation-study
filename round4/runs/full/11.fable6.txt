@@ -1,0 +1,4 @@
+line 42 (set_active_tenant) | security | The tenant value is interpolated into the SQL text with Python string formatting instead of being validated or safely quoted as an identifier, so a crafted tenant name allows SQL injection.
+lines 33-38 (release) | logic | Connections go back to the idle list without a rollback or session reset, so an open or aborted transaction and the session-level search_path set for one tenant leak to the next borrower, which can then read or write another tenant's schema.
+lines 33-38 (release) | logic | Releasing a connection twice, or one that was never acquired from this pool, appends it to the idle list anyway (discard is silent), so the same connection can be handed to two threads at once.
+lines 23-27 (acquire) | concurrency | psycopg2.connect is called while holding the pool lock, so one slow or hanging connection attempt blocks every other thread's acquire and release.

@@ -1,0 +1,23 @@
+=== SNIPPET 20 ===
+lines 16-18 (os.path.abspath in safe_join) | security | The path is only normalized with abspath and never symlink-resolved with realpath, so a symlink inside base that points outside it passes the prefix check, allowing escape from the base directory.
+line 32 (return candidate) | spec-violation | The docstring promises a real (symlink-resolved) path inside base, but the returned value is an unresolved abspath, and base itself is not resolved either, so the documented contract is not met.
+
+=== SNIPPET 07 ===
+lines 16-20 (LRUCache.get) | logic | get returns the value without calling move_to_end, so reads never refresh recency and the cache evicts in insertion/update order (FIFO) rather than least-recently-used, evicting hot keys.
+line 19-20 (get return value) | api-misuse | A cached value of None is indistinguishable from a miss because get returns None for absent keys, so callers cannot tell a stored None from a missing entry.
+
+=== SNIPPET 13 ===
+lines 27-29 ("admin" in granted) | security | Roles are joined into one string and tested by substring, so any role merely containing "admin" (e.g. "nonadmin", "sysadmin_readonly") is granted full admin access.
+line 32 (resource.required_role in granted) | security | The required role is matched as a substring of the joined role string, so a role like "editor_trainee" satisfies "editor", a role pair can match across the joining space, and an empty required_role matches every user, granting unauthorized access.
+
+=== SNIPPET 10 ===
+lines 25-27 (now = datetime.utcnow() check) | logic | The result depends on the current wall-clock time rather than only on ts, and it compares a naive UTC date and time against the local-timezone date and the local close_time, so events genuinely inside business hours are wrongly rejected whenever the current UTC time is past 17:00 (which is early afternoon in Toronto).
+line 25 (datetime.utcnow()) | api-misuse | utcnow returns a naive datetime that is mixed with timezone-local values (and is deprecated), making the date and time comparison meaningless across timezones.
+
+=== SNIPPET 11 ===
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL text with % formatting, allowing SQL injection through the tenant name.
+lines 33-38 (release) | security | Connections are returned to the pool without resetting session state such as search_path or rolling back an open or failed transaction, so the next borrower inherits the previous tenant's search_path (cross-tenant data exposure) or an aborted transaction.
+lines 33-38 (release) | concurrency | Releasing the same connection twice (or a connection not owned by the pool) appends it to the idle list again without any check, so the same connection can be handed to two threads at once.
+lines 23-27 (acquire) | performance | A new connection is opened with psycopg2.connect while holding the pool lock, so a slow or hanging connect blocks every other acquire and release for its duration.
+lines 24-25 (acquire idle pop) | logic | Idle connections are handed out without checking whether they have been closed or broken by the server, so callers can receive dead connections that are then recycled or dropped only after failing.
+lines 19-20 (__init__) | boundary | minconn is not validated against maxconn, and if a connect fails partway through the loop the already opened connections are leaked.

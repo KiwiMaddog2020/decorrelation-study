@@ -1,0 +1,3 @@
+line 21-25 | security | The auto-derived fingerprint omits any caller identity (user, tenant, auth), so two different clients sending the same method, path and body get the same key and one can receive the other's stored result.
+line 14-19 | security | The explicit Idempotency-Key is returned without being scoped to the caller, so a key chosen by one client can collide with or replay another client's stored result.
+line 23 | logic | request.path excludes the query string, so requests that differ only in query parameters map to the same key and a distinct operation is wrongly treated as a retry.

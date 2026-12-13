@@ -1,0 +1,4 @@
+set_active_tenant line 42 | security | The tenant value is interpolated directly into the SET search_path SQL via string formatting, allowing SQL injection and cross-tenant schema access.
+release line 33-38 | logic | release does not roll back or reset the connection state (open transaction, search_path set by set_active_tenant), so a connection returned to the pool leaks tenant context and uncommitted state to the next user.
+acquire line 26-27 | concurrency | psycopg2.connect is called while holding the lock, blocking all other acquire/release calls during a slow network connection.
+release line 34-38 | logic | release does not check that conn was actually acquired from this pool and can add the same connection to the idle list twice if released twice, handing one connection to two callers.

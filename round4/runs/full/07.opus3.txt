@@ -1,0 +1,2 @@
+get (lines 16-20) | logic | get does not call move_to_end on a hit, so reads do not refresh recency and the cache evicts by insertion order rather than least-recently-used.
+get (lines 18-19) | api-misuse | Returning None for a miss is indistinguishable from a cached value of None, so callers cannot tell a stored None from a cache miss.

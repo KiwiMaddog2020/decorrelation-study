@@ -1,0 +1,1 @@
+lines 16-20 (LRUCache.get) | logic | `get` returns the value without moving the key to the end of the ordered dict, so reads do not refresh recency and eviction is by insertion/update order rather than least-recently-used, evicting hot entries.

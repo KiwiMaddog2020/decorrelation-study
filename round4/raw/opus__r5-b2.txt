@@ -1,0 +1,13 @@
+=== SNIPPET 15 ===
+lines 19-24 | logic | The amount is rounded to whole minor units before the exchange rate is applied and then rounded again, so the source amount is quantized in the wrong currency and the double rounding produces converted values that differ from converting first and rounding once as the docstring specifies.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 03 ===
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity, and the deque is mutated without holding the lock that get uses.
+get, lines 40-42 | boundary | Each loop iteration waits for the full timeout again, so repeated wakeups that find the buffer empty (another consumer took the item) can make get block far longer than the requested timeout.
+=== SNIPPET 09 ===
+allow, lines 34-36 | concurrency | The token check and decrement happen after the lock is released, so concurrent callers can each see the same available token and all decrement, overspending the bucket and driving tokens negative.
+_refill, lines 23-26 | logic | Truncating minted to an int and then setting _last to now discards the fractional elapsed time, so tokens accrue slower than the configured rate.
+_refill, line 21 | other | time.time() is wall-clock time and can jump backwards or forwards, so elapsed can be negative or huge; a monotonic clock is needed for rate limiting.
+=== SNIPPET 12 ===
+line 26 | logic | The total is divided by the number of contributing rows instead of the sum of their weights, so the result is not a weighted average unless every weight is 1.

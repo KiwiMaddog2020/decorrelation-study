@@ -1,0 +1,2 @@
+line 42 (cur.execute("SET search_path TO tenant_%s, public" % tenant)) | security | The tenant value is interpolated directly into SQL with string formatting, allowing SQL injection through the tenant name.
+release (lines 33-38) | security | Connections are returned to the idle pool without resetting session state (search_path, open transaction), so the next borrower inherits the previous tenant's search_path and can read or write another tenant's data, or get a connection stuck in an aborted transaction.

@@ -1,0 +1,4 @@
+line 23 | boundary | range(1, len(lines) - 1) skips the last line, so the final data row is silently dropped whenever the text does not end with a trailing newline.
+line 7 | logic | Splitting naively on "," breaks quoted fields containing commas (and ignores quoting entirely), so valid CSV cells are split into wrong columns.
+line 17 | logic | Splitting only on "\n" leaves "\r" in Windows line endings and splits quoted fields containing newlines, corrupting rows from uploaded spreadsheets.
+line 18 | logic | str.split always returns at least one element, so the empty-input guard never triggers and empty text yields a header of [""].

@@ -1,0 +1,3 @@
+allow, lines 34-36 | concurrency | The token check and decrement happen after the lock is released, so concurrent callers can each see the same available token and all decrement, overspending the bucket and driving tokens negative.
+_refill, lines 23-26 | logic | Truncating minted to an int and then setting _last to now discards the fractional elapsed time, so tokens accrue slower than the configured rate.
+_refill, line 21 | other | time.time() is wall-clock time and can jump backwards or forwards, so elapsed can be negative or huge; a monotonic clock is needed for rate limiting.

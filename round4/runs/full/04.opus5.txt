@@ -1,0 +1,5 @@
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one line early, so the final data row is silently dropped whenever the text does not end with a trailing newline.
+line 18 (if not lines) | logic | ``str.split`` never returns an empty list, so the empty-input guard is dead and empty text yields a header of [''] instead of returning cleanly.
+line 7 (_split_fields) | spec-violation | Splitting on every comma ignores CSV quoting, so quoted fields containing commas (or quotes/newlines) are split into the wrong cells and misalign columns.
+line 17 (text.split("\n")) | boundary | Splitting only on "\n" leaves a trailing "\r" in CRLF files, which strip happens to remove from cells but quoted multi-line records are still broken into separate rows.
+line 28 (zip(header, cells)) | logic | ``zip`` truncates to the shorter sequence, so rows with more cells than the header silently lose the extra values with no error.

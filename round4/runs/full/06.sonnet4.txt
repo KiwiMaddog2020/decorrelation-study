@@ -1,0 +1,1 @@
+line_total, line 31 | spec-violation | The docstring and accounting convention require round-half-to-even (bankers rounding), but the code uses ROUND_HALF_UP, so half-cent totals are rounded the wrong way and ledgers drift from the accounting system.

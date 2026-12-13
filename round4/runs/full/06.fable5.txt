@@ -1,0 +1,1 @@
+line 31 (line_total, quantize rounding=ROUND_HALF_UP) | spec-violation | The docstring promises bankers rounding (round half to even) to match the accounting system, but the code rounds half up, so exact half-cent totals round differently from the ledger and bias batches upward.

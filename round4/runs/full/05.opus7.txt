@@ -1,0 +1,3 @@
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls to fn (and zero calls when attempts is 1, raising a spurious "made no attempts" error), so the caller gets one fewer attempt than requested.
+line 27 | performance | The backoff sleep runs even after the final failed attempt, delaying the propagation of the last exception for no benefit.
+line 25 | logic | The delay is computed as base_delay * factor**i with i starting at 1, so the first backoff is base_delay*factor rather than base_delay, overshooting the intended exponential schedule.

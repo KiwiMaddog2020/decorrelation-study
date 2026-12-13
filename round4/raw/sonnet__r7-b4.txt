@@ -1,0 +1,11 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+allow(), lines 30-35 | concurrency | The token check and decrement happen outside the lock, so concurrent callers can all see the same available count and each consume a token, allowing more calls than the budget and driving tokens negative.
+_refill(), lines 23-26 | logic | Truncating minted tokens with int() and then resetting _last to now discards the fractional elapsed time, so the effective refill rate falls below the configured rate when allow() is called frequently.
+=== SNIPPET 12 ===
+weighted_score, line 26 | logic | The result divides by the count of contributing rows instead of the sum of weights, so it is not a weighted average and the weights are not normalized.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND

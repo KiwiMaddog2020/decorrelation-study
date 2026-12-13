@@ -1,0 +1,2 @@
+line 23 | boundary | The range stops at len(lines) - 1, so the final line is silently dropped when the text has no trailing newline.
+line 7 | logic | Splitting on every comma ignores quoted fields, so a quoted value containing a comma is split into extra cells and misaligns the row.

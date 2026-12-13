@@ -1,0 +1,1 @@
+line 20 | boundary | bisect_left returns the index of the cursor item itself, so the "exclusive" cursor is included again and every page after the first repeats the last item of the previous page; it should start strictly after the cursor (bisect_right).

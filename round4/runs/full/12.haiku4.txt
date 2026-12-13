@@ -1,0 +1,1 @@
+26 | logic | The weighted sum is divided by the count of contributing rows instead of the total weight, so the result is wrong whenever weights are not all equal to 1.

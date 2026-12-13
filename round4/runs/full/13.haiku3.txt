@@ -1,0 +1,2 @@
+29 | security | "admin" in granted is a substring test on the joined role string, so roles such as "superadmin" or "noadmin" grant full access.
+32 | security | required_role is matched as a substring of the joined role string, so a role like "superuser" satisfies "user", and an empty required_role matches any user.

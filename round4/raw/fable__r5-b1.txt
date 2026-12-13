@@ -1,0 +1,17 @@
+=== SNIPPET 08 ===
+line 20 (bisect_left(ids, cursor)) | boundary | The cursor is documented as exclusive, but bisect_left returns the index of the cursor item itself, so every page after the first starts with the last item of the previous page (duplicated item, and pagination effectively advances by size-1); bisect_right is required.
+
+=== SNIPPET 02 ===
+line 21 (datetime.utcnow() >= self._expires_at - self.REFRESH_WINDOW) | api-misuse | datetime.utcnow() is timezone-naive while self._expires_at is timezone-aware (set with datetime.now(timezone.utc)), so the comparison raises TypeError on every call and get_token never works.
+lines 21-36 (get_token expiry check outside the lock) | concurrency | The expiry check is made outside the lock and not repeated after acquiring it, so every thread that saw an expiring token queues up and performs its own redundant refresh request one after another, and the unlocked read of _expires_at/_access_token races with the writer.
+
+=== SNIPPET 10 ===
+lines 25-27 (now = datetime.utcnow(); local.date() == now.date() and now.time() > close_time) | logic | The result depends on the current wall clock rather than only on ts, and it compares a naive UTC date and time against the business-local date and local close time, so an event that is genuinely inside the local 9-to-5 window is wrongly rejected whenever the function is called after 17:00 UTC on the same date (for Toronto that is early afternoon local time).
+
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+
+=== SNIPPET 11 ===
+line 42 (cur.execute("SET search_path TO tenant_%s, public" % tenant)) | security | The tenant value is interpolated directly into the SQL text with Python string formatting, so an attacker-controlled tenant can inject arbitrary SQL or point search_path at another tenant's schema.
+lines 33-38 (release) | security | Connections are returned to the idle list without rollback or resetting session state, so a search_path set by set_active_tenant (and any open or aborted transaction) persists and the next borrower silently runs against the previous tenant's schema, leaking data across tenants.
+lines 23-27 (acquire) | concurrency | psycopg2.connect is called while holding the pool lock, so one slow or hanging connection attempt blocks every other thread's acquire and release for its whole duration.

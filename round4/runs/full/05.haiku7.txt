@@ -1,0 +1,2 @@
+20 | boundary | range(1, attempts) runs only attempts-1 times, so the final attempt is never made and a call with attempts=3 is tried only twice.
+27 | performance | time.sleep runs after the last failed iteration, so a backoff delay is wasted before the error is raised.

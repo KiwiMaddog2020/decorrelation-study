@@ -1,0 +1,1 @@
+line 26 | logic | The weighted total is divided by the count of contributing rows instead of the sum of their weights, so the result is not a weighted average whenever weights differ from 1.

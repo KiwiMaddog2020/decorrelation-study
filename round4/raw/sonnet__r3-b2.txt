@@ -1,0 +1,15 @@
+=== SNIPPET 05 ===
+line 20 (for i in range(1, attempts)) | boundary | The loop runs only attempts-1 times, so the function makes one fewer call than requested (and with attempts=1 never calls fn at all).
+line 25-27 (delay/sleep) | logic | The backoff sleeps even after the final failed attempt before raising, adding a pointless delay, and the exponent starts at factor**1 so the first delay is base_delay*factor rather than base_delay.
+=== SNIPPET 03 ===
+lines 31-34 (put) | concurrency | The capacity check is made under the lock but the append happens after the lock is released, so concurrent producers can both pass the check and exceed capacity.
+line 34 (self._items.append) | concurrency | The append mutates the deque without holding the lock, racing with get and __len__.
+=== SNIPPET 04 ===
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops before the last line, so the final data row is silently dropped (and it is skipped even when there is no trailing newline).
+line 7 (_split_fields) | logic | Splitting on a bare comma ignores quoted fields and embedded commas, so valid CSV cells are split incorrectly.
+line 17 (split on "\n") | logic | Windows "\r\n" line endings are not handled consistently, leaving stray carriage returns on lines (stripped only by field strip), and embedded newlines in quoted cells break rows.
+=== SNIPPET 06 ===
+line 31 (rounding=ROUND_HALF_UP) | spec-violation | The docstring promises banker's rounding (round half to even) but the code uses ROUND_HALF_UP, so half-cent totals round differently than the accounting system expects.
+=== SNIPPET 01 ===
+lines 18-20 (seen_keys list lookup) | performance | Membership test and index on a list are O(n) per event, making deduplication O(n^2) instead of using a dict.
+line 20 (deduped[position] = event) | logic | The later event replaces the earlier one without comparing the ts field, so an older event arriving later overwrites the most recent occurrence.

@@ -1,0 +1,12 @@
+=== SNIPPET 02 ===
+21 | api-misuse | datetime.utcnow() returns a naive datetime that is compared with the timezone-aware _expires_at, which raises TypeError on every call so get_token never returns a token.
+21-22 | concurrency | The expiry check runs outside the lock and is not repeated inside it, so concurrent callers can each send a redundant token request when the token expires.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 12 ===
+26 | logic | The weighted sum is divided by the count of contributing rows instead of the total weight, so the result is wrong whenever weights are not all equal to 1.
+=== SNIPPET 07 ===
+16-20 | logic | get() does not move the accessed key to the end of the order, so eviction follows insertion/update order rather than least-recently-used, contrary to the class contract.
+=== SNIPPET 04 ===
+23 | boundary | The range stops at len(lines) - 1, so the final physical line is dropped whenever the text does not end with a newline.
+7 | spec-violation | _split_fields splits on every comma with no handling of quoted fields, so a quoted cell containing a comma is split into extra cells and misaligns the row.

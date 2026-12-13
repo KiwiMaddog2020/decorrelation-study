@@ -1,0 +1,2 @@
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one line short, so when the text does not end with a trailing newline the final data row is silently dropped.
+line 7 and line 17 (line.split(",") and text.split("\n")) | spec-violation | Splitting naively on commas and newlines ignores CSV quoting, so quoted fields containing commas or line breaks are broken into wrong cells and rows, corrupting uploaded spreadsheet data.

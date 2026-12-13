@@ -1,0 +1,2 @@
+fingerprint "body" (line 24) | logic | The fallback key hashes only method, path and body and ignores the caller identity, query string and relevant headers, so different users or requests with the same body collide and one gets another's stored result.
+line 24 | logic | `request.get_json(silent=True) or {}` maps unparseable, empty and missing bodies to the same `{}`, so distinct malformed or non-JSON payloads share one key.

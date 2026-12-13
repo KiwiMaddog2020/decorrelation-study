@@ -1,0 +1,3 @@
+line 42 | security | The tenant value is interpolated into the SQL with % formatting, so a crafted tenant string injects arbitrary SQL; it should be validated or composed with psycopg2.sql.Identifier.
+line 38 | security | release() returns the connection without resetting search_path or rolling back an open transaction, so the next borrower inherits the previous tenant's schema and any uncommitted state.
+line 27 | performance | psycopg2.connect (network I/O) runs while holding self._lock, so one slow connection attempt blocks every other acquire and release.

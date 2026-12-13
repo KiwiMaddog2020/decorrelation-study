@@ -1,0 +1,1 @@
+line 16 | spec-violation | get() never refreshes an entry's recency on a hit (no move_to_end), so a frequently read key can still be evicted as least-recently-used, contrary to the class contract.

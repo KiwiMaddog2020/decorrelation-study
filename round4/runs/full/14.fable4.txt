@@ -1,0 +1,5 @@
+lines 21-28 (fallback fingerprint) | security | The automatic key contains no caller identity (user, account or credential), so two different clients sending the same method, path and body collide and the second one is served the first one's stored result instead of having its own request processed.
+lines 21-28 (fallback fingerprint) | logic | With no time window or nonce, two intentional identical requests from the same client (for example two separate identical payments) are treated as a retry and the second one is silently dropped.
+line 24 | logic | get_json(silent=True) or {} collapses every non-JSON, malformed or empty body to {}, so different form-encoded or raw payloads to the same path get the same fingerprint and are wrongly deduplicated.
+lines 21-25 | logic | The fingerprint ignores the query string, so requests to the same path that differ only in query parameters map to the same key.
+lines 14-19 | security | An explicit client key is returned as is with no scoping to the caller or the endpoint and can even start with "auto-", so one client can collide with or replay against another client's stored result or an auto-generated key.

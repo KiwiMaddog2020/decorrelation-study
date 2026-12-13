@@ -1,0 +1,1 @@
+weighted_score, line 26 | logic | The result divides by the count of contributing rows instead of the sum of weights, so it is not a weighted average and the weights are not normalized.

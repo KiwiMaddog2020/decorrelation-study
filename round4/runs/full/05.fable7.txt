@@ -1,0 +1,3 @@
+line 20, range(1, attempts) | boundary | The loop runs only attempts-1 times, so fn is called one time fewer than requested and with attempts=1 it is never called at all, raising a synthetic TransientError instead of trying the call.
+lines 25-29, sleep before re-raise | logic | After the final failed attempt the code still sleeps for the full backoff delay before propagating the exception, delaying the failure for no benefit.
+line 25, base_delay * (factor ** i) | logic | Because i starts at 1 the first backoff is base_delay*factor rather than base_delay, so every delay is one factor step longer than the documented exponential backoff from base_delay.

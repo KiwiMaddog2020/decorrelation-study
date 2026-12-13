@@ -1,0 +1,1 @@
+lines 19-24 | logic | The source amount is rounded to whole minor units before the rate is applied and then rounded again after, so double rounding yields off-by-a-cent results compared with converting the exact value and rounding once.

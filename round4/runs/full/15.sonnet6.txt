@@ -1,0 +1,2 @@
+22 | logic | The rate is applied to the minor-unit amount in the source currency, but the result is rounded without any currency-specific minor unit scaling, so target currencies with a different exponent (e.g. JPY, KWD) get a wrong result.
+19-24 | logic | The value is rounded to whole minor units before the rate is applied, then rounded again afterward, which introduces double rounding error compared with rounding once after conversion.

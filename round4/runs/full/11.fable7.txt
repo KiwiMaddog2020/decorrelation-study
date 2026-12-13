@@ -1,0 +1,6 @@
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL text with % formatting, allowing SQL injection through the tenant name.
+lines 33-38 (release) | security | Connections are returned to the pool without resetting session state such as search_path or rolling back an open or failed transaction, so the next borrower inherits the previous tenant's search_path (cross-tenant data exposure) or an aborted transaction.
+lines 33-38 (release) | concurrency | Releasing the same connection twice (or a connection not owned by the pool) appends it to the idle list again without any check, so the same connection can be handed to two threads at once.
+lines 23-27 (acquire) | performance | A new connection is opened with psycopg2.connect while holding the pool lock, so a slow or hanging connect blocks every other acquire and release for its duration.
+lines 24-25 (acquire idle pop) | logic | Idle connections are handed out without checking whether they have been closed or broken by the server, so callers can receive dead connections that are then recycled or dropped only after failing.
+lines 19-20 (__init__) | boundary | minconn is not validated against maxconn, and if a connect fails partway through the loop the already opened connections are leaked.

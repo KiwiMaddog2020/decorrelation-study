@@ -1,0 +1,1 @@
+lines 25-27 | logic | The early-close check compares the UTC wall-clock time (now) against the local close time and the UTC date against the local date, so events on the current date are rejected once the UTC time passes 17:00 even when the local time is inside business hours.

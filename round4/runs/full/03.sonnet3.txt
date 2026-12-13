@@ -1,0 +1,2 @@
+lines 31-34 (put) | concurrency | The capacity check is made under the lock but the append happens after the lock is released, so concurrent producers can both pass the check and exceed capacity.
+line 34 (self._items.append) | concurrency | The append mutates the deque without holding the lock, racing with get and __len__.

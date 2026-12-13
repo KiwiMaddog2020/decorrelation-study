@@ -1,0 +1,3 @@
+line 29 | security | The admin check is a substring test on the space-joined role string, so any role containing "admin" (such as "nonadmin" or "admin_readonly") grants access to every resource.
+line 32 | security | The required_role check is a substring match on the joined role string, so required_role "dev" is granted to a user holding "devops" or "developer".
+line 32 | boundary | An empty required_role is a substring of every string, so a resource with required_role "" is accessible to every user, including users with no roles.

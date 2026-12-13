@@ -1,0 +1,1 @@
+lines 22, 26 (`contributing += 1` / `total / contributing`) | logic | The weighted sum is divided by the number of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever weights are not all equal to 1.

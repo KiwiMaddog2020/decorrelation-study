@@ -1,0 +1,1 @@
+line 16 | security | os.path.abspath does not resolve symlinks, so a symlink inside base that points outside it passes the prefix check, although the docstring promises symlink-resolved paths and rejection of such escapes.

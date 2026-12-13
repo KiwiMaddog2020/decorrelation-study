@@ -1,0 +1,1 @@
+16-20 (get) | logic | get() never calls move_to_end, so reads do not mark an entry as recently used and the cache evicts in insertion or update order instead of LRU order.

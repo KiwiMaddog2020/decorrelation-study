@@ -1,0 +1,13 @@
+=== SNIPPET 01 ===
+lines 18-20 | logic | The replacement keeps the last occurrence in input order and never compares the integer ts field, so an older event that appears later overwrites a newer one, contrary to the docstring.
+lines 13 and 18-19 | performance | seen_keys is a list searched with "in" and "index", so deduplication is quadratic in the number of events.
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+lines 30-35 | concurrency | The available count is read under the lock but the token is decremented after the lock is released, so two threads can both pass the check on one remaining token and both be admitted.
+lines 23-26 | logic | Whenever any token is minted, _last is reset to now, discarding the fractional token accrued since the last refill, so the effective refill rate falls below the configured rate.
+line 21 | other | time.time() is wall-clock and can jump backwards, making elapsed negative and removing tokens; time.monotonic() is the appropriate clock.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

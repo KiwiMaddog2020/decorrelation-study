@@ -1,0 +1,14 @@
+=== SNIPPET 10 ===
+25-27 | logic | The check compares the event's local date to the UTC "now" date and compares the UTC current time to close_time (a local wall-clock time), so events on the current day are wrongly rejected based on the server clock and timezone mismatch, making the result depend on when the function is called rather than only on ts.
+25 | api-misuse | datetime.utcnow() is deprecated and returns a naive datetime, which is then mixed with local-time values.
+=== SNIPPET 06 ===
+31 | spec-violation | ROUND_HALF_UP is used although the docstring states half-to-even (bankers) rounding is required, so exact-half cases round differently from the accounting system.
+=== SNIPPET 12 ===
+26 | logic | The result divides by the count of contributing rows instead of the sum of weights, so it is an unweighted mean of weighted products rather than a weighted average.
+19 | boundary | Rows with negative weight are silently skipped although only zero is documented as skipped, and a missing or non-numeric weight raises unhandled errors.
+=== SNIPPET 08 ===
+20 | logic | bisect_left on the exclusive cursor returns the index of the cursor item itself, so the page starts at the cursor item and repeats the last item already received instead of starting strictly after it.
+24 | boundary | The end-of-data check is computed from start+size so when the cursor start is off by one the final-page detection and next_cursor are inconsistent, and a non-positive size yields an empty or wrong window.
+=== SNIPPET 05 ===
+20 | boundary | range(1, attempts) performs only attempts-1 calls, so the function makes one fewer attempt than requested and with attempts=1 never calls fn at all.
+25 | logic | The backoff exponent uses i starting at 1, so the first delay is base_delay*factor rather than base_delay, and a sleep is also performed after the final failed attempt before raising, wasting time.

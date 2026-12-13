@@ -1,0 +1,1 @@
+line 29 and line 32 | security | Role checks use substring matching on a space-joined string, so a role such as "superadmin" or "administrator" matches "admin", and a required_role that is a substring of any held role is wrongly granted, causing privilege escalation.

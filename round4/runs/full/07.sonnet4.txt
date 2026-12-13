@@ -1,0 +1,1 @@
+get (lines 16-20) | logic | get does not call move_to_end on a hit, so recency is never updated on reads and the cache evicts in insertion order (FIFO) rather than least-recently-used.

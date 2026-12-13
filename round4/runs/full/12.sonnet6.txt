@@ -1,0 +1,2 @@
+26 | logic | The result divides by the count of contributing rows instead of the sum of weights, so it is an unweighted mean of weighted products rather than a weighted average.
+19 | boundary | Rows with negative weight are silently skipped although only zero is documented as skipped, and a missing or non-numeric weight raises unhandled errors.

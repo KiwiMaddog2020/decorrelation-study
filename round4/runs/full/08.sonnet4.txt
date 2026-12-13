@@ -1,0 +1,1 @@
+page, line 20 | logic | bisect_left returns the index of the item whose id equals the cursor, so that already-served item is returned again, although the cursor is documented as exclusive (bisect_right is needed), causing duplicate items across pages.

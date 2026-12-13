@@ -1,0 +1,24 @@
+=== SNIPPET 01 ===
+lines 18-20 (dedupe_events) | logic | A duplicate unconditionally replaces the stored event in input order without comparing the ``ts`` field, so an older event that arrives later overwrites a newer one, violating the "keep the most recent occurrence" contract.
+lines 13, 18-19 (seen_keys list) | performance | Membership tests and ``index`` on a list make deduplication O(n^2), which degrades badly on large ingestion batches where a dict keyed by (user_id, kind) would be O(n).
+
+=== SNIPPET 04 ===
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one line early, so the final data row is silently dropped whenever the text does not end with a trailing newline.
+line 18 (if not lines) | logic | ``str.split`` never returns an empty list, so the empty-input guard is dead and empty text yields a header of [''] instead of returning cleanly.
+line 7 (_split_fields) | spec-violation | Splitting on every comma ignores CSV quoting, so quoted fields containing commas (or quotes/newlines) are split into the wrong cells and misalign columns.
+line 17 (text.split("\n")) | boundary | Splitting only on "\n" leaves a trailing "\r" in CRLF files, which strip happens to remove from cells but quoted multi-line records are still broken into separate rows.
+line 28 (zip(header, cells)) | logic | ``zip`` truncates to the shorter sequence, so rows with more cells than the header silently lose the extra values with no error.
+
+=== SNIPPET 20 ===
+lines 16-18 (os.path.abspath) | security | The function uses ``abspath`` instead of ``realpath``, so symlinks are never resolved and a symlink inside the base that points outside it passes the check, contradicting the docstring and enabling path traversal.
+line 32 (return candidate) | spec-violation | The returned path is not symlink-resolved, violating the documented guarantee that the result is a real path.
+
+=== SNIPPET 14 ===
+lines 21-25 (fingerprint) | security | The auto-generated fingerprint omits any caller identity (user, account or auth token), so two different users sending the same method, path and body get the same key and one can receive the other's stored result.
+line 19 (return explicit) | security | The client-supplied key is returned without being scoped to the caller or endpoint, so keys from different users or operations can collide and replay each other's stored responses.
+line 24 (request.get_json(silent=True) or {}) | logic | Non-JSON or invalid bodies all collapse to ``{}``, so distinct requests with different form or raw bodies produce the same key and a genuinely different operation is treated as a retry.
+line 23 (request.path) | logic | ``request.path`` excludes the query string, so requests differing only in query parameters map to the same idempotency key.
+
+=== SNIPPET 07 ===
+lines 16-20 (get) | logic | ``get`` does not call ``move_to_end`` on a hit, so reads never refresh recency and the cache evicts by insertion/update order (FIFO) rather than least-recently-used.
+line 19 (return None) | api-misuse | Returning None for a miss is indistinguishable from a cached None value, so callers cannot tell a stored None from an absent key.

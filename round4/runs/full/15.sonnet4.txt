@@ -1,0 +1,1 @@
+convert_all, lines 19-21 | logic | The source value is rounded to whole minor units before the rate is applied, so the result is rounded twice and can differ by a cent from rounding once after conversion as the docstring describes.

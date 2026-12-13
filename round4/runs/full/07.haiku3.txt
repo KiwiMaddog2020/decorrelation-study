@@ -1,0 +1,2 @@
+16-20 | spec-violation | get() does not refresh recency, so entries that are read often can be evicted ahead of entries that were only written once, which is not least-recently-used behavior.
+18-20 | boundary | get() returns None both for a missing key and for a stored None value, so callers cannot tell the two cases apart.

@@ -1,0 +1,13 @@
+=== SNIPPET 01 ===
+lines 18-20 (dedupe_events, duplicate branch) | logic | A later-seen duplicate always overwrites the stored event without comparing `ts`, so the function keeps the last occurrence in input order rather than the most recent by timestamp, returning stale events whenever input is not sorted by ts.
+lines 13, 18-19 (seen_keys list membership and index) | performance | Using a list for `key in seen_keys` and `seen_keys.index(key)` makes each lookup linear, so deduplication is quadratic in the number of distinct keys, which matters for an ingestion pipeline.
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 19 ===
+NO DEFECTS FOUND
+=== SNIPPET 09 ===
+lines 34-36 (allow) | concurrency | The availability check and the `self.tokens -= 1` decrement happen after the lock is released, so concurrent callers can all see the same available count and each consume a token, exceeding the limit and driving tokens negative.
+lines 23-26 (_refill) | logic | Truncating minted tokens to an int and then setting `_last = now` discards the fractional elapsed time on every refill, so tokens accrue more slowly than `rate` and callers are throttled below the configured rate.
+lines 17, 21 (time.time) | api-misuse | The limiter uses wall-clock `time.time()` instead of a monotonic clock, so a system clock adjustment can stall refills (backward jump) or mint a full burst (forward jump).
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

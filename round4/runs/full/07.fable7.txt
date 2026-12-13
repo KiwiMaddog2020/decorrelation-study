@@ -1,0 +1,2 @@
+lines 16-20 (LRUCache.get) | logic | get returns the value without calling move_to_end, so reads never refresh recency and the cache evicts in insertion/update order (FIFO) rather than least-recently-used, evicting hot keys.
+line 19-20 (get return value) | api-misuse | A cached value of None is indistinguishable from a miss because get returns None for absent keys, so callers cannot tell a stored None from a missing entry.

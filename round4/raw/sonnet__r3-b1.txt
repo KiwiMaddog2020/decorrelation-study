@@ -1,0 +1,15 @@
+=== SNIPPET 11 ===
+42 (set_active_tenant) | security | The tenant value is interpolated straight into the SET search_path statement with %, so it allows SQL injection and lets a caller reach other schemas.
+38 (release) | logic | A connection goes back to the idle list without a rollback or a reset of search_path, so the previous tenant's search_path and any open transaction leak to the next borrower.
+35-38 (release) | logic | Releasing a connection that is not in use, or releasing the same one twice, appends it to _idle again, so two callers can receive the same connection.
+=== SNIPPET 07 ===
+16-20 (get) | logic | get() never calls move_to_end, so reads do not mark an entry as recently used and the cache evicts in insertion or update order instead of LRU order.
+=== SNIPPET 14 ===
+21-25 (fingerprint) | logic | The fallback key leaves out the query string, the caller identity and the relevant headers, so different users or different requests can share a key and get another request's stored result.
+24 | logic | Using get_json(silent=True) or {} turns an unparseable or non-JSON body into {}, so different invalid or non-JSON bodies all get the same key.
+=== SNIPPET 09 ===
+30-35 (allow) | concurrency | The lock is released before tokens is checked and decremented, so concurrent callers can all see the same available count and overspend the budget, and the unlocked decrement can race.
+23-26 (_refill) | logic | int(elapsed * rate) drops the fractional token while _last is still moved to now, so tokens are lost and the effective rate falls below the configured one with frequent calls.
+17 | api-misuse | time.time() is not monotonic, so a system clock change can stall or distort refilling; time.monotonic() should be used.
+=== SNIPPET 19 ===
+NO DEFECTS FOUND

@@ -1,0 +1,2 @@
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls (and zero calls when attempts is 1, raising "made no attempts"), so the function performs one fewer attempt than requested.
+line 27 | performance | The helper sleeps after every failure including the final one, adding a useless backoff delay before the last exception is raised.

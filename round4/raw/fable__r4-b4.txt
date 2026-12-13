@@ -1,0 +1,12 @@
+=== SNIPPET 02 ===
+line 21 (get_token, datetime.utcnow() >= self._expires_at - ...) | api-misuse | datetime.utcnow() returns a naive datetime while self._expires_at is timezone-aware, so the comparison raises TypeError on every call and no token can ever be obtained.
+lines 21-22 (expiry check outside the lock, no re-check inside) | concurrency | The expiry check is done before acquiring the lock and is not repeated once the lock is held, so every thread that saw an expiring token queues up and performs its own redundant token request one after another instead of reusing the token just refreshed.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 12 ===
+line 26 (return total / contributing) | logic | The weighted sum is divided by the number of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever the weights do not all equal 1.
+=== SNIPPET 07 ===
+lines 16-20 (get) | logic | get returns the value without moving the key to the most-recently-used end, so reads never refresh recency and the cache evicts by insertion/update order rather than least-recently-used, discarding frequently read entries.
+=== SNIPPET 04 ===
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one line short, so when the text does not end with a trailing newline the final data row is silently dropped.
+line 7 and line 17 (line.split(",") and text.split("\n")) | spec-violation | Splitting naively on commas and newlines ignores CSV quoting, so quoted fields containing commas or line breaks are broken into wrong cells and rows, corrupting uploaded spreadsheet data.

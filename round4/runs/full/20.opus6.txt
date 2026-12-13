@@ -1,0 +1,1 @@
+lines 16-18 | security | os.path.abspath does not resolve symlinks, so a symlink inside base pointing outside it passes the prefix check and allows traversal, and the returned path is not the real path the docstring promises; os.path.realpath is needed for both base and candidate.

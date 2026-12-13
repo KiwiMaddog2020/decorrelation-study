@@ -1,0 +1,16 @@
+=== SNIPPET 05 ===
+line 20 (range(1, attempts)) | boundary | The loop runs only attempts-1 times, so the caller gets one fewer try than requested, and attempts=1 makes no call at all.
+line 25 (delay = base_delay * (factor ** i)) | logic | The exponent starts at i=1, so the first backoff is base_delay*factor instead of base_delay, and the delay is also slept after the final failed attempt for no benefit.
+=== SNIPPET 01 ===
+lines 18-19 (key in seen_keys / seen_keys.index) | performance | Membership checks and index lookups on a list are O(n) per event, making deduplication O(n^2) on large event streams.
+line 20 (deduped[position] = event) | logic | The later occurrence replaces the earlier one without comparing the ts field, so an older event that arrives later overwrites a more recent one, contradicting the "keep most recent" contract.
+=== SNIPPET 03 ===
+lines 31-34 (put) | concurrency | The capacity check is done under the lock but the append happens after releasing it, so concurrent producers can all pass the check and exceed capacity.
+lines 34-36 (put) | concurrency | The append is done without holding the lock, racing with get/popleft and __len__, and the notify happens in a separate lock acquisition, so state is not updated atomically.
+=== SNIPPET 15 ===
+lines 19-22 (minor * rate) | logic | The amount is converted to minor units with a factor of 100 before the rate is applied, which is fine for 2-decimal currencies but ignores the actual minor-unit exponent of the source and target currencies (such as JPY or KWD), giving wrong results.
+line 18 (get_rate(currency)) | api-misuse | The rate is fetched once per amount with no caching or validation, and a missing, zero or negative rate is not rejected, so bad rates silently produce wrong amounts.
+=== SNIPPET 04 ===
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops one line early, so the last data row is silently dropped, and when the text has no trailing newline the final record is lost.
+line 7 (line.split(",")) | logic | Naive comma splitting ignores quoted fields and embedded commas, and CRLF line endings are not handled, so valid CSV is parsed incorrectly.
+line 28 (dict(zip(header, cells))) | logic | zip silently truncates mismatched rows, so extra cells are dropped and short rows lose keys without any error.

@@ -1,0 +1,2 @@
+line 26 (return total / contributing) | logic | The result divides by the count of contributing rows instead of the sum of weights, so it is not a weighted average and the weights only scale the numerator.
+line 19 (weight <= 0) | spec-violation | Negative weights are silently skipped, although the contract describes only zero weights as skipped and negative weights as invalid.

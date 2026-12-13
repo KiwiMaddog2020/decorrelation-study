@@ -1,0 +1,2 @@
+32-35 | concurrency | available is read under the lock but the token is consumed after the lock is released, so two threads can both pass the check and over-consume, letting tokens go negative.
+17, 21-22 | boundary | time.time() is wall-clock time, so a backward clock jump makes elapsed negative and stalls refill, and a forward jump mints a burst of tokens; time.monotonic() is the correct clock.

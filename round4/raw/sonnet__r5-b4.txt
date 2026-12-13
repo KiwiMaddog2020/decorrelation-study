@@ -1,0 +1,15 @@
+=== SNIPPET 01 ===
+18-19 (key in seen_keys / seen_keys.index) | performance | Membership test and index on a list are O(n) per event, making deduplication O(n^2) on large inputs; a dict would avoid this.
+20 (deduped[position] = event) | logic | The later event unconditionally overwrites the earlier one without comparing ts, so an out-of-order older event replaces the most recent one, violating the documented "keep most recent by ts" contract.
+=== SNIPPET 04 ===
+23 (range(1, len(lines) - 1)) | boundary | The loop stops one line early, so the last data row is silently dropped (and a single data row with no trailing newline is lost entirely).
+7 (_split_fields) | logic | Splitting on a bare comma ignores quoted fields and embedded commas or newlines, so valid CSV cells are split or corrupted.
+17 (text.split("\n")) | logic | Splitting only on "\n" leaves trailing "\r" on CRLF input, which is stripped for fields but means embedded multiline quoted cells and bare "\r" line endings are mishandled.
+28 (dict(zip(header, cells))) | logic | zip silently truncates ragged rows and drops extra cells or missing columns, so malformed rows pass without error or data loss detection.
+=== SNIPPET 20 ===
+18 (os.path.abspath) | security | abspath does not resolve symlinks despite the docstring promising a real, symlink-resolved path, so a symlink inside base pointing outside it passes the containment check and allows traversal.
+=== SNIPPET 14 ===
+24 (request.get_json(silent=True) or {}) | logic | Invalid or non-JSON bodies and empty bodies both collapse to {}, so different malformed or non-JSON requests to the same path produce the same fingerprint and are wrongly treated as duplicates.
+21-25 (fingerprint) | logic | The fingerprint omits the query string and the caller identity (user/auth), so distinct requests differing only by query parameters or by user collide on the same key and one may receive another's stored result.
+=== SNIPPET 07 ===
+16-20 (get) | logic | get does not call move_to_end, so reads never refresh recency and the cache evicts in insertion/update order (FIFO) rather than least-recently-used.

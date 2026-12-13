@@ -1,0 +1,1 @@
+Lines 27-32 (can_access) | security | Role checks use substring matching against a space-joined string, so a role like "superadmin" or "administrator" matches "admin" and grants full access, and a required_role that is a substring of another role (or empty string) is wrongly granted.

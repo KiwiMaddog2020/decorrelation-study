@@ -1,0 +1,2 @@
+line 20 | logic | A duplicate always replaces the stored event regardless of its ts, so the last occurrence in input order wins rather than the most recent by timestamp as documented.
+line 18 | performance | Membership test and index lookup on a list make deduplication O(n^2) for large event batches instead of using a dict.

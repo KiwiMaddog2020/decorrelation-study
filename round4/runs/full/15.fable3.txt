@@ -1,0 +1,1 @@
+lines 19-24 (convert_all rounding order) | logic | The amount is rounded to whole minor units before the rate is applied and then rounded again, contrary to the documented convert-then-round order, so sub-cent precision is lost before conversion and the double rounding yields wrong converted totals.

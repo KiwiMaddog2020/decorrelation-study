@@ -1,0 +1,2 @@
+line 16-20 (get) | logic | get() returns the value without calling move_to_end, so reads never refresh recency and the cache evicts by insertion/update order (FIFO-like) instead of least-recently-used, evicting hot keys that are read often.
+line 16-20 (get) | api-misuse | get() returns None both for a missing key and for a key whose cached value is None, so callers cannot distinguish a miss from a cached None and will re-resolve such entries every time.

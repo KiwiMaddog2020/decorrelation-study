@@ -1,0 +1,17 @@
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls to fn (and zero calls when attempts is 1, raising a spurious "made no attempts" error), so the caller gets one fewer attempt than requested.
+line 27 | performance | The backoff sleep runs even after the final failed attempt, delaying the propagation of the last exception for no benefit.
+line 25 | logic | The delay is computed as base_delay * factor**i with i starting at 1, so the first backoff is base_delay*factor rather than base_delay, overshooting the intended exponential schedule.
+=== SNIPPET 01 ===
+lines 18-20 | logic | A later duplicate unconditionally replaces the stored event regardless of its ts, so the function keeps the last-seen occurrence in input order rather than the one with the greatest ts as the docstring requires.
+lines 13,18-19 | performance | seen_keys is a list, so the membership test and index lookup are linear and the whole dedupe is O(n^2) on large event batches.
+=== SNIPPET 03 ===
+lines 31-34 | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can both pass the check and push the buffer past capacity, and the deque is mutated without holding the lock that get relies on.
+lines 40-42 | boundary | The full timeout is passed to wait on every loop iteration, so after a wakeup that finds the buffer empty (another consumer took the item) the total wait can exceed the requested timeout.
+=== SNIPPET 15 ===
+lines 19-24 | logic | The source amount is rounded to whole minor units before applying the rate and then rounded again after, so double rounding introduces conversion errors instead of converting first and rounding once as documented.
+=== SNIPPET 04 ===
+line 23 | boundary | range(1, len(lines) - 1) always skips the last line, so the final data row is silently dropped when the text does not end with a newline.
+line 7 | logic | Splitting on every comma ignores CSV quoting, so quoted fields that contain commas are broken into multiple cells and misaligned against the header.
+line 28 | logic | zip silently truncates rows that have more cells than the header, losing data without any error.
+lines 17-19 | other | text.split("\n") never returns an empty list, so the "if not lines" guard is dead and empty input yields a header of [""] instead of being handled.

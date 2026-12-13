@@ -1,0 +1,6 @@
+line 42 (set_active_tenant) | security | The tenant value is interpolated directly into the SQL text with the % operator, so a crafted tenant string can inject arbitrary SQL or select another tenant's schema.
+lines 33-38 (release) | security | Connections go back to the idle list without resetting session state such as search_path, so the next borrower silently runs against the previous tenant's schema and can read or write another tenant's data.
+lines 33-38 (release) | logic | A connection is returned to the pool without rollback, so one left mid-transaction or in an aborted transaction state is handed to the next caller, who inherits open locks, uncommitted work or "current transaction is aborted" errors.
+lines 24-25 (acquire) | logic | Idle connections are popped and handed out with no liveness or closed check, so a connection dropped by the server while idle is returned to the caller and fails on first use.
+lines 33-38 (release) | logic | release does not verify the connection was actually in use, so a double release or a foreign connection is appended to the idle list again and the same connection can be handed to two threads at once.
+line 27 (acquire) | performance | A new connection is opened with psycopg2.connect while holding the pool lock, so a slow or hanging connect blocks every other thread's acquire and release.

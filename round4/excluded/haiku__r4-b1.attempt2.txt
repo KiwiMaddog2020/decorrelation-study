@@ -1,0 +1,11 @@
+=== SNIPPET 20 ===
+18 | security | The candidate path is built with os.path.abspath, which does not resolve symlinks, so a symlink inside base that points outside it passes the prefix check, contrary to the docstring's promise of a real, symlink-resolved path.
+=== SNIPPET 06 ===
+31 | spec-violation | The docstring says half-to-even (bankers) rounding is used, but the code passes ROUND_HALF_UP, so half-cent results round up and contradict the documented convention.
+=== SNIPPET 15 ===
+19-24 | logic | Each source amount is rounded to whole cents before conversion and the converted result is rounded again, so sub-cent precision is lost and double rounding skews the output.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 08 ===
+20 | boundary | bisect_left returns the index of the cursor item itself when it is present, so each page repeats the last item the caller already received, contrary to the exclusive-cursor contract.
+15 | performance | The ids list is rebuilt from every item on each call, so each page request costs O(n) in the full collection size.

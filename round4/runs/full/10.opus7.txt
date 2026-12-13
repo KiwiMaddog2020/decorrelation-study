@@ -1,0 +1,2 @@
+lines 25-27 | logic | The extra check compares a naive UTC "now" (datetime.utcnow) against the local-timezone date and close_time, mixing timezones and making the result depend on the current wall clock rather than on ts, so valid in-hours events are wrongly rejected after 17:00 UTC (around midday local time).
+line 25 | api-misuse | datetime.utcnow() returns a naive datetime and is deprecated; its date and time are UTC values compared against local wall-clock values.

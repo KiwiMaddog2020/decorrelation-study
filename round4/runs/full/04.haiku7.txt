@@ -1,0 +1,2 @@
+23 | boundary | range(1, len(lines) - 1) skips the last line, so a final data row without a trailing newline is silently dropped.
+7 | spec-violation | splitting on every comma ignores CSV quoting, so quoted fields containing commas are split into wrong cells.

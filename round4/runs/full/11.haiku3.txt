@@ -1,0 +1,5 @@
+42 | security | The tenant value is interpolated into the SQL identifier with % formatting, so a crafted tenant string injects arbitrary SQL into SET search_path.
+33-38 | logic | release() returns the connection to the idle pool without resetting search_path, so the next borrower inherits the previous tenant's schema.
+26-27 | performance | psycopg2.connect() runs while the pool lock is held, so a slow or failing connect blocks every other acquire and release.
+19-20 | other | If a later psycopg2.connect() call in __init__ fails, the connections already opened are never closed.
+35 | api-misuse | release() silently ignores connections it does not track and re-adds an already-idle connection on a double release, so the same connection can be handed out twice.

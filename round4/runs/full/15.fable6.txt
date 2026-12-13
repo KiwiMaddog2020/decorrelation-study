@@ -1,0 +1,2 @@
+lines 19-24 (convert_all) | logic | The amount is rounded to whole minor units before the exchange rate is applied and then rounded again, so the documented "convert, then round" order is violated and double rounding yields wrong results for values with sub-cent precision.
+line 19 (Decimal(100)) | logic | A fixed factor of 100 minor units is assumed for every currency, so zero-decimal or three-decimal currencies (for example JPY or KWD) are converted to the wrong magnitude.

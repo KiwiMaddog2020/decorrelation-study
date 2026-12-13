@@ -1,0 +1,12 @@
+=== SNIPPET 02 ===
+get_token (lines 21-36) | concurrency | The expiry check happens outside the lock and is not re-checked inside it, so several threads can refresh at once and all post to the token endpoint, and the unlocked read of _access_token can race with writes.
+line 21 | api-misuse | datetime.utcnow() returns a naive datetime, and comparing it with the timezone-aware _expires_at raises TypeError.
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 12 ===
+line 26 | logic | The total is divided by the count of contributing rows instead of the sum of weights, so this is not a weighted average and gives wrong results for non-uniform weights.
+=== SNIPPET 07 ===
+get (lines 16-20) | logic | get does not call move_to_end on a hit, so recency is never updated on reads and the cache evicts in insertion order (FIFO) rather than least-recently-used.
+=== SNIPPET 04 ===
+line 23 | boundary | The loop range stops at len(lines) - 1, so the last line is never parsed and the final data row is silently dropped.
+line 7 / line 17 | logic | Splitting on "," and "\n" ignores quoted fields and "\r\n" line endings, so quoted commas or embedded newlines corrupt the rows and a trailing "\r" is left on the last cell.

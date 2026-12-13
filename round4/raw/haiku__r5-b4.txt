@@ -1,0 +1,13 @@
+=== SNIPPET 01 ===
+20 | spec-violation | Duplicate keys are resolved by keeping the later input occurrence in place rather than the one with the greatest integer ts, so the documented "most recent" rule is not implemented.
+18 | performance | seen_keys is a list searched with `in` and `.index`, making deduplication O(n^2) on large event batches.
+=== SNIPPET 04 ===
+23 | boundary | The range stops at len(lines) - 1, so the final line is silently dropped whenever the text does not end with a newline.
+7 | logic | _split_fields splits on every comma, so quoted fields containing commas are split into wrong cells.
+=== SNIPPET 20 ===
+18 | spec-violation | os.path.abspath does not resolve symlinks, so a symlink inside base that points outside it passes the check, contrary to the docstring.
+=== SNIPPET 14 ===
+22-24 | logic | The fingerprint omits the query string (request.path excludes it), so requests differing only in query parameters map to the same key and one is wrongly treated as a duplicate.
+24 | logic | Absent or non-JSON bodies all collapse to {} via `or {}`, so distinct form or raw-body requests with the same method and path share one key.
+=== SNIPPET 07 ===
+18-20 | spec-violation | get() does not refresh recency, so the cache evicts the least recently inserted key rather than the least recently used one, contrary to the class contract.

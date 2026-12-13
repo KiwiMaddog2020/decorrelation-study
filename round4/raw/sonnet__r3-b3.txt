@@ -1,0 +1,12 @@
+=== SNIPPET 02 ===
+Line 21 (get_token) | api-misuse | Compares naive datetime.utcnow() against the timezone-aware self._expires_at, which raises TypeError ("can't compare offset-naive and offset-aware datetimes") on every call.
+Lines 21-22 (get_token) | concurrency | The expiry check happens outside the lock and is not rechecked inside it, so many threads can all refresh simultaneously, causing redundant token requests; the unlocked read of _access_token can also race with the write.
+=== SNIPPET 15 ===
+Lines 19-24 (convert_all) | logic | The amount is converted to minor units and then multiplied by the rate, but the rate is applied to the minor-unit value before the result is quantized, so rounding is applied twice (first on value*100, then on the converted value), which can introduce double-rounding error in the result.
+=== SNIPPET 08 ===
+Line 20 (page) | logic | bisect_left returns the index of the cursor id itself, so the page starts at the cursor item instead of strictly after it (should be bisect_right), causing the last item of the previous page to be returned again and duplicated.
+Line 24 (page) | boundary | The end-of-data check is based on start + size, which is shifted by the off-by-one start, so the final-page detection and next_cursor can be wrong (e.g. an extra page or premature None).
+=== SNIPPET 13 ===
+Lines 27-32 (can_access) | security | Role checks use substring matching against a space-joined string, so a role like "superadmin" or "administrator" matches "admin" and grants full access, and a required_role that is a substring of another role (or empty string) is wrongly granted.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

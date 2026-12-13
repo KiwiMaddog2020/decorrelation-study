@@ -1,0 +1,2 @@
+line 20 bisect_left(ids, cursor) | boundary | The cursor is documented as exclusive but bisect_left returns the index of the cursor item itself, so every following page begins with the item the caller already received (duplicates, and with size 1 pagination never advances).
+line 24 start + size >= len(items) | boundary | The final-page test and slice do not guard against size <= 0, so a zero or negative size returns an empty or wrongly bounded window with next_cursor None, signalling the end of data while items remain.

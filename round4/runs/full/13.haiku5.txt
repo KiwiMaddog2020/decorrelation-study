@@ -1,0 +1,2 @@
+29 | security | "admin" is tested as a substring of the space-joined role string, so a role such as "superadmin" or "admin_readonly" wrongly grants full access.
+32 | security | required_role is also matched as a substring of the joined roles, so a required role "user" is satisfied by a held role such as "superuser".

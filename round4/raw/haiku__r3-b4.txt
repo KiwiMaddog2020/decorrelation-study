@@ -1,0 +1,11 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 20 ===
+line 18 | security | The docstring promises a symlink-resolved path, but the code only calls abspath, so a symlink inside the base that points outside it is accepted and traversal escapes the base.
+=== SNIPPET 12 ===
+line 26 | logic | The average divides the weighted total by the count of contributing rows rather than by the sum of weights, so the result is not a weighted average.
+=== SNIPPET 10 ===
+lines 25-27 | logic | The early-close check compares the UTC clock time and UTC date against the local-timezone window, so it wrongly rejects valid local business times whenever the UTC date matches the local date and the UTC time is past 17:00.
+line 25 | api-misuse | datetime.utcnow() is deprecated since Python 3.12 and returns a naive value that should be replaced with an aware UTC datetime.

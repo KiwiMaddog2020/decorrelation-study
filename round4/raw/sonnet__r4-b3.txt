@@ -1,0 +1,12 @@
+=== SNIPPET 03 ===
+put, lines 31-34 | concurrency | The capacity check is done under the lock but the append happens after the lock is released, so concurrent producers can all pass the check and exceed capacity, and the append is also unsynchronized with consumers.
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 10 ===
+lines 25-27 | logic | The check compares the current wall-clock time (datetime.utcnow(), a naive UTC time) against close_time and rejects timestamps based on when the function is called rather than on the event time, so results are non-deterministic and wrong for events today and for tz differing from UTC.
+line 25 | api-misuse | datetime.utcnow() is deprecated and returns a naive datetime, and its date and time are compared to local-date values, mixing timezones.
+=== SNIPPET 13 ===
+line 29 and line 32 | security | Role checks use substring matching on a space-joined string, so a role such as "superadmin" or "administrator" matches "admin", and a required_role that is a substring of any held role is wrongly granted, causing privilege escalation.
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) performs only attempts-1 tries, so attempts=1 makes no call at all and raises "no attempts", an off-by-one against the intended number of attempts.
+line 25 | logic | The backoff delay uses factor ** i starting at i=1, so the first delay is base_delay*factor rather than base_delay, and a sleep also occurs after the final failed attempt before the exception is raised, wasting time.

@@ -1,0 +1,2 @@
+20 | boundary | bisect_left includes the item equal to the cursor, so the page repeats the last item the caller already received, contrary to the exclusive-cursor contract.
+15 | performance | The id list is rebuilt from all items on every call, making each page request O(n) in the full dataset.

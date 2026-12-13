@@ -1,0 +1,16 @@
+=== SNIPPET 05 ===
+line 20 | boundary | range(1, attempts) makes only attempts-1 calls to fn, so the function performs one fewer attempt than requested and makes none at all when attempts is 1.
+line 27 | performance | The backoff sleep also runs after the final failed attempt, delaying the propagation of the error for no benefit.
+line 25 | logic | The delay uses factor ** i with i starting at 1, so the first backoff is base_delay * factor rather than base_delay.
+=== SNIPPET 03 ===
+line 34 | concurrency | self._items.append(item) runs after the lock is released, so the capacity check and the append are not atomic and concurrent producers can exceed capacity or race on the deque against consumers.
+=== SNIPPET 04 ===
+line 23 | boundary | range(1, len(lines) - 1) skips the last line, so the final data row is silently dropped whenever the text does not end with a trailing newline.
+line 7 | logic | Splitting naively on "," breaks quoted fields containing commas (and ignores quoting entirely), so valid CSV cells are split into wrong columns.
+line 17 | logic | Splitting only on "\n" leaves "\r" in Windows line endings and splits quoted fields containing newlines, corrupting rows from uploaded spreadsheets.
+line 18 | logic | str.split always returns at least one element, so the empty-input guard never triggers and empty text yields a header of [""].
+=== SNIPPET 06 ===
+line 31 | spec-violation | The rounding uses ROUND_HALF_UP although the docstring and accounting convention require bankers rounding (ROUND_HALF_EVEN), so half-cent totals round differently from the ledger.
+=== SNIPPET 01 ===
+line 20 | logic | A duplicate always replaces the stored event regardless of its ts, so the last occurrence in input order wins rather than the most recent by timestamp as documented.
+line 18 | performance | Membership test and index lookup on a list make deduplication O(n^2) for large event batches instead of using a dict.

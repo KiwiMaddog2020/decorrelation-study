@@ -1,0 +1,2 @@
+18-20 | spec-violation | the docstring says the most recent occurrence by ts is kept, but the code overwrites with whichever event arrives later in the input and never compares ts.
+18-19 | performance | seen_keys is a list, so each membership test and index() call is linear and the dedupe is quadratic in the number of events.

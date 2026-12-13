@@ -1,0 +1,10 @@
+=== SNIPPET 20 ===
+lines 16-18 (os.path.abspath) | security | The path is normalized with abspath rather than realpath, so symlinks are never resolved and a symlink inside base that points outside it passes the prefix check, violating the documented guarantee and allowing traversal out of the base directory.
+=== SNIPPET 06 ===
+line 31 | spec-violation | The code rounds with ROUND_HALF_UP while the docstring and the accounting convention require bankers rounding (round half to even), so half-cent totals round differently from the accounting system and bias large batches upward.
+=== SNIPPET 15 ===
+lines 19-24 | logic | The source amount is rounded to whole minor units before the rate is applied and then rounded again after, so double rounding yields off-by-a-cent results compared with converting the exact value and rounding once.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND
+=== SNIPPET 08 ===
+line 20 | boundary | bisect_left returns the index of the cursor item itself, so with an exclusive cursor the last item of the previous page is repeated as the first item of every subsequent page (bisect_right is needed).

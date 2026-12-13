@@ -1,0 +1,15 @@
+=== SNIPPET 03 ===
+Lines 31-34 (put) | concurrency | The capacity check is done under the lock but the lock is released before `self._items.append(item)`, so concurrent producers can all pass the check and push the buffer past `capacity`, and the deque is mutated without the lock that `get` and `__len__` rely on.
+Lines 40-42 (get) | logic | The full `timeout` is passed to `wait` on every loop iteration, so when a woken consumer finds the item already taken by another consumer it waits a fresh full timeout, letting `get` block far longer than the requested timeout.
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 10 ===
+Lines 25-27 | logic | The result depends on the current wall clock (`datetime.utcnow()`) instead of only on `ts`, and it compares a naive UTC date and time against the local date and local `close_time`, so an event that is inside business hours is reported as outside whenever the function happens to be called after 17:00 UTC on the same calendar date, making the answer wrong and non-deterministic.
+Line 25 | api-misuse | `datetime.utcnow()` returns a naive datetime (and is deprecated), so its date and time are silently treated as if they were in the business timezone when compared with `local.date()` and `close_time`.
+=== SNIPPET 13 ===
+Lines 27-29 | security | The admin check is a substring test on the space-joined roles string, so any role that merely contains "admin" (for example "nonadmin" or "sysadmin-readonly") grants access to every resource.
+Lines 27, 32 | security | `resource.required_role in granted` is a substring test rather than list membership, so a user holding "superviewer" or "editor-trainee" satisfies a required role of "viewer" or "editor", an empty `required_role` matches every user, and a required role containing a space can match across two adjacent roles.
+=== SNIPPET 05 ===
+Line 20 | boundary | `range(1, attempts)` runs only `attempts - 1` iterations, so the function makes one fewer call than requested and with `attempts=1` never calls `fn` at all, instead raising a misleading `TransientError`.
+Lines 25-29 | logic | The backoff sleep runs after every failure including the final one, so the caller waits the longest delay for nothing before the last exception is re-raised.
+Line 25 | logic | Because `i` starts at 1 the first delay is `base_delay * factor` rather than `base_delay`, so every backoff is one factor step longer than the documented base delay implies.

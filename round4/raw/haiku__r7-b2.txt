@@ -1,0 +1,14 @@
+=== SNIPPET 20 ===
+line 16 | security | os.path.abspath does not resolve symlinks, so a symlink inside base that points outside it passes the prefix check, although the docstring promises symlink-resolved paths and rejection of such escapes.
+=== SNIPPET 07 ===
+line 16 | spec-violation | get() never refreshes an entry's recency on a hit (no move_to_end), so a frequently read key can still be evicted as least-recently-used, contrary to the class contract.
+=== SNIPPET 13 ===
+line 29 | security | The admin check is a substring test on the space-joined role string, so any role containing "admin" (such as "nonadmin" or "admin_readonly") grants access to every resource.
+line 32 | security | The required_role check is a substring match on the joined role string, so required_role "dev" is granted to a user holding "devops" or "developer".
+line 32 | boundary | An empty required_role is a substring of every string, so a resource with required_role "" is accessible to every user, including users with no roles.
+=== SNIPPET 10 ===
+line 25-27 | logic | The late-day check compares the current UTC wall clock (naive datetime.utcnow) against the local close time and the local date of ts, so the verdict depends on when the check runs rather than on ts, and mixes UTC with local time.
+=== SNIPPET 11 ===
+line 42 | security | The tenant value is interpolated into the SQL with % formatting, so a crafted tenant string injects arbitrary SQL; it should be validated or composed with psycopg2.sql.Identifier.
+line 38 | security | release() returns the connection without resetting search_path or rolling back an open transaction, so the next borrower inherits the previous tenant's schema and any uncommitted state.
+line 27 | performance | psycopg2.connect (network I/O) runs while holding self._lock, so one slow connection attempt blocks every other acquire and release.

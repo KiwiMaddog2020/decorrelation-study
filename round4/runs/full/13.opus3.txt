@@ -1,0 +1,1 @@
+lines 27-32 | security | Roles are joined into one string and checked with substring matching, so any role containing "admin" (for example "nonadmin") grants full access and a required role matches any role that contains it as a substring or spans a space boundary, giving unauthorized access.

@@ -1,0 +1,1 @@
+lines 16-20 (get) | logic | get returns the value without moving the key to the most-recent end, so reads do not count as use and the cache evicts by insertion/update order rather than least-recently-used, contradicting its stated contract.

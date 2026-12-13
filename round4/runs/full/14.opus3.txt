@@ -1,0 +1,4 @@
+lines 21-25 (fingerprint) | security | The auto-derived key omits the caller identity (user, account or auth credentials), so two different users sending the same request collide and one can receive the other's stored result.
+line 23 (path) | logic | The fingerprint uses request.path and ignores the query string, so requests that differ only in query parameters are wrongly treated as duplicates.
+line 24 (get_json silent or {}) | logic | Non-JSON or invalid bodies (form data, raw bytes) all collapse to {}, so distinct requests with different payloads map to the same key and are deduplicated incorrectly.
+lines 14-19 (explicit key) | security | The explicit Idempotency-Key is returned unscoped by user, method or path, so a key reused by another client or for a different operation returns an unrelated stored result.

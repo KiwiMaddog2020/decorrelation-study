@@ -1,0 +1,1 @@
+line 31 (rounding=ROUND_HALF_UP) | spec-violation | The docstring promises banker's rounding (round half to even) but the code uses ROUND_HALF_UP, so half-cent totals round differently than the accounting system expects.

@@ -1,0 +1,1 @@
+18 (os.path.abspath) | security | abspath does not resolve symlinks despite the docstring promising a real, symlink-resolved path, so a symlink inside base pointing outside it passes the containment check and allows traversal.

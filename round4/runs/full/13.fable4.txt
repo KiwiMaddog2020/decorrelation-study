@@ -1,0 +1,2 @@
+Lines 27-29 | security | The admin check is a substring test on the space-joined roles string, so any role that merely contains "admin" (for example "nonadmin" or "sysadmin-readonly") grants access to every resource.
+Lines 27, 32 | security | `resource.required_role in granted` is a substring test rather than list membership, so a user holding "superviewer" or "editor-trainee" satisfies a required role of "viewer" or "editor", an empty `required_role` matches every user, and a required role containing a space can match across two adjacent roles.

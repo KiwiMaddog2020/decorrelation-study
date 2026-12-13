@@ -1,0 +1,2 @@
+line 20 | boundary | bisect_left places the cursor item itself into the returned page even though the cursor is documented as exclusive, so the last item served is repeated at the start of the next page.
+line 15 | performance | The full id list is rebuilt from all items on every call, making each page request O(n) regardless of page size.

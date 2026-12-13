@@ -1,0 +1,10 @@
+=== SNIPPET 16 ===
+NO DEFECTS FOUND
+=== SNIPPET 17 ===
+NO DEFECTS FOUND
+=== SNIPPET 20 ===
+Lines 16-18 (safe_join, os.path.abspath) | security | The base and candidate are normalized with os.path.abspath instead of os.path.realpath, so symlinks are never resolved and a symlink inside the base that points outside it passes the prefix check, violating the documented guarantee that the result is a real path inside base and allowing traversal out of the base directory.
+=== SNIPPET 12 ===
+Line 22 and line 26 (weighted_score, total / contributing) | logic | The weighted sum is divided by the count of contributing rows instead of the sum of their weights, so the result is not a weighted average and is wrong whenever the weights do not all equal 1.
+=== SNIPPET 10 ===
+Lines 25-27 (within_business_hours, datetime.utcnow check) | logic | The result depends on the current wall clock rather than only on ts, and it compares a naive UTC date and time against the local date of ts and the local close_time, so an event that is inside the local business window is wrongly reported as outside it whenever the function is called after 17:00 UTC on the same calendar date (for example 13:00 Toronto time or later).

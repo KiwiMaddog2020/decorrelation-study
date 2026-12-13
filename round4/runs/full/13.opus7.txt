@@ -1,0 +1,2 @@
+line 27-29 | security | Roles are joined into one string and "admin" is checked as a substring, so any role containing "admin" (e.g. "sysadmin" or "not_admin") grants full admin access.
+line 32 | security | required_role is matched as a substring of the joined roles string, so a partial or spanning match (e.g. required "edit" matching role "editor", or "a b" spanning two roles, or an empty required_role) grants access the user does not hold.

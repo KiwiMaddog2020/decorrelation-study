@@ -1,0 +1,3 @@
+line 20 range(1, attempts) | boundary | The loop runs attempts - 1 times, so fn is called one time fewer than requested and with attempts=1 it is never called at all and a spurious TransientError is raised.
+lines 25-27 backoff after failure | logic | The helper sleeps after every failed attempt including the last one, delaying propagation of the final exception for the longest backoff with no retry following it.
+line 25 base_delay * (factor ** i) | logic | Because i starts at 1 the first backoff is base_delay * factor rather than base_delay, so every delay is one factor step longer than the configured base implies.

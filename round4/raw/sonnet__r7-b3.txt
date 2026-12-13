@@ -1,0 +1,11 @@
+=== SNIPPET 02 ===
+line 21, get_token | logic | Compares naive datetime.utcnow() with the timezone-aware self._expires_at, which raises TypeError on every call.
+lines 21-37, get_token | concurrency | The expiry check happens outside the lock with no re-check inside it, so concurrent callers each refresh the token, and a caller can read self._access_token while another thread is mid-update.
+=== SNIPPET 14 ===
+lines 21-25, fingerprint | logic | The fallback fingerprint leaves out the query string (and any caller or user identity), so different operations on the same path and body get the same key and one can be wrongly treated as a replay of another.
+=== SNIPPET 08 ===
+line 20, bisect_left | logic | The cursor is meant to be exclusive, but bisect_left returns the index of the cursor item itself, so the last item of the previous page is returned again at the start of the next page.
+=== SNIPPET 06 ===
+line 31, line_total | spec-violation | The docstring promises half-to-even (bankers) rounding, but the code uses ROUND_HALF_UP, so half-cent totals round differently from the accounting system.
+=== SNIPPET 18 ===
+NO DEFECTS FOUND

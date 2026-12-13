@@ -1,0 +1,3 @@
+line 23 (range(1, len(lines) - 1)) | boundary | The loop stops before the last line, so the final data row is silently dropped (and it is skipped even when there is no trailing newline).
+line 7 (_split_fields) | logic | Splitting on a bare comma ignores quoted fields and embedded commas, so valid CSV cells are split incorrectly.
+line 17 (split on "\n") | logic | Windows "\r\n" line endings are not handled consistently, leaving stray carriage returns on lines (stripped only by field strip), and embedded newlines in quoted cells break rows.

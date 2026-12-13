@@ -1,0 +1,4 @@
+23 | boundary | The loop stops at len(lines) - 1, so the last line is never parsed and the final data row is silently dropped when the text has no trailing newline.
+7 | logic | Splitting on commas with line.split(",") ignores quoted fields, so cells containing commas or embedded newlines are split incorrectly.
+17 | logic | Splitting only on "\n" leaves a trailing "\r" on Windows line endings, and text.split always returns at least one element so the empty-input guard on line 18 is dead code.
+28 | logic | zip silently truncates when a row has more cells than the header, losing data, and short rows leave keys missing rather than being flagged.

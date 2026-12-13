@@ -1,0 +1,13 @@
+=== SNIPPET 07 ===
+line 20 | spec-violation | get() never refreshes an entry's recency, so reads do not count as use and eviction follows insertion order instead of the documented least-recently-used policy.
+=== SNIPPET 14 ===
+line 23 | logic | The fingerprint uses request.path, which omits the query string, so requests that differ only in query parameters map to the same key and the second is wrongly treated as a duplicate.
+line 19 | logic | Client-supplied Idempotency-Key values share a namespace with generated "auto-" fingerprint keys, so a client can supply a value that collides with the key of a different request.
+=== SNIPPET 20 ===
+line 16 | spec-violation | The docstring promises a real, symlink-resolved path and rejection of symlinks that escape base, but the code only applies abspath and never resolves symlinks, so a symlink inside base pointing outside it is accepted.
+=== SNIPPET 13 ===
+line 29 | security | "admin" is tested as a substring of the space-joined role string, so any role containing "admin" (for example "superadmin" or "admin-readonly") grants access to every resource.
+line 32 | security | required_role is tested as a substring of the joined roles string, so a role such as "reader" satisfies a required_role of "read", granting access the user should not have.
+=== SNIPPET 03 ===
+line 31 | concurrency | The capacity check runs under the lock but the append on line 34 runs after the lock is released, so concurrent producers can all pass the check and push the buffer past capacity.
+line 41 | boundary | The timeout is re-armed on every pass of the while loop, so a consumer that is notified but loses the item to another consumer can wait longer than the requested timeout in total.
