@@ -42,11 +42,12 @@ question wearing different clothes. I wanted a real number, not an intuition.
 
 ## The setup, and the rule I made to keep myself honest
 
-I wrote 20 small, realistic Python functions: an LRU cache, a token-bucket rate
-limiter, a connection pool, a currency converter, that kind of thing. Into 16 of
-them I planted defects with an exact answer key, the line, the type, the precise
-description. The other 4 I left genuinely correct, to measure how often a reviewer
-flags a bug that is not there. Thirty planted defects in all, spread across seven
+I built a set of 20 small, realistic Python functions: an LRU cache, a token-bucket
+rate limiter, a connection pool, a currency converter, that kind of thing. Claude
+agents wrote them to my spec, one function each, and planted defects in 16 of them
+with an exact answer key, the line, the type, the precise description; separate
+agents then checked every one. The other 4 were left genuinely correct, to measure
+how often a reviewer flags a bug that is not there. Thirty planted defects in all, spread across seven
 kinds: logic, security, concurrency, off-by-one, API misuse, performance, and
 contract violations.
 
@@ -57,16 +58,17 @@ error patterns. The three models did the reviews you are about to see. The fourt
 the human, turned out to be the most interesting part of the experiment, and not in
 the way I planned; I will come back to it. Before collecting a single
 review I wrote down the hypotheses, the metrics, and the scoring rules in a
-[pre-registration](https://github.com/KiwiMaddog2020/decorrelation-study), and
+[pre-registration](https://github.com/KiwiMaddog2020/decorrelation-study/blob/main/PRE_REGISTRATION.md), and
 committed it to git with a timestamp. That file is the honesty anchor. If the data
 contradicted a prediction, I promised, the contradiction ships. It is easy to say
 that. The rest of this note is what it cost me to mean it.
 
 ## The audit that caught its own answer key
 
-I am the person who planted the defects, which means I am blind to the bugs I
-introduced by accident. So before any reviews ran, I had Gemini, the model least
-like me, audit every snippet for all defects, planted or not.
+The planting side of this study, me and the Claude agents I directed, is blind to
+the bugs it introduced by accident, and Claude is also one of the reviewers, a
+limitation I declared up front. So before any reviews ran, I had Gemini, the model
+least like the planter, audit every snippet for all defects, planted or not.
 
 It found the planted ones. It also found that several of my supposedly clean
 control functions were not clean. My "safe path join" used `os.path.abspath`,
@@ -138,7 +140,8 @@ Here is the table that stopped me:
 The verdict flips on the scoring instrument, on at least two entangled choices
 (the matcher line-gap tolerance and the post-hoc 11-d5 answer-key addition, the
 latter adjudicated after the reviews were visible), and the gaps between the top
-pairs are tiny, the kind of difference that vanishes if you re-roll the dice. With only
+pairs are mostly tiny (0.06 to 0.10 in three of the four variants I computed), the
+kind of difference that vanishes if you re-roll the dice. With only
 30 data points, the ordering is not a finding, it is noise dressed up as one. The
 tempting move was to report the version where I was right and footnote the rest.
 The honest move was to report that **the prediction cannot be resolved at this
@@ -155,9 +158,11 @@ before you knew which way it would cut.
 
 Two things held up no matter how I scored them.
 
-First, the most decorrelated pair of models is **Claude and Gemini.** Across every
-version of the analysis their mistakes are anti-correlated: where one is blind,
-the other tends to see. If you were going to run exactly two models to cover each
+First, the most decorrelated pair of models is **Claude and Gemini.** In every
+version of the analysis they are the least correlated pair, and in the versions
+above their mistakes are slightly anti-correlated: where one is blind, the other
+tends to see. (A wider sweep of scoring settings, in the repo, finds them the least
+correlated pair in all 12 settings and anti-correlated in 11.) If you were going to run exactly two models to cover each
 other, that is the pair, and it is not the pair I would have guessed.
 
 Second, and this is the finding I trust most because it does not depend on the
@@ -165,7 +170,7 @@ scorer at all: the models are blind to different *kinds* of bug. **Codex caught
 zero of the four performance defects.** Not one. I read its reviews of all four to
 be sure; every time, it found the logic or security problem sitting right next to
 the slow code and walked straight past the slowness. Gemini caught all four. Claude
-was the weakest on off-by-one errors. The diversity that matters is not "more
+was the weakest of the three on off-by-one errors. The diversity that matters is not "more
 reviewers," it is reviewers that fail in different directions. An ensemble is
 worth it when its members are blind to different things, and these three are.
 
@@ -205,7 +210,8 @@ lesson about measurement itself: you measure a reviewer's decorrelation in the
 domain where they are competent, not the one where they are not. The experiment that
 would actually test it, a human and the models both evaluating real product flows
 and counting what the human catches that no model does, is the one worth running
-next; its design is a note in the repo. This was meant to be the centerpiece.
+next; its design is
+[a note in the repo](https://github.com/KiwiMaddog2020/decorrelation-study/blob/main/docs/FOLLOWUP_human_product_decorrelation.md). This was meant to be the centerpiece.
 Instead it became the clearest example in the whole study of testing the wrong thing
 and catching it in time.
 

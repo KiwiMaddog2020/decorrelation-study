@@ -1,0 +1,91 @@
+{
+  "snap": "review-1",
+  "area": "docs",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 5. Question, why it matters, write-up link and headline findings in the first 49 lines (README.md:1-49). Breaks its own house style with 8 em dashes (README.md:17, 21-33; CLAUDE.md house rules), and the Status section has no round 3 and no date (README.md:76-83). Mostly serves a cold reader; the stale status undersells the newest work.",
+      "next": "Fix style and status (house-style, status-dated).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:1",
+        "README.md:17",
+        "README.md:76",
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "what-why": true,
+        "house-style": false,
+        "status-dated": false
+      }
+    },
+    {
+      "id": "docs.repo-map",
+      "quality": 60,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 6.0, weight 4. 'What's here' (README.md:19-33) lists 7 items; it omits round2/, round3/, probes/, tests/, protocol/, Makefile, docs/FORKING_PATHS.md and ROBUSTNESS_AUDIT_R2.md. CLAUDE.md has a fuller layout but is aimed at agents. A reviewer cannot find the audit or round 3 from the README.",
+      "next": "Extend the map (all-listed).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:19",
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "all-listed": false
+      }
+    },
+    {
+      "id": "docs.repro-docs",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 4. Three commands (README.md:53-57) work. The checks comment says bin/check.sh 'runs make verify' (README.md:66) but it also runs pytest first (bin/check.sh:6-7); make repro and make verify are not mentioned. Works, but hides the one-command gate.",
+      "next": "Rewrite the two sections (make-targets, check-accurate).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:53",
+        "README.md:66",
+        "bin/check.sh:6",
+        "Makefile:6"
+      ],
+      "v1": {
+        "make-targets": false,
+        "check-accurate": false
+      }
+    },
+    {
+      "id": "docs.agent-guide",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 2. CLAUDE.md states build commands, layout, house rules and invariants (frozen pre-registrations, never lint corpus snippets). Fits a solo research repo.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "invariants": true
+      }
+    },
+    {
+      "id": "docs.house-style",
+      "quality": 65,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 7.0, weight 2. 8 em dashes in README.md and 7 in docs/FORKING_PATHS.md (published on Pages). The others (tests/test_round3.py:237, runs/human/PACKET.md) are a test and a run record. Small, visible inconsistency.",
+      "next": "Replace them (no-dashes).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:17",
+        "docs/FORKING_PATHS.md:31",
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "no-dashes": false
+      }
+    }
+  ]
+}

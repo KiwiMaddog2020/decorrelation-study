@@ -1,0 +1,119 @@
+{
+  "snap": "review-2",
+  "area": "claims",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md",
+  "rows": [
+    {
+      "id": "claims.readme-claims",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. Every README number matches runs/RESULTS.json and round3/RESULTS.md. Best single now reads 27 strict, 28 lenient, with the 3-defect margin and the post-hoc 11-d5 named (README.md:21-25). The Claude-Gemini claim now states the sweep result, 12/12 lowest and 11/12 negative (README.md:32-37, matching docs/FORKING_PATHS.md:99-104). H4 has its line (README.md:38-40). Short of 9: the README links runs/RESULTS_model_only.md, which still carries two stale sentences. Now serves the fail-honestly objective sentence by sentence.",
+      "next": "Hold; the last step is the owner's erratum on the results record.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:21",
+        "README.md:32",
+        "README.md:38",
+        "runs/RESULTS.json",
+        "docs/FORKING_PATHS.md:99"
+      ],
+      "v1": {
+        "numbers-match": true,
+        "qualified": true,
+        "h4-verdict": true
+      },
+      "checks": {
+        "numbers-rerun": "pass"
+      }
+    },
+    {
+      "id": "claims.writeup-claims",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. Authorship now matches corpus/MANIFEST.md:32 (docs/index.md:45-50, 68-71); the Claude-Gemini sentence states least-correlated everywhere and anti-correlated in 11 of 12 sweep cells (docs/index.md:161-165); the gap sentence gives 0.06 to 0.10 in three of four variants (docs/index.md:142-144). Tables unchanged. Short of 9: the owner has not yet confirmed the reworded sentences read in their voice. The write-up now practices the measurement honesty it argues for.",
+      "next": "Owner confirms the reworded sentences.",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:45",
+        "docs/index.md:68",
+        "docs/index.md:142",
+        "docs/index.md:161",
+        "corpus/MANIFEST.md:32"
+      ],
+      "v1": {
+        "authorship": true,
+        "anti-corr": true,
+        "gap-size": true
+      }
+    },
+    {
+      "id": "claims.results-record",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 4. All three tables match runs/RESULTS.json. Two sentences are stale against later audits: 'flips on a single adjudication call' (runs/RESULTS_model_only.md:37) though the line-gap knob also flips H2 (docs/FORKING_PATHS.md:61-77), and 'phi gaps between the top two pairs are 0.06-0.09' (runs/RESULTS_model_only.md:45) though the lenient 30-defect gap is 0.27. CLAUDE.md marks published results as a research record that is never overwritten, so the fix is an owner call, not a silent edit.",
+      "next": "Owner decides whether to add a dated erratum note (erratum).",
+      "confidence": "high",
+      "evidence": [
+        "runs/RESULTS_model_only.md:37",
+        "runs/RESULTS_model_only.md:45",
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "tables-match": true,
+        "erratum": false
+      }
+    },
+    {
+      "id": "claims.hypothesis-coverage",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 3. README.md:38-40 now gives H4 with its counts (17 all caught, 0 all missed, 13 split, from harness/metrics.py). The write-up and runs/RESULTS_model_only.md still do not mention H4. Every pre-registered hypothesis now has a visible verdict at the front door.",
+      "next": "Optional: one H4 sentence in the write-up, owner's call.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:38",
+        "PRE_REGISTRATION.md:40",
+        "harness/metrics.py:10"
+      ],
+      "v1": {
+        "h4-readme": true
+      }
+    },
+    {
+      "id": "claims.provenance",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. corpus/MANIFEST.md:54-67 now records that the reviews are done, H3 was reframed, and 11-d5 entered after reviews, names runs/gemini_audit/RECONCILIATION.md as the earlier 29-defect record and corpus/truth/ as current, and points to docs/FORKING_PATHS.md knob B. RECONCILIATION.md itself still says 'ground truth of record' (runs/gemini_audit/RECONCILIATION.md:1). A reader of the corpus now sees the 29-to-30 step where they look.",
+      "next": "Hold; RECONCILIATION.md is a dated record.",
+      "confidence": "high",
+      "evidence": [
+        "corpus/MANIFEST.md:54",
+        "runs/gemini_audit/RECONCILIATION.md:68",
+        "docs/FORKING_PATHS.md:39"
+      ],
+      "v1": {
+        "29-30-note": true,
+        "status-current": true
+      }
+    },
+    {
+      "id": "claims.honesty",
+      "quality": 93,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.5, weight 5. Pre-registration frozen before data (PRE_REGISTRATION.md), the missed 1.20x bar ships (README.md:20-25), H2 shipped as unresolved (README.md:26-31), H3 withdrawn rather than faked (README.md:104-111), and an adversarial audit is in the repo (ROBUSTNESS_AUDIT_R2.md:14-33). Held back from 10 by the post-hoc 11-d5 adjudication (docs/FORKING_PATHS.md:39-58). Directly delivers the objective.",
+      "next": "Hold; round 2 pre-registration already freezes the knobs.",
+      "confidence": "high",
+      "evidence": [
+        "PRE_REGISTRATION.md",
+        "ROBUSTNESS_AUDIT_R2.md:14",
+        "README.md:26"
+      ],
+      "v1": {
+        "nulls-ship": true,
+        "frozen-next": true
+      }
+    }
+  ]
+}

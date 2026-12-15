@@ -1,0 +1,75 @@
+{
+  "snap": "review-2",
+  "area": "site",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md",
+  "rows": [
+    {
+      "id": "site.writeup-prose",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 9.0, weight 5. Plain-language box for non-specialists (docs/index.md:12-17), one claim per section, a table for each result (docs/index.md:93-97, 135-139), and an honest close. Long (246 lines) for a 9-minute read, and round 3 is absent. Carries the study's thesis well.",
+      "next": "Owner decides whether to add a round 3 postscript (round3-mention).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:12",
+        "docs/index.md:93",
+        "docs/index.md:218"
+      ],
+      "v1": {
+        "plain-box": true,
+        "round3-mention": false
+      }
+    },
+    {
+      "id": "site.writeup-links",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 3. The pre-registration link now points at the file (docs/index.md:61) and the follow-up design is linked (docs/index.md:213-214). The byline link to '/' (docs/index.md:246) was not checked live. Two of three references now reach their source in one click.",
+      "next": "Check the byline link on the live site (live-checked under site.site-build).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:61",
+        "docs/index.md:214",
+        "docs/index.md:246"
+      ],
+      "v1": {
+        "prereg-link": true,
+        "followup-link": true
+      }
+    },
+    {
+      "id": "site.site-build",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 3. Jekyll config with baseurl and sitemap (docs/_config.yml), layout with canonical, Open Graph and Twitter tags (docs/_layouts/default.html:1-30). Live render not checked in this pass. Fits a single-article research site.",
+      "next": "Check the live page in a browser (live-checked).",
+      "confidence": "medium",
+      "evidence": [
+        "docs/_config.yml",
+        "docs/_layouts/default.html"
+      ],
+      "v1": {
+        "meta-tags": true,
+        "live-checked": false
+      }
+    },
+    {
+      "id": "site.publish-scope",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. docs/ holds the write-up plus four research notes, all public by design (CLAUDE.md layout). The write-up carries an author contact card on purpose (docs/index.md:19-22). Matches the stated intent.",
+      "next": "Owner decides whether the notes get an index (notes-linked).",
+      "confidence": "high",
+      "evidence": [
+        "docs/index.md:19",
+        "CLAUDE.md"
+      ],
+      "v1": {
+        "intended": true,
+        "notes-linked": false
+      }
+    }
+  ]
+}

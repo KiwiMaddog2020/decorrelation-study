@@ -28,7 +28,7 @@ matcher with its three internal constants varied, no change to the scoring logic
 
 ## The knobs
 
-### Knob A: token stemming (`SCORE_STEM`) — DISCLOSED
+### Knob A: token stemming (`SCORE_STEM`), DISCLOSED
 
 `harness/score.py:18,46`. Off (strict, pre-registered) compares whole content
 tokens; on (lenient) collapses to a 5-char prefix. Disclosed in the write-up.
@@ -36,10 +36,10 @@ tokens; on (lenient) collapses to a 5-char prefix. Disclosed in the write-up.
 - strict:  claude caught 23, gemini 27, codex 21
 - lenient: claude caught 23, gemini 28, codex 23
 
-### Knob B: which defects are in the answer key (29 vs 30) — DISCLOSED, but the decisive element is outcome-correlated
+### Knob B: which defects are in the answer key (29 vs 30), DISCLOSED, but the decisive element is outcome-correlated
 
 `11-d5` (`minconn > maxconn`, boundary/subtle) was added to the answer key in commit
-`8e80876` — the SAME commit that reframed H2 as scoring-sensitive. It was caught by
+`8e80876`, the SAME commit that reframed H2 as scoring-sensitive. It was caught by
 **Claude and Codex but not Gemini** (verified: `grep -i minconn runs/full/11.*.txt`
 returns Claude and Codex, Gemini empty). Crediting a Claude+Codex / not-Gemini
 defect mechanically raises corr(claude,codex) and lowers corr(gemini,codex), which
@@ -59,7 +59,7 @@ Amendment 1 (Change 1) did pre-register the *procedure* (unmatched flag -> candi
 adjudication itself, so "the human decides" is an unbounded degree of freedom sitting
 directly on the hypothesis it decides. This is the sharpest forking path in the study.
 
-### Knob C: line-overlap tolerance — UNDISCLOSED, and it also flips H2
+### Knob C: line-overlap tolerance, UNDISCLOSED, and it also flips H2
 
 `harness/score.py:74`, hard-coded `<= 1`. A flag's cited line must fall within this
 many lines of a defect's recorded lines to count as a location match. ±1 is a choice;
@@ -76,7 +76,7 @@ At ±2 the verdict flips to refuted. The published claim that the flip rides on 
 single scoring choice" is therefore an understatement: at least two independent,
 undisclosed-or-disclosed knobs (B and C) each flip H2 on their own.
 
-### Knob D: content-match threshold — UNDISCLOSED
+### Knob D: content-match threshold, UNDISCLOSED
 
 `harness/score.py:79`, hard-coded `best_score = 2` (a no-line-overlap flag needs
 strictly more than 2 shared content words to match). Moving it 2->3 changes catch
@@ -85,7 +85,7 @@ flip H2's top pair on its own in the cells swept, but it is a live, undisclosed 
 that interacts with B and C and changes the H1 payoff (1.11x -> 1.16x at gap 0,
 threshold 3, strict).
 
-### Knob E: affinity tie-break — UNDISCLOSED, low impact here but a real choice
+### Knob E: affinity tie-break, UNDISCLOSED, low impact here but a real choice
 
 `harness/score.py:55-64,77`. When several defects sit on the same lines, credit goes
 to the one with the best type+content affinity, not the first listed. Sound design,
@@ -136,7 +136,7 @@ must, before collecting data, freeze:
 3. **The primary-vs-sensitivity split.** Name ONE pre-registered primary scoring before
    data; everything else is explicitly secondary. The current study's honesty move
    ("report the sensitivity, claim nothing") is the right call given the knobs were not
-   pre-frozen, but the next round should not need that escape hatch — it should have a
+   pre-frozen, but the next round should not need that escape hatch; it should have a
    primary that stands.
 4. **The alignment/matching step for the probes.** `probes/PROTOCOL.md` step 5 says
    "match steps and classify" with no matching rule. That is the same unfrozen knob

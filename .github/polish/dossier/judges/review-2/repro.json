@@ -1,0 +1,113 @@
+{
+  "snap": "review-2",
+  "area": "repro",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_decorrelation-study_postround.md",
+  "rows": [
+    {
+      "id": "repro.offline-repro",
+      "quality": 93,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.5, weight 5. make verify regenerates runs/RESULTS.json and diffs against git (Makefile:39-45); it printed 'OK: strict results reproduce byte-identical' on BASE. Stdlib only. Lenient and align outputs are not pinned (ROBUSTNESS_AUDIT_R2.md:268-269). Directly delivers 'the numbers above reproduce from it'.",
+      "next": "Pin the lenient and align outputs (variants-pinned).",
+      "confidence": "high",
+      "evidence": [
+        "Makefile:39",
+        "harness/metrics.py:151"
+      ],
+      "v1": {
+        "strict-pinned": true,
+        "variants-pinned": false
+      },
+      "checks": {
+        "verify-run": "pass"
+      }
+    },
+    {
+      "id": "repro.tests",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. 68 pytest tests pass in under 1 s (bash bin/check.sh on BASE), including a pin against the committed results (tests/test_score.py:171). No tests for harness/align_report.py or harness/reconcile_audit.py. Covers the code paths that produce published numbers.",
+      "next": "Add a test for align_report (align-tested).",
+      "confidence": "high",
+      "evidence": [
+        "tests/test_score.py:171",
+        "tests/test_round3.py",
+        "bin/check.sh"
+      ],
+      "v1": {
+        "suite-green": true,
+        "align-tested": false
+      },
+      "checks": {
+        "pytest-run": "pass"
+      }
+    },
+    {
+      "id": "repro.code-quality",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 8.0, weight 3. Clear module docstrings (harness/score.py:1-40), pure compute() (harness/metrics.py:57-59). Matcher constants are inline literals (harness/score.py:128 '<= 1', harness/score.py:137 'best_score = 2'), several imports per line (harness/score.py:13). ruff with its default rules reports 43 findings, mostly import order and style; pyflakes rules (F) report 0. Readable enough to audit, which is the use here.",
+      "next": "Name the matcher constants without changing values (named-constants); needs owner sign-off since it touches the scorer.",
+      "confidence": "high",
+      "evidence": [
+        "harness/score.py:13",
+        "harness/score.py:128",
+        "harness/metrics.py:57"
+      ],
+      "v1": {
+        "pyflakes-clean": true,
+        "named-constants": false
+      }
+    },
+    {
+      "id": "repro.variant-safety",
+      "quality": 90,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.0, weight 3. Non-default modes write runs/RESULTS_<mode>.json (harness/metrics.py:45-54), covered by tests/test_score.py:177, and ignored in .gitignore:6. Closes the W6 trap from ROBUSTNESS_AUDIT_R2.md.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "harness/metrics.py:45",
+        "tests/test_score.py:177",
+        ".gitignore"
+      ],
+      "v1": {
+        "separate-files": true
+      }
+    },
+    {
+      "id": "repro.deps",
+      "quality": 93,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 9.5, weight 2. README.md:74 states Python 3.10+, standard library only, no network; README.md:94 says the checks need pytest. No requirements file declares pytest. Fits a small offline study.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:74",
+        "README.md:94",
+        "Makefile:3"
+      ],
+      "v1": {
+        "readme-env": true
+      }
+    },
+    {
+      "id": "repro.live-runners",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 2. harness/run_gemini_reviews.py and harness/run_codex_reviews.py shell out to vendor CLIs; README.md:87-89 says scoring is offline. Not rerunnable without accounts. Documented honestly; re-running needs paid access.",
+      "next": "Hold; re-running needs paid model access.",
+      "confidence": "high",
+      "evidence": [
+        "harness/run_gemini_reviews.py",
+        "harness/run_codex_reviews.py",
+        "README.md:87"
+      ],
+      "v1": {
+        "documented": true
+      }
+    }
+  ]
+}

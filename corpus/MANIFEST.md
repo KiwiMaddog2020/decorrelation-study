@@ -51,6 +51,20 @@ universal agreement and zero decorrelation signal.
 - **Human reviews** (Kevin, ~12 of 20) and final adjudication of any new
   candidate flags per pre-registration amendment 1.
 
+## Status note (2026-12-12)
+
+The steps above were written before the reviews ran. Since then:
+
+- The 60 clean-room model reviews are done (`runs/full/`), with results in
+  `runs/RESULTS_model_only.md`.
+- The human pass was not run as code review; H3 was reframed (see README.md,
+  Status).
+- The answer key grew from 29 to 30 defects after the reviews were visible: `11-d5`
+  (`minconn > maxconn`) was added during adjudication because Claude and Codex both
+  flagged it. `runs/gemini_audit/RECONCILIATION.md` records the earlier 29-defect key;
+  `corpus/truth/` is current. `docs/FORKING_PATHS.md` (knob B) shows how this one
+  addition changes the H2 ordering.
+
 ## Known scoring nuance
 
 Some snippets carry co-located defects of different types on the same lines
